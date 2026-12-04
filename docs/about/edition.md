@@ -30,7 +30,7 @@ Bonsai publishes a stable release roughly every two months, and each one carries
 
 ### 2026-12-04: Part 5 · Documentation
 
-- Chapters 26–30 written and tested on Blender 5.2.5 and Bonsai 0.9.0post1 (Windows), with 22 screenshots and five reference-project checkpoints, from `26-drawings.ifc` to `30-schedules.ifc`. Drawing and sheet screenshots are the generated SVGs, rendered in Chrome.
+- Chapters 26–30 written and tested on Blender 5.2.5 and Bonsai 0.9.0post1 (Windows), with 21 screenshots and five reference-project checkpoints, from `26-drawings.ifc` to `30-schedules.ifc`. Drawing and sheet screenshots are the generated SVGs, rendered in Chrome.
 - New files in `project/`: the office stylesheet `drawings/assets/kmu.css`, sheet layouts, and the schedule spreadsheets with their export settings.
 - New [erratum](../appendices/upstream-errata.md) E-9: **Bulk Tag** with a stair arrow stops with an error.
 - Noted along the way: floor coverings hide door swings in plans, so the reference plans exclude coverings; a white `.cut` fill in a stylesheet covers cut spaces unless they're styled separately; DXF export contains linework only. Chapters 26, 28 and 29 cover them.
