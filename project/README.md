@@ -42,5 +42,6 @@ Naming: `NN-short-description.ifc`, where `NN` is the chapter number. Every chec
 | `24-bulk.ifc` | Chapter 24: KMU_Handover cost group and supplier on all external walls |
 | `25-validated.ifc` | Chapter 25: Warranty added; passes every specification in `ids/kmu-requirements.ids` |
 | `ids/kmu-requirements.ids` | Chapter 25: the reference project's IDS; `ids/make_ids.py` regenerates it with IfcTester |
+| `26-drawings.ifc` | Chapter 26: ground floor and Level 1 plans, Level 1 RCP, south elevation, east section |
 
 Licence: CC BY-SA 4.0.

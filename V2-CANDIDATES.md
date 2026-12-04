@@ -31,3 +31,7 @@ Add an entry whenever you cut something, or catch yourself wanting to expand a s
 - **Ch 23:** bSDD properties (adding a class's property sets from the bSDD); Uniclass Ss and Pr tables on types; manual classifications for office-specific systems; classifying materials, cost items and zones; DIN 276 cost groups; building a classification library file.
 - **Ch 24:** Set operations in search (the chain-filter preference); saved searches as groups and their use in drawings; spreadsheet export and import of properties (IfcCSV) for editing in Excel; colour schemes saved and shared; enumerated properties in bulk; scripted bulk edits with IfcOpenShell.
 - **Ch 25:** Writing IDS files in the IfcTester webapp; PartOf and enumeration facets; optional and prohibited cardinality; IDS for clients' EIRs; running IfcTester from the command line and in CI; BCF round-trips of IDS failures; checking IFC2X3 deliveries.
+
+## Part 5 · Documentation
+
+- **Ch 26:** Underlays and shading styles; Freestyle linework; perspective model views; interior elevations; drawing linked models; view templates by duplicating drawings; cut heights for split-level plans; site plans with georeferenced coordinates.
