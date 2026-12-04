@@ -1,10 +1,139 @@
 # 29. Sheets and title blocks
 
---8<-- "planned.md"
+--8<-- "tested-on.md"
 
-## Planned scope
+A drawing on its own is a picture. A sheet is what gets issued: a page of a fixed paper size, with a title block saying what it is, who made it and which revision it's at. In this chapter you'll set up three sheets for the reference building, place the drawings on them, customise the title block, and export the result as PDF and DXF.
 
-- Creating sheets and placing drawings
-- Custom title blocks
-- Revisions and issue sets
-- Exporting PDF and DWG
+## Concepts
+
+### Sheets, layouts and references
+
+| Thing | What it is | Where it lives |
+| --- | --- | --- |
+| **Sheet** | An `IfcDocumentInformation` with a number, name and revision | In the IFC file |
+| **Layout** | An SVG that places the title block and drawings on the page, by reference | `layouts/` next to the IFC file |
+| **Title block** | An SVG template for the page border and title panel | `layouts/titleblocks/` |
+| **Sheet SVG** | The finished page, built from the layout | `sheets/` next to the IFC file |
+
+The layout holds *links* to the drawing SVGs, not copies. When you create the sheet, Bonsai combines the layout, the title block and the current drawings into one self-contained SVG. Update a drawing, create the sheet again, and the sheet is up to date.
+
+### Numbering does itself
+
+When a drawing is placed on a sheet, it gets a number on that sheet: `1`, `2`, …. Every section and elevation mark pointing to that drawing then shows both numbers. A mark reading `2 / A-201` means "drawing 2 on sheet A-201". Before the drawings were on sheets, those marks read `-`.
+
+## Add the sheets
+
+If you're starting here, open [`28-styles.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/28-styles.ifc), and create its drawings first: a sheet can only show drawings that exist as SVGs.
+
+1. In the **Drawings and Documents** tab, under **Sheets**, click the **import** icon to load the sheet list.
+2. Choose **A3** in the title block drop-down and click **+**. Bonsai adds sheet `A01 - UNTITLED`.
+3. With the sheet highlighted, click the **pencil** (**Edit Sheet / Drawing**). Set **Identification** to `A-101` and **Name** to `GROUND FLOOR PLAN`.
+4. Add a second A3 sheet, `A-102` `LEVEL 1 PLAN`, and an **A2** sheet, `A-201` `SOUTH ELEVATION AND SECTION`.
+
+The reference project uses A3 for the plans: at 1:100 the plan is 280 × 220 mm, which fits above an A3 title panel. The elevation and section together are 540 mm wide, so they need A2.
+
+## Place the drawings
+
+1. Highlight sheet `A-101` in the Sheets list, and drawing `GROUND FLOOR PLAN` in the Drawings list.
+2. Click **Add Selected Drawing To Sheet** (the picture icon in the Sheets toolbar).
+3. Do the same for `LEVEL 1 PLAN` on `A-102`, and for `SOUTH ELEVATION` and then `EAST SECTION` on `A-201`.
+
+![Screenshot 29-01 · Three sheets; A-201 expanded to show its title block and drawings](images/29-01-sheets-panel.png){ width="610" }
+
+Expand a sheet with its triangle to see what's on it: the title block (`X`) and each drawing with its number.
+
+### Arrange the drawings
+
+Bonsai places each new drawing at the top left of the sheet, 30 mm from the edges, with its view title (number, name and scale) underneath. The second drawing goes below the first, which on A-201 runs off the page. Arrange them by editing the layout:
+
+1. Highlight the sheet and click **Open Layout**. The layout SVG opens in your SVG editor.
+2. Move the drawings and their view titles where you want them, and save.
+
+A layout is a short, plain SVG. With a vector editor such as [Inkscape](https://inkscape.org), you drag the drawings around. Without one, open the file in a text editor: each drawing is an `<image>` element with `x` and `y` in millimetres, followed by its view title. The reference project uses:
+
+| Sheet | Drawing | Drawing x, y (mm) | View title x, y (mm) |
+| --- | --- | --- | --- |
+| A-101 | Ground floor plan | 70, 8 | 70, 231 |
+| A-102 | Level 1 plan | 70, 8 | 70, 231 |
+| A-201 | South elevation | 15, 15 | 15, 220 |
+| A-201 | East section | 315, 15 | 315, 220 |
+
+The reference project's layouts are in the repository's [`project/layouts`](https://github.com/cjosewski/bonsai-book/tree/main/project/layouts) folder.
+
+## Create the sheets
+
+1. Create the drawings again first, because the section and elevation marks need to pick up their new sheet numbers. Tick all the drawings and ++shift++-click **Create Drawing**.
+2. In the Sheets toolbar, click **Create Sheets** (the printer icon). It builds the highlighted sheet; tick several and ++shift++-click it to build them all.
+
+![Screenshot 29-02 · Sheet A-101: the ground floor plan on A3, numbered 1, with the office title block](images/29-02-sheet-a101.png){ width="600" }
+
+Look at the plan's section and elevation marks: they now read `2 / A-201` and `1 / A-201`. The view title under the plan reads *1 GROUND FLOOR PLAN 1:100*, from the drawing's number on the sheet, its name and its scale.
+
+![Screenshot 29-03 · Sheet A-201: elevation and section side by side on A2](images/29-03-sheet-a201.png){ width="600" }
+
+## Customise the title block
+
+A title block is an SVG with placeholders in double braces. When a sheet is created, Bonsai fills them in from the sheet's `IfcDocumentInformation`. Bonsai's own title blocks use three:
+
+| Placeholder | Filled with | Reference sheet |
+| --- | --- | --- |
+| `{{Identification}}` | The sheet number | `A-101` |
+| `{{Name}}` | The sheet name | `GROUND FLOOR PLAN` |
+| `{{Revision}}` | The sheet's revision | `P01` |
+
+Any other attribute of `IfcDocumentInformation` works the same way, for example `{{Description}}`, `{{Purpose}}` or `{{Status}}`.
+
+To make an office title block:
+
+1. Copy `layouts/titleblocks/A3.svg` to `layouts/titleblocks/KMU-A3.svg`.
+2. Edit it in Inkscape or a text editor. The reference office replaced the text `COMPANY` with `KMU ARCHITEKTEN`, and `DO NOT SCALE DRAWINGS` with `DO NOT SCALE · {{Status}}`.
+3. Back in Bonsai, the title block drop-down now lists **KMU-A3**. Choose it, expand sheet `A-101`, highlight its title block row (`X`), click **Edit Sheet / Drawing**, and confirm **KMU-A3**.
+4. Create the sheet again.
+
+![Screenshot 29-04 · The KMU-A3 title panel: office name, status, sheet name, number and revision](images/29-04-titleblock.png){ width="700" }
+
+!!! tip "Install the title block font"
+    Bonsai's title blocks and default stylesheet use the *OpenGost Type B TT* font, falling back to DejaVu, Liberation or Arial if it's missing. The fallback fonts are wider, so labels such as *DRAWING TITLE* can run over the panel lines, as they do in these screenshots. Install OpenGost, a free font, for the intended look, or change the font in your title block and `kmu.css`.
+
+## Revisions and status
+
+**Revision** and **Status** are attributes of the sheet's document information. Edit them in *Project Overview › Project Setup › Documents*: load the documents, click the sheet's **pencil**, change the values, and save. The reference project's sheets are at revision `P01`, and `A-101` has status `DRAFT`.
+
+When you issue a new revision, change **Revision**, update the drawings and create the sheets again. Bonsai doesn't keep a revision history in the title block's revision table: fill that in by hand in your title block, or keep the record in a document register.
+
+## Export PDF and DXF
+
+### PDF
+
+The sheet SVGs are the master copies. To get a PDF:
+
+- **From a web browser.** Open the sheet SVG in Chrome, Edge or Firefox, print it, and choose *Save as PDF*. Set the paper size to the sheet's (A3 or A2, landscape) and margins to *None*. This was tested with Chrome: the PDF comes out at exactly 420 × 297 mm, one page.
+- **From Bonsai, with Inkscape installed.** Bonsai's add-on preferences have an **svg2pdf command** setting. With a command such as `[["C:/Program Files/Inkscape/bin/inkscape.exe", "svg", "-o", "pdf"]]`, **Create Sheets** also writes a PDF next to each sheet. This route wasn't tested for this edition, because the test machine has no Inkscape.
+
+### DXF
+
+For consultants who need CAD files, select a drawing in the Drawings list and click **Convert SVG to DXF**. Bonsai writes a `.dxf` next to the drawing's SVG; ++shift++-click converts all ticked drawings.
+
+Know what you're sending: the DXF of the reference ground floor plan contains only the linework, as 212 lines and polylines on layer `0`. Grids, dimensions, text and hatches aren't included. That's enough for a consultant to trace over, but it isn't a CAD drawing set.
+
+## Common problems
+
+**"The drawing must be generated before adding to a sheet."**
+: Create the drawing first, so its SVG exists.
+
+**A drawing appears in the wrong place, or off the page.**
+: Edit its `x` and `y` in the layout (*Open Layout*), then create the sheet again.
+
+**Section marks still read `-`.**
+: Create the drawings that *contain* the marks again, after their target drawings are on sheets.
+
+**The sheet shows an old version of a drawing.**
+: The sheet copies the drawing SVGs when it's created. Create the drawings, then the sheets.
+
+## Checkpoint
+
+[`29-sheets.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/29-sheets.ifc): everything from Chapter 28 plus sheets `A-101`, `A-102` (A3) and `A-201` (A2) at revision `P01`, with `A-101` on the KMU-A3 title block. To build the sheets, put the repository's [`layouts`](https://github.com/cjosewski/bonsai-book/tree/main/project/layouts) folder next to the IFC file, copy `A2.svg` and `A3.svg` from Bonsai's `bim/data/templates/titleblocks` folder into `layouts/titleblocks` and `view-title.svg` from `bim/data/assets` into `layouts/assets`, and make `KMU-A3.svg` as described above.
+
+## Next
+
+[Chapter 30](30-schedules.md) adds the last kind of document: schedules of doors, windows and rooms, generated from the model and placed on a sheet.

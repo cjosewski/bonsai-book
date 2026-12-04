@@ -46,5 +46,7 @@ Naming: `NN-short-description.ifc`, where `NN` is the chapter number. Every chec
 | `27-annotation.ifc` | Chapter 27: room label, door and window tags, stair arrow, dimensions; tidied grid and level marks |
 | `28-styles.ifc` | Chapter 28: all drawings use `drawings/assets/kmu.css` |
 | `drawings/assets/kmu.css` | Chapter 28: the office drawing standard, Bonsai's `default.css` plus line weights and material hatches |
+| `29-sheets.ifc` | Chapter 29: sheets A-101, A-102 (A3) and A-201 (A2) at revision P01 |
+| `layouts/*.svg` | Chapter 29: sheet layouts with the drawing positions used in the book |
 
 Licence: CC BY-SA 4.0.
