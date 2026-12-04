@@ -1,4 +1,10 @@
-# Automation (planned)
+# Automation
+
+## Available now
+
+- `shotlist.py`: lists every screenshot placeholder (`!!! screenshot` admonitions) with its setup, framing and target file. `--missing` shows only those not yet captured; `--json` feeds a capture script.
+
+## Planned
 
 Bonsai ships a stable release about every two months. Retaking hundreds of screenshots by hand each time doesn't scale, so the plan is to make the book reproducible:
 

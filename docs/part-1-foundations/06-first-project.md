@@ -22,6 +22,11 @@ Choose **File › New IFC Project** (++ctrl+n++). The submenu offers:
 | **New Demo Project** | An IFC4 project with ready-made demo types and content, good for experimenting |
 | **New Project Wizard** | Opens *Project Overview › Project Info* so you can choose the schema, units and template yourself |
 
+!!! screenshot "Screenshot 06-01 · New IFC Project submenu"
+    **File:** `images/06-01-new-ifc-project-submenu.png`  
+    **Setup:** Fresh session, File › New IFC Project submenu open.  
+    **Frame:** Menu and submenu.
+
 Choose **New Metric (m) Project**.
 
 !!! note "Metres or millimetres?"
@@ -38,6 +43,11 @@ IfcProject
 
 If Blender's default cube, camera and light were in the scene, Bonsai clears them away.
 
+!!! screenshot "Screenshot 06-02 · The starting spatial tree"
+    **File:** `images/06-02-the-starting-spatial-tree.png`  
+    **Setup:** Immediately after New Metric (m) Project.  
+    **Frame:** Spatial Decomposition panel and Outliner side by side.
+
 ## Make an IFC element
 
 Any Blender object becomes part of the IFC model once you give it an **IFC class**. Usually you'd create elements from a type library with the Wall, Slab or Column tools, and Part 3 does exactly that. Here we'll do it by hand once, so you can see what happens underneath.
@@ -46,6 +56,11 @@ Any Blender object becomes part of the IFC model once you give it an **IFC class
 2. Make sure only the cube is selected (outlined in orange).
 3. Open *Properties › Object Information*.
 4. Set the **Products** drop-down to `IfcElement`, the **Class** drop-down to `IfcColumn`, and click **Assign IFC Class**.
+
+!!! screenshot "Screenshot 06-03 · Assigning an IFC class"
+    **File:** `images/06-03-assigning-an-ifc-class.png`  
+    **Setup:** Cube selected, Object Information, Products = IfcElement, Class = IfcColumn, before clicking Assign IFC Class.  
+    **Frame:** Class assignment panel with the **Assign IFC Class** button.
 
 The cube is now an `IfcColumn`. Look at *Object Information › Spatial Container*: Bonsai has already placed it in the storey, because every IFC element needs a location.
 
@@ -56,6 +71,11 @@ Fill in a little data to make it real:
 
 1. In *Object Information › Attributes*, click **Edit** (the pencil icon), set **Name** to `C-01`, and click **Save Attributes** (the check mark).
 2. Move the column up so it sits on the storey: hover over the Viewport and type ++g++ ++z++ `1` ++enter++ (the cube is 2 m tall and centred on its origin).
+
+!!! screenshot "Screenshot 06-04 · Editing the Name attribute"
+    **File:** `images/06-04-editing-the-name-attribute.png`  
+    **Setup:** Column selected, Attributes in edit mode, Name = C-01, before Save Attributes.  
+    **Frame:** Attributes panel with the Save Attributes check mark.
 
 ## Save the IFC
 
@@ -93,6 +113,11 @@ The point of IFC is that anyone can read it. Check your file:
     - [3D Viewer](https://3dviewer.net/)
 2. Load `first-project.ifc`.
 3. Click the cube. It should be identified as a column named `C-01`, inside your storey.
+
+!!! screenshot "Screenshot 06-05 · The column in another viewer"
+    **File:** `images/06-05-the-column-in-another-viewer.png`  
+    **Setup:** first-project.ifc loaded in the IfcOpenShell web viewer (or another listed viewer), cube selected.  
+    **Frame:** Browser window showing the element's class IfcColumn and name C-01.
 
 If it shows up correctly, your data has survived the trip into another program unchanged. That's what native IFC means.
 

@@ -38,6 +38,36 @@ These rules keep a long book written by several people consistent and trustworth
 
 ## Screenshots
 
+### Placeholders
+
+Mark every place a screenshot belongs while you write, before capturing anything:
+
+```markdown
+!!! screenshot "Screenshot 05-03 · Spatial Decomposition with a storey active"
+    **File:** `images/05-03-spatial-decomposition-with-a-storey-active.png`
+    **Setup:** Ground floor active and isolated; element list showing classes and types with counts.
+    **Frame:** Spatial Decomposition panel. Viewport inset optional.
+```
+
+- **ID** is `CC-NN`: chapter number, then the screenshot's order in the chapter. IDs never get reused, even if a screenshot is dropped.
+- **Setup** says exactly what must be loaded, selected and expanded, so anyone (or a script) can reproduce it.
+- **Frame** says what to crop to and what to annotate.
+- Placeholders render as dashed boxes in the published book, so readers can see a picture is coming.
+
+`python scripts/shotlist.py --missing` lists every placeholder still waiting for an image.
+
+### Capturing and replacing
+
+1. Reproduce the **Setup** on the pinned Bonsai and Blender versions.
+2. Capture, crop to the **Frame**, and save the PNG at the **File** path, relative to the chapter.
+3. Replace the whole placeholder with the image, keeping the ID in the alt text so it stays traceable:
+
+    ```markdown
+    ![Screenshot 05-03 · Spatial Decomposition with the ground floor active](images/05-03-spatial-decomposition-with-a-storey-active.png)
+    ```
+
+### Capture rules
+
 - Use the default Blender theme and interface scale, with the window at 1920×1080.
 - Crop to the part that matters, and use the same crop for the same panel throughout the book.
 - Save as PNG in an `images/` folder next to the chapter, named `NN-short-description.png`.

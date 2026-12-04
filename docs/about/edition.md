@@ -28,6 +28,10 @@ Bonsai publishes a stable release roughly every two months, and each one carries
 
 ## Changelog
 
+### 2026-12-04: screenshot placeholders
+
+- 33 screenshot placeholders added across Part 1, each with a setup and framing brief. They show as dashed boxes until the images are captured.
+
 ### 2026-12-04: first edition begins
 
 - Book structure, style guide and the full eight-part outline.

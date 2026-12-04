@@ -61,3 +61,26 @@ body, .md-typeset {
   outline: 3px solid #7aa2f7;
   outline-offset: 3px;
 }
+
+/* Screenshot placeholder: "!!! screenshot" admonition. Replaced by the image once captured. */
+:root {
+  --md-admonition-icon--screenshot: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 4h3l2-2h6l2 2h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2m8 3a5 5 0 1 0 0 10 5 5 0 0 0 0-10m0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6"/></svg>');
+}
+.md-typeset .admonition.screenshot,
+.md-typeset details.screenshot {
+  border: 1px dashed #9aa3ad;
+  border-left-width: 4px;
+  background: #1a1f25;
+  font-size: .72rem;
+}
+.md-typeset .screenshot > .admonition-title,
+.md-typeset .screenshot > summary {
+  background-color: #2a3038;
+  color: #e6e8eb;
+}
+.md-typeset .screenshot > .admonition-title::before,
+.md-typeset .screenshot > summary::before {
+  background-color: #9aa3ad;
+  -webkit-mask-image: var(--md-admonition-icon--screenshot);
+          mask-image: var(--md-admonition-icon--screenshot);
+}

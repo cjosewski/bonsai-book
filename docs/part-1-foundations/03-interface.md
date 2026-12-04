@@ -16,6 +16,11 @@ With Bonsai installed, Blender's screen has five main areas:
 | 4 | **Properties** | All the IFC data: about the project, and about whatever is selected |
 | 5 | **Status Bar** (very bottom) | Hints for the active tool, scene statistics and version numbers |
 
+!!! screenshot "Screenshot 03-01 · The five areas of the Bonsai interface"
+    **File:** `images/03-01-the-five-areas-of-the-bonsai-interface.png`  
+    **Setup:** FZK-Haus open (Chapter 5), BIM workspace, default layout, 1920×1080.  
+    **Frame:** Whole window. Annotate the five areas with numbers 1–5 matching the table.
+
 Bonsai's default layout is stored in the **BIM** workspace tab in the Topbar. Blender's other workspace tabs, such as Layout, Modeling and Shading, are still there. If your panels ever end up in a mess, click **BIM** to get the standard arrangement back.
 
 !!! tip
@@ -33,6 +38,11 @@ Bonsai adds its own items to **File**. These are the ones you'll use for IFC wor
 | **Save IFC Project** / **Save IFC Project As** | Writes the `.ifc` file |
 | **Revert IFC Project** | Throws away unsaved changes and reloads the file from disk |
 | **Import** | Brings data in from other formats: cost and work schedules (CSV, P6, Microsoft Project, Powerproject), alignments, and IFC geometry only |
+
+!!! screenshot "Screenshot 03-02 · File › New IFC Project submenu"
+    **File:** `images/03-02-file-new-ifc-project-submenu.png`  
+    **Setup:** File menu open with the **New IFC Project** submenu expanded.  
+    **Frame:** File menu and submenu.
 
 !!! warning "Blender's own File items work on .blend files, not IFC"
     The same menu still contains Blender's **New**, **Open…**, **Save** and **Save As…**. They create, open and save `.blend` files. They don't touch your IFC model, and using them in the middle of IFC work can leave Blender out of step with the IFC. Stick to the items with **IFC** in their name. [Chapter 6](06-first-project.md#saving-ifc-vs-blend) explains why.
@@ -55,6 +65,11 @@ The Properties panel is where Bonsai keeps nearly all BIM data. A row of icons a
 | **Facility Management** | Asset and maintenance data, Brickschema integration |
 | **Quality and Coordination** | Model checking and fixing, clash detection, BCF issues, patches and debugging |
 
+!!! screenshot "Screenshot 03-03 · Properties tab bar"
+    **File:** `images/03-03-properties-tab-bar.png`  
+    **Setup:** FZK-Haus open, a wall selected, Properties panel wide enough to show the icon row.  
+    **Frame:** Tab icon row. Label each icon with its tab name.
+
 The drop-down also has a **Blender Properties** entry at the bottom, which shows Blender's standard properties panels. You'll rarely need it.
 
 !!! tip
@@ -72,6 +87,11 @@ Use the Outliner to:
 - toggle visibility with the eye icon,
 - expand and collapse parts of the tree. ++alt++-click a triangle to expand or collapse all its children at once.
 
+!!! screenshot "Screenshot 03-04 · Outliner after opening an IFC"
+    **File:** `images/03-04-outliner-after-opening-an-ifc.png`  
+    **Setup:** FZK-Haus open. Expand project › site › building › one storey. Show the **Types** collection (hidden).  
+    **Frame:** Outliner only.
+
 The Outliner shows Blender's view of the model. For the authoritative IFC hierarchy, with search and isolate tools, use *Project Overview › Spatial Decomposition* (see [Chapter 5](05-exploring-a-model.md)).
 
 ## The 3D Viewport and its toolbar
@@ -86,6 +106,11 @@ The 3D Viewport shows the model. Along its left edge is a vertical **toolbar** (
 - **Structural**: structural analysis elements
 - **Covering**: floor finishes, ceilings and cladding
 
+!!! screenshot "Screenshot 03-05 · Bonsai tools in the Viewport toolbar"
+    **File:** `images/03-05-bonsai-tools-in-the-viewport-toolbar.png`  
+    **Setup:** Any project open, toolbar visible (T), hover nothing.  
+    **Frame:** Toolbar strip. Label each BIM tool.
+
 When a tool is active, its options appear in the strip across the top of the Viewport, and its hotkeys appear in the Status Bar. Parts 2 and 3 cover the creation tools one by one.
 
 At the top right of the Viewport are the **navigation gizmo**, the viewport shading buttons (wireframe, solid, material preview, rendered) and the **X-Ray** toggle. [Chapter 4](04-blender-for-cad-users.md) covers navigation.
@@ -96,6 +121,11 @@ The Status Bar along the bottom shows:
 
 - **On the left:** what the mouse buttons and keys will do right now, which changes with the active tool. Glance at it whenever you're unsure.
 - **On the right:** version numbers and, if enabled, **Scene Statistics** (right-click the bar to turn it on). Statistics such as *Objects 4/120* tell you how many objects are selected out of how many visible, which is a quick way to count doors or toilets.
+
+!!! screenshot "Screenshot 03-06 · Status Bar with Scene Statistics"
+    **File:** `images/03-06-status-bar-with-scene-statistics.png`  
+    **Setup:** FZK-Haus open, all doors on one storey selected, Scene Statistics enabled.  
+    **Frame:** Right-hand end of the Status Bar, showing *Objects n/m*.
 
 ## Customising the layout
 
