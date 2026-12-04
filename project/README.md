@@ -38,5 +38,6 @@ Naming: `NN-short-description.ifc`, where `NN` is the chapter number. Every chec
 | `21-materials.ifc` | Chapter 21: surface styles and physical properties on every material |
 | `22-psets.ifc` | Chapter 22: standard property sets on every type, an occurrence override, the KMU_Handover custom set |
 | `templates/kmu-psets.ifc` | Chapter 22: property set template for KMU_Handover |
+| `23-classification.ifc` | Chapter 23: Uniclass on every type and space; DIN 277-2 room-use codes from the bSDD |
 
 Licence: CC BY-SA 4.0.

@@ -28,3 +28,4 @@ Add an entry whenever you cut something, or catch yourself wanting to expand a s
 - **Ch 20:** Custom occurrence naming functions; type geometry with representation maps; converting untyped elements into typed ones in bulk; type libraries with property sets.
 - **Ch 21:** Constituent sets for windows and doors; textures and render styles; material property sets for acoustics and fire; material layer property sets; external styles from Blender materials.
 - **Ch 22:** Property sets on the project, site and storeys; enumerated, bounded, list and table properties; project-level template folders shared through version control; complex properties; property sets on material set items and profiles.
+- **Ch 23:** bSDD properties (adding a class's property sets from the bSDD); Uniclass Ss and Pr tables on types; manual classifications for office-specific systems; classifying materials, cost items and zones; DIN 276 cost groups; building a classification library file.
