@@ -53,5 +53,7 @@ Naming: `NN-short-description.ifc`, where `NN` is the chapter number. Every chec
 | `31-quantities.ifc` | Chapter 31: base quantities on every element (with fallback) |
 | `32-costs.ifc` | Chapter 32: EUR currency, the manual "Design-stage estimate" and the CSV-imported "design-estimate" cost schedules |
 | `costs/design-estimate.csv`, `costs/design-stage-estimate.xlsx` | Chapter 32: the cost CSV for import, and the XLSX export |
+| `33-work-schedule.ifc` | Chapter 33: "Construction programme" work schedule with tasks, dependencies, outputs and a 5-day calendar |
+| `schedules/construction-programme.xml` | Chapter 33: the programme exported as Microsoft Project XML |
 
 Licence: CC BY-SA 4.0.

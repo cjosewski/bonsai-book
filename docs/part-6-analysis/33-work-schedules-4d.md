@@ -1,10 +1,176 @@
 # 33. Work schedules and 4D
 
---8<-- "planned.md"
+--8<-- "tested-on.md"
 
-## Planned scope
+A construction programme says *when*; the model says *what*. Link the two and every task knows which elements it builds, every element knows when it appears, and you can watch the building go up. In this chapter you'll write a shell-and-core programme for the reference building, calculate its dates and critical path, view it as a Gantt chart and as a 4D snapshot and animation, and export it for Microsoft Project.
 
-- Tasks, sequences and the critical path
-- Importing P6, Microsoft Project and Powerproject schedules
-- Linking tasks to elements
-- Construction sequence animation
+## Concepts
+
+| IFC entity | What it is | In this chapter |
+| --- | --- | --- |
+| `IfcWorkSchedule` | One programme. Its predefined type says which kind: `PLANNED`, `BASELINE` or `ACTUAL` | "Construction programme", `PLANNED` |
+| `IfcTask` | One activity. Tasks nest: a summary task with children | "Shell and core" with ten tasks |
+| `IfcTaskTime` | A task's duration and its start and finish dates | 5 days, 1 March to 5 March 2027 |
+| `IfcRelSequence` | A dependency between two tasks, usually finish-to-start | The Level 1 slab can't start until the ground floor walls finish |
+| `IfcWorkCalendar` | Working days and hours | Monday to Friday |
+| Outputs | The elements a task produces | The ground floor slab task outputs the ground floor slab |
+
+A task's **outputs** are what makes this 4D: they link the programme to the model. **Inputs** are the opposite, the elements a task uses up or removes, for demolition and temporary works.
+
+## Create the schedule
+
+If you're starting here, open [`32-costs.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/32-costs.ifc).
+
+1. Open the **Costing and Scheduling** tab and scroll to **Construction Scheduling › Work Schedules**.
+2. Click the **+**. Name the schedule `Construction programme`, choose **PLANNED** as the type, and click **OK**.
+3. Click the schedule's pencil icon and set **StartTime** to `2027-03-01`. Confirm with the tick.
+4. Click the list icon next to the schedule to edit its tasks.
+
+### Set up the calendar
+
+Without a calendar, a five-day task runs over the weekend.
+
+1. In **Work Calendars**, click the **+** and name the calendar `5-day week`.
+2. Click the calendar's grid icon to edit its times, then **Add Work Time**.
+3. On the new work time, choose **WEEKLY** as the recurrence type and click the **+**. Tick Monday to Friday, and save the work time with its tick.
+
+Bonsai uses 09:00 to 17:00 as the working day unless you add time periods.
+
+## Add the tasks
+
+The programme is one summary task, *A Shell and core*, with ten tasks under it:
+
+| ID | Task | Duration (working days) | Outputs | Follows |
+| --- | --- | --- | --- | --- |
+| A10 | Ground floor slab | 5 | Ground floor slab | |
+| A20 | Ground floor walls and frame | 15 | Ground floor walls, columns, beam, stair flight | A10 |
+| A30 | Level 1 slab | 5 | Level 1 slab | A20 |
+| A40 | Level 1 walls | 10 | Level 1 walls | A30 |
+| A50 | Level 2 slab | 5 | Level 2 slab | A40 |
+| A60 | Level 2 walls | 10 | Level 2 walls | A50 |
+| A70 | Roof slab | 5 | Roof slab | A60 |
+| A80 | Roof covering | 5 | Roof covering RF-260 | A70 |
+| A90 | Windows and doors | 10 | All windows and the door | A60 |
+| A100 | Floor finishes and railing | 10 | FL-80 coverings, railing | A80, A90 |
+
+The durations are illustrative.
+
+1. In **Task Tools**, click **Add Summary Task**.
+2. Select it and click **Edit**. A row of icons appears for the selected task.
+3. Click the pencil. Set **Identification** to `A` and **Name** to `Shell and core`, and confirm.
+4. Click the calendar icon (the square, *Task Calendar*), choose `5-day week` and confirm. Child tasks use their parent's calendar.
+5. With A selected, click **Add** ten times. For each new task, set **Identification**, **Name** and **PredefinedType** `CONSTRUCTION` with the pencil.
+6. Click the clock icon (*Task Time*) for each task and set **ScheduleDuration** to its duration, for example `5` days. For A10, also set **ScheduleStart** to `2027-03-01`.
+
+### Assign the outputs
+
+For each task:
+
+1. Select the task in the list.
+2. Select its elements in the viewport. Searches from [Chapter 24](../part-4-data/24-bulk-editing.md) help: `IfcWall` on the *Ground Floor* storey, or `IfcWindow + IfcDoor`.
+3. Open **Task ICOM** below the task list and click the **+** next to **Outputs**.
+
+![Screenshot 33-01 · Task ICOM: the outputs of the ground floor walls and frame task](images/33-01-task-outputs.png){ width="610" }
+
+The furniture, spaces and grid aren't built by any task: the counter is fit-out, and spaces and grids aren't physical. Use **Schedule tools › Select Unassigned** to find elements that no task outputs, and decide for each whether it should be.
+
+### Link the tasks
+
+1. Select A20 and click the tracking icon (*Task Sequence*) in the **Edit** row. Arrows appear on the other rows.
+2. On A10's row, click the left arrow: A10 becomes a **predecessor** of A20.
+3. Repeat for every dependency in the *Follows* column.
+
+The default relationship is **finish-to-start** with no lag: the second task starts when the first finishes. Start-to-start, finish-to-finish and lags, such as curing time after a slab pour, are set on the relationship itself.
+
+### Calculate the dates
+
+Click **Schedule tools › Re-calculate Schedule**. Bonsai works forward from A10's start through the dependencies, skipping weekends with the calendar, and marks the critical path:
+
+![Screenshot 33-02 · The task list with calculated dates](images/33-02-task-list.png){ width="610" }
+
+| ID | Start | Finish |
+| --- | --- | --- |
+| A10 | Mon 1 Mar 2027 | Fri 5 Mar |
+| A20 | Mon 8 Mar | Fri 26 Mar |
+| A30 | Mon 29 Mar | Fri 2 Apr |
+| A40 | Mon 5 Apr | Fri 16 Apr |
+| A50 | Mon 19 Apr | Fri 23 Apr |
+| A60 | Mon 26 Apr | Fri 7 May |
+| A70 | Mon 10 May | Fri 14 May |
+| A80 | Mon 17 May | Fri 21 May |
+| A90 | Mon 10 May | Fri 21 May |
+| A100 | Mon 24 May | Fri 4 Jun |
+
+The summary task spans 70 working days, 1 March to 4 June. Every task is **critical**, with zero float: A90's ten days run alongside A70 and A80's ten, so both paths into A100 are equally long. Lengthen A90 by a day and it alone sets the finish date.
+
+!!! note "Re-calculate after every change"
+    Dates aren't recalculated automatically. Change a duration or a dependency, then click **Re-calculate Schedule**.
+
+## View the Gantt chart
+
+Click **Schedule tools › Generate Gantt**. Bonsai starts its local web interface and opens the chart in your browser:
+
+![Screenshot 33-03 · The programme as a Gantt chart in Bonsai's web interface](images/33-03-gantt.png)
+
+Bars of critical tasks are red; in this programme, all of them. Switch between day, week and month views at the top, and use **Print** at the bottom for a PDF. The chart is a view of the IFC data: edit the programme in Blender and generate it again.
+
+## 4D: see the model on a date
+
+### Snapshot
+
+1. Open **Animation Tools** and expand **Snapshot Settings**.
+2. Set the date of the snapshot to `2027-04-21`, and click **Create SnapShot**.
+
+![Screenshot 33-04 · The model on 21 April 2027: the Level 2 slab under construction](images/33-04-snapshot.png){ width="560" }
+
+Elements of tasks that haven't started are hidden, elements under construction are orange, and completed ones green. On 21 April the ground floor and Level 1 are done, and the Level 2 slab (A50) is being built. Elements outside the schedule stay white; the snapshot above hides the spaces and grid for clarity.
+
+### Animation
+
+1. In **Animation Settings**, click **Guess** to take the date range from the schedule: 1 March to 4 June 2027.
+2. Leave the speed at its default, **24 frames per week** of programme.
+3. Click **Create Animation**.
+
+Bonsai keyframes every element's visibility and colour: 327 frames, about 14 seconds at 24 fps. Press ++space++ in the viewport to play it. Each element appears in green when its task starts and fades to its normal colour as the task finishes. **Add Camera** adds a camera for rendering the animation to a video with Blender's usual render settings.
+
+!!! warning "Reset before you carry on modelling"
+    The snapshot and the animation hide elements and colour them with keyframes. Click **Reset Animation** when you're done, or elements stay hidden and the viewport stays in object colours.
+
+## Exchange with scheduling software
+
+Planners rarely build programmes in Blender. Bonsai reads and writes their formats:
+
+| Format | Import | Export |
+| --- | --- | --- |
+| Primavera P6 (XML and XER) | Yes | P6 XML |
+| Microsoft Project XML | Yes | Yes |
+| Asta Powerproject (PP) | Yes | No |
+| CSV | Yes | No |
+
+The CSV import is the icon next to the **+** in *Work Schedules*. The others are operators without a button at this version. Run them from Blender's Python console, for example `bpy.ops.bim.import_msp('INVOKE_DEFAULT')`, which opens a file browser. With *Developer Extras* on in *Preferences › Interface*, ++f3++ also finds them by name: **Import P6**, **Import MSP**, **Export MSP**.
+
+The programme exported with **Export MSP** is in the repository as [`construction-programme.xml`](https://github.com/cjosewski/bonsai-book/blob/main/project/schedules/construction-programme.xml). It carries the tasks, durations, dates, dependencies, critical flags and the 5-day calendar. It doesn't carry the outputs: the link to the model lives only in the IFC. **Export MSP** exports the file's first work schedule, whichever one is being edited.
+
+An imported programme has no outputs. The workflow is: import the planner's programme, assign outputs in Bonsai, and re-import updated dates as the programme moves.
+
+## Common problems
+
+**Dates don't change after editing a task.**
+: Click **Re-calculate Schedule**.
+
+**Tasks run over weekends.**
+: The task, or its summary task, has no calendar.
+
+**An element never appears in the animation, or is always there.**
+: It isn't an output of any task. Use **Select Unassigned**.
+
+**Elements are missing after a snapshot.**
+: Click **Reset Animation**.
+
+## Checkpoint
+
+[`33-work-schedule.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/33-work-schedule.ifc): everything from Chapter 32, with the "Construction programme" work schedule, its eleven tasks, dependencies, outputs and the 5-day calendar.
+
+## Next
+
+[Chapter 34](34-structural-analysis.md) derives a structural analysis model from the building's columns, beams, walls and slabs.
