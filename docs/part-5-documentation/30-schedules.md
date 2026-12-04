@@ -1,9 +1,134 @@
 # 30. Schedules
 
---8<-- "planned.md"
+--8<-- "tested-on.md"
 
-## Planned scope
+A schedule is a table read from the model: every door with its size and fire rating, every room with its area. Because it's generated, it can't disagree with the drawings. In this chapter you'll produce a door and window schedule and a room schedule, and put both on a sheet.
 
-- Door, window and room schedules
-- Schedules from spreadsheets and from model queries
-- Placing schedules on sheets
+## Concepts
+
+### From model to sheet in three steps
+
+| Step | Tool | Produces |
+| --- | --- | --- |
+| 1. Extract | *Quality and Coordination › Collaboration › Spreadsheet Import/Export* | A spreadsheet (`.ods`, `.xlsx` or `.csv`) |
+| 2. Format | Your spreadsheet program, optionally | Column widths, edits |
+| 3. Publish | *Drawings and Documents › Schedules* | An SVG of the table, placed on a sheet |
+
+The spreadsheet in the middle is deliberate. You can check and adjust a schedule in a familiar program before it's published. And the same export, without step 3, is how you hand data to a cost consultant.
+
+### Columns are queries
+
+Each column is a **query** in the selector syntax you've used since [Chapter 24](../part-4-data/24-bulk-editing.md), plus a header:
+
+| Query | Reads | Example value |
+| --- | --- | --- |
+| `type.Name` | The element's type | `W02` |
+| `storey.Name` | The storey containing it | `Level 1` |
+| `OverallWidth` | An attribute | `1.5` |
+| `Qto_SpaceBaseQuantities.NetFloorArea` | A quantity | `196.06…` |
+| `/Pset_(Door\|Window)Common/.FireRating` | A property from whichever set matches the pattern | `EI 30` |
+
+The last form matters for mixed schedules. Doors keep their fire rating in `Pset_DoorCommon` and windows in `Pset_WindowCommon`; the pattern reads both.
+
+## Export the door and window schedule
+
+If you're starting here, open [`29-sheets.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/29-sheets.ifc).
+
+1. Open the **Quality and Coordination** tab, then *Collaboration › Spreadsheet Import/Export*. Tick **Load from Memory**, so it reads the model open in Bonsai.
+2. Under the search filter, click **Add Search Group** and add a **Class** filter `IfcDoor`. Add a second search group with `IfcWindow`. As in Chapter 24, separate groups mean "or".
+3. Add one attribute row per column:
+
+    | Query | Header | Sort | Formatting |
+    | --- | --- | --- | --- |
+    | `type.Name` | Type | Ascending | |
+    | `storey.Name` | Storey | Ascending | |
+    | `OverallWidth` | Width (m) | | `round({{value}}, 0.01)` |
+    | `OverallHeight` | Height (m) | | `round({{value}}, 0.01)` |
+    | `/Pset_(Door\|Window)Common/.FireRating` | Fire rating | | |
+    | `/Pset_(Door\|Window)Common/.ThermalTransmittance` | U-value | | |
+
+    Sort, grouping, summary and formatting are behind the **Show Sorting**, **Show Grouping**, **Show Summary** and **Show Formatting** toggles.
+
+4. In the settings, set the format to **ODS**, untick **Include GlobalId**, and tick **Generate SVG**.
+5. Click **Export IFC** and save as `schedules/door-and-window-schedule.ods`, in a `schedules` folder next to your IFC file.
+
+Without the formatting, widths come out as `1.7999999523162842`: the model stores lengths as floating-point numbers. `round({{value}}, 0.01)` rounds to the centimetre.
+
+!!! tip "Save the column setup"
+    The **Save CSV Settings** icon writes the query and columns to a JSON file, and **Load CSV Settings** reads them back. The reference project's settings are in the repository: [`door-and-window-schedule.json`](https://github.com/cjosewski/bonsai-book/blob/main/project/schedules/door-and-window-schedule.json) and [`room-schedule.json`](https://github.com/cjosewski/bonsai-book/blob/main/project/schedules/room-schedule.json). Load one instead of typing the rows.
+
+## Export the room schedule
+
+Change the search to a single class filter, `IfcSpace`, and replace the columns:
+
+| Query | Header | Sort | Summary | Formatting |
+| --- | --- | --- | --- | --- |
+| `Name` | No. | Ascending | | |
+| `LongName` | Name | | | |
+| `storey.Name` | Storey | | | |
+| `Qto_SpaceBaseQuantities.NetFloorArea` | Net area (m²) | | Sum | `round({{value}}, 0.1)` |
+
+Export as `schedules/room-schedule.ods`. The **Sum** summary adds a total row at the bottom.
+
+## Format the columns
+
+Open the `.ods` files in LibreOffice Calc or Excel. Each row is an element and each column is your query, so you can check the values before they're published. Widen the columns so the longest entry fits. The reference project uses 14, 28, 22, 22, 22 and 18 mm for the door and window schedule, and 14, 22, 28 and 30 mm for the room schedule. Save, keeping the ODS format.
+
+Bonsai reads the column widths from the spreadsheet when it draws the table, so this is where table layout is controlled.
+
+!!! warning "Exporting again overwrites your edits"
+    Exporting the schedule again replaces the file, column widths included. Do the formatting last, or tick **Preserve Existing**, which updates the values in the existing spreadsheet and keeps the rest.
+
+## Publish the schedules
+
+1. In the **Drawings and Documents** tab, under **Schedules**, click the **import** icon, then **Add Schedule**, and choose both `.ods` files.
+2. Highlight each schedule and click **Build Schedule**. Bonsai writes an SVG next to each spreadsheet, styled by `drawings/assets/schedule.css`, and opens it.
+
+![Screenshot 30-01 · The door and window schedule as built: nine elements, one row each](images/30-01-door-window-schedule.png){ width="480" }
+
+Windows show `N/A` for fire rating, the export's value for a property that doesn't exist. That's correct here: the windows have no fire rating requirement. You can change the text with **Null Value** in the export settings.
+
+![Screenshot 30-02 · The room schedule, with its total](images/30-02-room-schedule.png){ width="360" }
+
+## Put the schedules on a sheet
+
+1. Add an A3 sheet, `A-601` `SCHEDULES`, on the **KMU-A3** title block ([Chapter 29](29-sheets-and-titleblocks.md)).
+2. Highlight the sheet and a schedule, and click **Add Schedule To Sheet** in the Sheets toolbar. Do the same for the second schedule.
+3. Both schedules land at the same position. Open the layout and move the room schedule to x 190, y 30, and its view title to x 190, y 67.
+4. Click **Create Sheets**.
+
+![Screenshot 30-03 · Sheet A-601 with both schedules](images/30-03-sheet-a601.png){ width="600" }
+
+The view titles show the schedule file names. To get a proper title such as *DOOR AND WINDOW SCHEDULE*, give the spreadsheet that name when you export it.
+
+## Keep schedules current
+
+A schedule is a snapshot of the model at export time. After the model changes:
+
+1. Export the spreadsheet again (or with **Preserve Existing** ticked, to keep your column widths).
+2. **Build Schedule**.
+3. **Create Sheets**.
+
+Run **Perform Quantity Take-off** first if any spaces changed, so their areas are current.
+
+## Common problems
+
+**A column is empty.**
+: The query found nothing. Test it in the Search panel, or on one element in a text annotation's **CurrentValue** ([Chapter 27](27-annotation.md#label-the-room)). Check the spelling, and check whether the value lives on the type (`type.` prefix).
+
+**Numbers have too many decimals.**
+: Add `round({{value}}, 0.01)` as the column's formatting.
+
+**Text runs out of its cell.**
+: Widen the column in the spreadsheet, save, and build the schedule again.
+
+**Add Schedule doesn't offer the CSV file.**
+: Schedules must be `.ods`, `.xls` or `.xlsx`. Export as ODS.
+
+## Checkpoint
+
+[`30-schedules.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/30-schedules.ifc): everything from Chapter 29 plus the two schedules and sheet `A-601`. The spreadsheets, with the column widths used here, are in the repository's [`project/schedules`](https://github.com/cjosewski/bonsai-book/tree/main/project/schedules) folder, and the sheet's layout is in [`project/layouts`](https://github.com/cjosewski/bonsai-book/tree/main/project/layouts).
+
+## Next
+
+Part 5 ends here: the reference building has a drawing set. [Part 6](../part-6-analysis/index.md) puts the model to work for analysis and management: quantities, cost, time, structure, services and operations.

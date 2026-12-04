@@ -48,5 +48,7 @@ Naming: `NN-short-description.ifc`, where `NN` is the chapter number. Every chec
 | `drawings/assets/kmu.css` | Chapter 28: the office drawing standard, Bonsai's `default.css` plus line weights and material hatches |
 | `29-sheets.ifc` | Chapter 29: sheets A-101, A-102 (A3) and A-201 (A2) at revision P01 |
 | `layouts/*.svg` | Chapter 29: sheet layouts with the drawing positions used in the book |
+| `30-schedules.ifc` | Chapter 30: door and window schedule, room schedule, sheet A-601 |
+| `schedules/*.ods`, `schedules/*.json` | Chapter 30: the schedule spreadsheets with column widths, and their export settings |
 
 Licence: CC BY-SA 4.0.

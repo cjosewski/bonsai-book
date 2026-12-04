@@ -19,7 +19,7 @@ Bonsai publishes a stable release roughly every two months, and each one carries
 | 2 · Project setup | Written, first draft |
 | 3 · Building elements | Written, first draft |
 | 4 · Data | Written, first draft |
-| 5 · Documentation | Planned |
+| 5 · Documentation | Written, first draft |
 | 6 · Analysis and management | Planned |
 | 7 · Coordination | Planned |
 | 8 · Extending Bonsai | Planned |
@@ -27,6 +27,13 @@ Bonsai publishes a stable release roughly every two months, and each one carries
 "First draft" means the steps match the upstream documentation and source at the pinned version. It does **not** yet mean every step has been clicked through by a second person on all three operating systems. Chapters move to "Reviewed" when that has happened.
 
 ## Changelog
+
+### 2026-12-04: Part 5 · Documentation
+
+- Chapters 26–30 written and tested on Blender 5.2.5 and Bonsai 0.9.0post1 (Windows), with 22 screenshots and five reference-project checkpoints, from `26-drawings.ifc` to `30-schedules.ifc`. Drawing and sheet screenshots are the generated SVGs, rendered in Chrome.
+- New files in `project/`: the office stylesheet `drawings/assets/kmu.css`, sheet layouts, and the schedule spreadsheets with their export settings.
+- New [erratum](../appendices/upstream-errata.md) E-9: **Bulk Tag** with a stair arrow stops with an error.
+- Noted along the way: floor coverings hide door swings in plans, so the reference plans exclude coverings; a white `.cut` fill in a stylesheet covers cut spaces unless they're styled separately; DXF export contains linework only. Chapters 26, 28 and 29 cover them.
 
 ### 2026-12-04: Part 4 · Data
 
