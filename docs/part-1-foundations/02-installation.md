@@ -33,10 +33,7 @@ Bonsai is distributed through Blender's official extensions platform, so install
 
 Close Preferences. Open the **File** menu: you should see new items such as **New IFC Project** and **Open IFC Project**. If they're there, Bonsai is installed.
 
-!!! screenshot "Screenshot 02-02 · File menu with Bonsai's IFC items"
-    **File:** `images/02-02-file-menu-with-bonsai-s-ifc-items.png`  
-    **Setup:** Fresh session, File menu open.  
-    **Frame:** File menu, showing New IFC Project through Import.
+![Screenshot 02-02 · The File menu with Bonsai's IFC items and the New IFC Project submenu](images/02-02-file-menu-with-bonsai-s-ifc-items.png){ width="550" }
 
 ### Installing without internet access in Blender
 
@@ -59,12 +56,9 @@ You can also drag the `.zip` straight onto the Blender window.
 Before you report a problem or follow a version-specific step, check what you're running:
 
 - **Blender version:** shown at the right-hand end of the status bar at the bottom of the window. If it's missing, right-click the status bar and enable it.
-- **Bonsai version:** in **Edit › Preferences › Add-ons**, expand **Bonsai**.
+- **Bonsai version:** shown in the same place, just right of the Blender version, once Bonsai is installed. You can also find it in **Edit › Preferences › Add-ons** by expanding **Bonsai**.
 
-!!! screenshot "Screenshot 02-04 · Where to read the versions"
-    **File:** `images/02-04-where-to-read-the-versions.png`  
-    **Setup:** Two crops: the right-hand end of the Status Bar showing the Blender version; Edit › Preferences › Add-ons with Bonsai expanded showing its version.  
-    **Frame:** Status Bar strip; Add-ons entry.
+![Screenshot 02-04 · The Status Bar showing Blender 5.2.5 and Bonsai v0.9.0-post1](images/02-04-where-to-read-the-versions.png){ width="1140" }
 
 This edition of the book is tested on Bonsai 0.9.0post1 and Blender 5.2.
 
