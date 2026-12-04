@@ -1,9 +1,108 @@
 # 37. Federating models
 
---8<-- "planned.md"
+--8<-- "tested-on.md"
 
-## Planned scope
+On a real project, nobody models everything in one file. The architect, the structural engineer and the services consultant each keep their own model, and each is the authority for its own elements. Coordination happens by bringing those models together, *federating* them, without anyone editing anyone else's work. In this chapter you'll swap Chapter 35's practice duct for the services consultant's model, linked into the architectural model as a read-only reference.
 
-- Linking vs. merging
-- Linking discipline models in their true coordinates
-- Querying linked models
+## Concepts
+
+### Linking, not merging
+
+| | Linking | Merging |
+| --- | --- | --- |
+| What happens | The other model is shown alongside yours, read-only | The other model's elements are copied into your file |
+| Who owns the elements | Their author | You, from now on |
+| When they update their model | Reload the link | Merge again, and remove the old copy |
+| Use for | Day-to-day coordination | One-off handovers, or combining models for a deliverable ([Chapter 38](38-merging-and-patching.md)) |
+
+Link by default. A merged copy goes stale the moment its author saves a new version.
+
+### True coordinates
+
+Linked models line up only if they share coordinates. The reference building is georeferenced ([Chapter 10](../part-2-project-setup/10-georeferencing.md)): its local origin sits at easting 456 500, northing 5 428 500 in EPSG:25832. The consultant's model uses the same map conversion and the same local origin, so both land in the same place. Agree on this before anyone starts modelling. Fixing coordinates afterwards is a patching job ([Chapter 38](38-merging-and-patching.md)).
+
+## The consultant's model
+
+[`kmu-mep.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/disciplines/kmu-mep.ifc) is the mechanical consultant's model. It has two supply air systems:
+
+| System | Storey | Elements |
+| --- | --- | --- |
+| SA-01 Supply air | Level 1 | The run from Chapter 35: two segments and a bend |
+| SA-02 Supply air | Ground Floor | A main run along the north of the shop at +3.600, and a branch running south across grid line B |
+
+It's made from the architectural model by a script, [`make_mep.py`](https://github.com/cjosewski/bonsai-book/blob/main/project/scripts/make_mep.py), using the extraction you'll meet in [Chapter 38](38-merging-and-patching.md). On a real project it would arrive from the consultant.
+
+Save it in a `disciplines/` folder next to your IFC.
+
+## Remove the architect's duct
+
+If you're starting here, open [`36-handover.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/36-handover.ifc).
+
+The services are the consultant's now, so the duct you modelled in Chapter 35 has to go, or it would appear twice.
+
+1. Select the two duct segments and the bend, and delete them with ++x++.
+2. In **Services and Systems › Systems**, remove **SA-01 Supply air** with its **X**.
+3. In **Quality and Coordination › Purge Data**, click **Purge Unused Types**. Bonsai removes the duct and bend types, which no element uses any more.
+
+## Link the model
+
+1. In **Project Overview › Links**, click **Link IFC**.
+2. Choose `disciplines/kmu-mep.ifc`. In the file browser's sidebar, tick **Use Relative Path**, and leave **Use Cache** on and **False Origin Mode** at *Automatic*.
+3. Click **Link IFC**.
+
+The ducts appear in the Viewport, in place: SA-01 under the Level 2 slab, SA-02 in the ground floor ceiling.
+
+![Screenshot 37-01 · The linked ducts with the architectural structure, walls and slabs hidden](images/37-01-linked-services.png){ width="560" }
+
+The SA-02 branch runs straight through the beam on grid line B. That's the clash you'll find properly in [Chapter 39](39-clash-detection.md).
+
+### What linking stores
+
+- **In your IFC**, the link is a document reference: an `IfcDocumentInformation` with purpose `LINKED_MODEL`, pointing at `disciplines/kmu-mep.ifc`. Anyone opening your file in Bonsai gets the link too, if the file is where the path says.
+- **Next to the linked file**, Bonsai writes a cache: `kmu-mep.ifc.cache.blend` with the geometry, plus `.json` and `.sqlite` files with its placement and data. The next load is fast. Don't commit the cache to version control; the reference project's `.gitignore` excludes it.
+
+## Work with the link
+
+The links list has a row per model, with toggles for selectability, wireframe and visibility. Above it, for the highlighted link:
+
+| Icon | Does |
+| --- | --- |
+| Pencil | Move the linked model, by editing its location |
+| Magnifier | Find an element of the linked model by its GlobalId |
+| Object | Select the link's handle, the empty that places the whole model |
+| Unlink chain | Unload it, keeping the link |
+| Refresh | Reload, after the consultant sends a new version |
+| X | Remove the link |
+
+Linked elements aren't Blender objects you can select and edit: the whole model is one block of geometry. To find out what something is, **query** it:
+
+1. Choose the **Explore Tool** in the toolbar.
+2. Right-click the SA-02 branch.
+
+The Links panel lists the element's attributes and properties, and its type's:
+
+![Screenshot 37-02 · The queried SA-02 branch: class, name and material](images/37-02-links-query.png){ width="610" }
+
+The append icon above the attributes copies the queried element into your model, should you need one.
+
+!!! note "The georeferencing indicator"
+    The icon at the start of the link's row is meant to show whether the linked model's coordinate system matches yours. With **Use Relative Path**, it shows *No Georef* even when both models are georeferenced: Bonsai looks for the cache relative to Blender's working folder rather than your IFC. The model is still placed correctly. Listed as [E-15](../appendices/upstream-errata.md).
+
+## Common problems
+
+**The linked model is far away, or in the wrong place.**
+: The two models don't share coordinates. Check both models' georeferencing and local origins.
+
+**The link is missing when someone else opens your IFC.**
+: The linked file isn't at the stored path for them. Keep both models in one project folder and link with relative paths.
+
+**The linked model looks out of date.**
+: Click **Reload**. If it's still old, the cache is stale: reload with **Use Cache** off.
+
+## Checkpoint
+
+[`37-federated.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/37-federated.ifc): everything from Chapter 36 without the ducts, with a relative link to [`disciplines/kmu-mep.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/disciplines/kmu-mep.ifc). Keep the two files in the same arrangement for the link to work.
+
+## Next
+
+[Chapter 38](38-merging-and-patching.md) goes the other way: combining models into one file, and fixing files with IfcPatch.

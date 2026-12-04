@@ -60,5 +60,8 @@ Naming: `NN-short-description.ifc`, where `NN` is the chapter number. Every chec
 | `35-services.ifc` | Chapter 35: DU-400x200 duct type, a supply air run with a bend on Level 1, system SA-01 with flow directions |
 | `36-handover.ifc` | Chapter 36: numbered windows and floor finishes, manufacturer and warranty data, the facilities contact |
 | `fm/kmu-cobie.xlsx` | Chapter 36: the COBie 2.4 export |
+| `37-federated.ifc` | Chapter 37: the architectural model without ducts, linking `disciplines/kmu-mep.ifc` |
+| `disciplines/kmu-mep.ifc` | Part 7: the mechanical consultant's model, systems SA-01 and SA-02 |
+| `scripts/make_mep.py` | Part 7: how `kmu-mep.ifc` was made |
 
 Licence: CC BY-SA 4.0.
