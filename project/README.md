@@ -31,5 +31,6 @@ Naming: `NN-short-description.ifc`, where `NN` is the chapter number. Every chec
 | `14-structure.ifc` | Chapter 14: column and beam types, two columns and a beam on grid B |
 | `15-openings.ifc` | Chapter 15: parametric door and window types, south facade door and windows |
 | `16-stair.ifc` | Chapter 16: stair flight, stairwell opening and railing |
+| `17-coverings.ifc` | Chapter 17: floor finishes on three storeys and the roof build-up |
 
 Licence: CC BY-SA 4.0.
