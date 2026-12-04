@@ -22,12 +22,12 @@ Choose **File › New IFC Project** (++ctrl+n++). The submenu offers:
 | **New Demo Project** | An IFC4 project with ready-made demo types and content, good for experimenting |
 | **New Project Wizard** | Opens *Project Overview › Project Info* so you can choose the schema, units and template yourself |
 
-!!! screenshot "Screenshot 06-01 · New IFC Project submenu"
-    **File:** `images/06-01-new-ifc-project-submenu.png`  
-    **Setup:** Fresh session, File › New IFC Project submenu open.  
-    **Frame:** Menu and submenu.
+![Screenshot 06-01 · The New IFC Project submenu](images/06-01-new-ifc-project-submenu.png){ width="550" }
 
 Choose **New Metric (m) Project**.
+
+!!! note "Ctrl+N and the File menu"
+    The File menu prints *Ctrl N* next to Blender's own **New**, not next to **New IFC Project**. With Bonsai installed, the key is reassigned: ++ctrl+n++ opens the New IFC Project menu and ++ctrl+s++ saves the IFC.
 
 !!! note "Metres or millimetres?"
     Both are valid IFC, and other software converts between them. Many architectural offices work in millimetres. This book uses metres because the numbers are easier to read in Blender's interface. [Chapter 7](../part-2-project-setup/07-schemas-units-templates.md) covers the choice properly.
