@@ -11,6 +11,9 @@ Checked against IfcOpenShell tag `bonsai-0.9.0post1` (commit `2744f842`), on 202
 | E-3 | *Guides › Authoring › Starting a New IFC Project* vs. *Guides › Troubleshooting* | The first suggests saving a `.blend` alongside the IFC to keep Blender-specific setup. The second says to only open and save IFCs, and warns that `.blend` files can get out of step with the IFC. | IFC only. A `.blend` only for Blender-side extras such as render scenes ([Chapter 6](../part-1-foundations/06-first-project.md#saving-ifc-vs-blend)) |
 | E-4 | 44 pages across *Guides*, *Reference* and *Tutorials* | Marked "Work in Progress / incomplete", including the drawings, coordination, costing, services, structural and facility-management guides, tutorial projects 1–5, and the Outliner, 3D Viewport and Status Bar references. | These are the areas this book prioritises |
 
+| E-5 | *Quickstart › Exploring an IFC model* | Refers to an *Object Metadata* panel and an *Attributes* panel. In 0.9.0post1 the class and predefined type are in the **Object** panel (shown as `IfcSlab[ROOF]`), with **Object Attributes**, **Type** and **Spatial Container** as sub-panels. The types collection in the Outliner is named `IfcTypeProduct`. | The labels on screen ([Chapter 5](../part-1-foundations/05-exploring-a-model.md)) |
+| E-6 | *Quickstart › Exploring an IFC model* | Says the Materials panel has a select icon next to each material. In 0.9.0post1 the list must first be loaded, and the select icon appears in a toolbar above the list once a material is highlighted. | The behavior on screen |
+
 ## Notes on other guides
 
 Other Bonsai guides have circulated online. These points disagree with the software or the official documentation at this edition:

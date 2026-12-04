@@ -79,7 +79,7 @@ Within each tab, data is grouped into collapsible **panels** (*Attributes*, *Pro
 
 ## The Outliner
 
-The Outliner lists the objects in Blender's scene as a tree of collections. When you open an IFC, Bonsai arranges it to mirror the spatial structure: the project, site, building and storeys appear as collections, with elements inside them. A separate **Types** collection holds the construction types, and it's hidden by default.
+The Outliner lists the objects in Blender's scene as a tree of collections. When you open an IFC, Bonsai arranges it to mirror the spatial structure: the project, site, building and storeys appear as collections, with elements inside them. A collection called **`IfcTypeProduct`** holds the construction types, and it's hidden in the Viewport by default.
 
 Use the Outliner to:
 
@@ -89,7 +89,7 @@ Use the Outliner to:
 
 !!! screenshot "Screenshot 03-04 · Outliner after opening an IFC"
     **File:** `images/03-04-outliner-after-opening-an-ifc.png`  
-    **Setup:** FZK-Haus open. Expand project › site › building › one storey. Show the **Types** collection (hidden).  
+    **Setup:** FZK-Haus open. Expand project › site › building › one storey. Show the **IfcTypeProduct** collection (hidden by default).  
     **Frame:** Outliner only.
 
 The Outliner shows Blender's view of the model. For the authoritative IFC hierarchy, with search and isolate tools, use *Project Overview › Spatial Decomposition* (see [Chapter 5](05-exploring-a-model.md)).
