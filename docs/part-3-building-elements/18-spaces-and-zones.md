@@ -1,10 +1,103 @@
 # 18. Spaces and zones
 
---8<-- "planned.md"
+--8<-- "tested-on.md"
 
-## Planned scope
+Walls and slabs describe what's built. Spaces describe what it's *for*: the rooms, with their names, numbers, areas and volumes. Room schedules, area plans, energy models and facility management all start from spaces. In this chapter you'll generate a space on each floor, name and number them, measure them, and group them into tenancy zones.
 
-- Generating spaces from bounding walls
-- Space naming, numbering and occupancy
-- Zones for fire compartments, tenancy and HVAC
-- Space quantities: area, perimeter, volume
+## Concepts
+
+### IfcSpace
+
+An `IfcSpace` is a volume of air bounded by walls, floor and ceiling. It's a spatial element, like a storey, so it sits in the spatial tree: Bonsai aggregates each space under its storey. It has:
+
+- a **Name**, usually the room number (`0.01`),
+- a **LongName**, the room name (`Shop`),
+- a body shape, from which areas and volumes are calculated,
+- optionally a type (`IfcSpaceType`) for spaces that share properties, such as "office" or "WC".
+
+### IfcZone
+
+An `IfcZone` groups spaces for a purpose that cuts across the spatial tree: a fire compartment, a tenancy, a heating zone, a security zone. A space can belong to several zones at once. Zones don't contain anything physically. They're a grouping.
+
+## Make a space type
+
+Bonsai's space tool needs a space type to work with.
+
+1. In the Viewport header, choose **Add › IFC Element**.
+2. In the dialog, set the product to `IfcSpatialElementType` and the class to `IfcSpaceType`. Set **Name** `SP01`, **Description** `Usable floor space`, **Predefined Type** `SPACE`, and **Representation** **No Geometry**.
+3. Click **OK**.
+
+## Generate the spaces
+
+If you're starting here, open [`17-coverings.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/17-coverings.ifc).
+
+Bonsai can find a room's outline from the walls around it, the same way it found the floor finish in [Chapter 17](17-coverings-and-finishes.md). It cuts through the walls at **RL** above the default container and takes the closed area around the 3D cursor.
+
+1. Click the **Multi Object Tool** in the toolbar (the green cube). In the sidebar's **Tool** tab, set **Type Class** to `IfcSpaceType` and the type to **SP01**.
+2. Set the default container to **Ground Floor**.
+3. Place the 3D cursor inside the ground floor: ++shift+++right-click on the floor in a top view, or type **Location** in the sidebar's **View** tab (for example x 9, y 3).
+4. With nothing selected, press ++shift+g++ (**Generate**).
+
+![Screenshot 18-01 · The Multi Object Tool set to IfcSpaceType, with Generate](images/18-01-generate-space.png){ width="365" }
+
+Bonsai adds a space aggregated under the Ground Floor, following the inside faces of the walls: 17.32 m × 11.32 m. Repeat for Level 1 and Level 2, setting the default container and moving the cursor into that storey each time.
+
+!!! note "Spaces are hidden by default"
+    New spaces are added but not shown, so they don't hide everything else in the Viewport. To see and select them, click the **eye** toggle in the **Spatial Decomposition** header. That shows all spatial elements. Click it again to hide them.
+
+The spaces are 3.0 m high, Bonsai's default. That's enough for areas. For accurate volumes, set each space's height to the floor-to-soffit height in Part 4, where you'll also set up quantities properly.
+
+## Name and number the spaces
+
+Click each space, and in *Object Information › Object Attributes* set:
+
+| Storey | Name | LongName |
+| --- | --- | --- |
+| Ground Floor | `0.01` | `Shop` |
+| Level 1 | `1.01` | `Office` |
+| Level 2 | `2.01` | `Office` |
+
+The numbering convention here is *storey.room*. It's common, but not universal: follow your client's standard if they have one. The Outliner shows the new names as **IfcSpace/0.01** and so on.
+
+## Measure the spaces
+
+1. Show the spaces, and select all three.
+2. With the **Wall Tool** or **Slab Tool** active, click **Perform Quantity Take-off** (++shift+q++). You can also use the same button in *Object Information › Quantity Sets* (Part 4).
+
+Each space gets the standard `Qto_SpaceBaseQuantities` set: **NetFloorArea** 196.06 m², **GrossPerimeter** 57.28 m, and volumes based on the 3.0 m height.
+
+!!! warning "Select something first"
+    If nothing is selected, Bonsai calculates quantities for *every* element in the model. That's harmless, as it only adds base quantity sets, but it's probably not what you meant. Hidden objects can't be selected, so show the spaces first.
+
+## Group the spaces into zones
+
+The building has two tenancies: the shop on the ground floor and the offices above.
+
+1. Open *Properties › Services and Systems › Zones* and click **+** twice to add two zones.
+2. Click the first zone's **edit** icon (pencil) and set **Name** `Shop tenancy`, **LongName** `Ground floor shop`. Save.
+3. Rename the second `Office tenancy`, with the long name `Levels 1 and 2 offices`.
+4. Select space 0.01, highlight **Shop tenancy**, and click the **assign** icon (filled diamond).
+5. Select spaces 1.01 and 2.01, highlight **Office tenancy**, and click **assign**.
+
+![Screenshot 18-02 · The Zones panel with the two tenancies](images/18-02-zones-panel.png){ width="612" }
+
+The select icon (arrow) next to the zone buttons selects all the spaces in the highlighted zone. It's a quick way to check what's in a zone.
+
+## Common problems
+
+**++shift+g++ does nothing, or makes a space the size of the whole building.**
+: The cursor isn't inside an enclosed area at the cut height, or the default container is the wrong storey. Check both. Walls must meet at every corner.
+
+**The space includes the stair, or the columns aren't cut out.**
+: Space generation uses walls, columns, members, plates and virtual elements as boundaries, at the RL height. The stair isn't a boundary. In this edition's test, the two columns weren't cut out of the shop either. Edit the space if your measurement rules require it.
+
+**I can't find my spaces.**
+: They're hidden. See the note above.
+
+## Checkpoint
+
+[`18-spaces.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/18-spaces.ifc): everything from Chapter 17 plus space type SP01, spaces 0.01 *Shop*, 1.01 *Office* and 2.01 *Office* with base quantities, and zones *Shop tenancy* and *Office tenancy*. Running the take-off once with nothing selected also gave the other elements base quantity sets, which Part 4 uses.
+
+## Next
+
+[Chapter 19](19-custom-elements.md) covers elements that don't have a dedicated tool.

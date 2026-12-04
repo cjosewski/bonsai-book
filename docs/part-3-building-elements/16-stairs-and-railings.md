@@ -33,7 +33,7 @@ From these it works out the **Number of Risers**, the **Tread Rise** and the tot
 
 If you're starting here, open [`15-openings.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/15-openings.ifc).
 
-1. Click the **Stair Tool** in the toolbar.
+1. Click the **Stair Flight Tool** in the toolbar.
 2. Launch the Type Manager and click **Create New IfcStairFlightType**.
 3. Set **Name** to `ST01`, **Description** to `Concrete stair, ground floor to Level 1`, and **Representation** to **Stair**. Click **OK**.
 
