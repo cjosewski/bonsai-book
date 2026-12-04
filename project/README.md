@@ -58,5 +58,7 @@ Naming: `NN-short-description.ifc`, where `NN` is the chapter number. Every chec
 | `34-structural.ifc` | Chapter 34: force units and the analytical model of frame B, with supports and a dead load case |
 | `scripts/frame_b.py` | Chapter 34: the script that adds frame B's members and connections |
 | `35-services.ifc` | Chapter 35: DU-400x200 duct type, a supply air run with a bend on Level 1, system SA-01 with flow directions |
+| `36-handover.ifc` | Chapter 36: numbered windows and floor finishes, manufacturer and warranty data, the facilities contact |
+| `fm/kmu-cobie.xlsx` | Chapter 36: the COBie 2.4 export |
 
 Licence: CC BY-SA 4.0.

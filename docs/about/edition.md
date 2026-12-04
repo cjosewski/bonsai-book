@@ -20,13 +20,20 @@ Bonsai publishes a stable release roughly every two months, and each one carries
 | 3 · Building elements | Written, first draft |
 | 4 · Data | Written, first draft |
 | 5 · Documentation | Written, first draft |
-| 6 · Analysis and management | Planned |
+| 6 · Analysis and management | Written, first draft |
 | 7 · Coordination | Planned |
 | 8 · Extending Bonsai | Planned |
 
 "First draft" means the steps match the upstream documentation and source at the pinned version. It does **not** yet mean every step has been clicked through by a second person on all three operating systems. Chapters move to "Reviewed" when that has happened.
 
 ## Changelog
+
+### 2026-12-04: Part 6 · Analysis and management
+
+- Chapters 31–36 written and tested on Blender 5.2.5 and Bonsai 0.9.0post1 (Windows), with 12 screenshots, a structural diagram and six reference-project checkpoints, from `31-quantities.ifc` to `36-handover.ifc`.
+- New files in `project/`: the quantity summary, the cost CSV and XLSX export, the construction programme as Microsoft Project XML, the structural frame script `scripts/frame_b.py`, and the COBie export.
+- New [errata](../appendices/upstream-errata.md) E-10 to E-14: the ODS cost export's summary formula, three faults in the structural tools, and the COBie 2.4 engine failing on models with spaces.
+- Noted along the way: cost quantities assigned while a drawing is active miss the hidden elements; structural members can't be edited in Edit Mode, so Chapter 34 places them by script; Bonsai links no load case to an analysis model; Reset Animation leaves its date counter behind; COBie keys components by name. The chapters cover all of them.
 
 ### 2026-12-04: Part 5 · Documentation
 

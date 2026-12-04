@@ -1,9 +1,143 @@
 # 36. Facility management
 
---8<-- "planned.md"
+--8<-- "tested-on.md"
 
-## Planned scope
+A building is designed for a few years and operated for decades. At handover, the owner's facility managers want to know what they've got: which spaces, which maintainable assets, who made them, how long their warranties run. In this chapter you'll prepare the reference building's handover data and export it as **COBie**, the spreadsheet format many owners ask for.
 
-- Asset data for handover
-- COBie and FM handover data
-- Brickschema integration
+## Concepts
+
+### COBie
+
+COBie (*Construction Operations Building information exchange*) is a fixed set of spreadsheet tabs, each a list of things with set columns:
+
+| Sheet | One row per | From IFC |
+| --- | --- | --- |
+| Contact | Person or company | `IfcPersonAndOrganization` |
+| Facility, Floor, Space, Zone | Building, storey, space, zone | The spatial structure and zones |
+| Type | Kind of maintainable product | Element types of the classes COBie covers |
+| Component | Individual maintainable product | Occurrences of those types |
+| System | Group of components | `IfcSystem` and `IfcDistributionSystem` |
+| Job, Document, Attribute | Task, document, extra property | Tasks, documents, property sets |
+
+COBie is about **maintainable assets**: doors, windows, coverings, equipment. Walls, slabs, beams and columns aren't in it. Its rows are keyed by **name**, so two components called `W02` are one row.
+
+### Colour code
+
+COBie spreadsheets colour their columns: yellow for required, salmon for a reference to another sheet or a picklist, purple for external identifiers, green for optional. Bonsai's export follows that convention.
+
+## Prepare the data
+
+If you're starting here, open [`35-services.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/35-services.ifc).
+
+### Give components unique names
+
+The windows and floor finishes are named after their types: six windows are all `W02`. COBie would merge them into one row. Give each a number: `W02-01` to `W02-06`, ordered by storey, then from south to north and west to east.
+
+For a handful of elements, type the names in *Object Information › Object › Attributes*. For more, run this in the Python Console:
+
+```python
+import bonsai.tool as tool
+import ifcopenshell.util.element as E
+
+model = tool.Ifc.get()
+
+def position(element):
+    location = tool.Ifc.get_object(element).matrix_world.translation
+    return (E.get_container(element).Elevation, round(location.y, 2), round(location.x, 2))
+
+for element_type in model.by_type("IfcWindowType") + model.by_type("IfcCoveringType"):
+    occurrences = sorted(E.get_types(element_type), key=position)
+    if len(occurrences) < 2:
+        continue
+    for i, element in enumerate(occurrences, 1):
+        tool.Ifc.run("attribute.edit_attributes", product=element,
+                     attributes={"Name": f"{element_type.Name}-{i:02d}"})
+        tool.Ifc.get_object(element).name = f"{element.is_a()}/{element.Name}"
+```
+
+The window tags from [Chapter 27](../part-5-documentation/27-annotation.md) show the *type* name, so the drawings don't change. The door and roof covering are single, and keep their names.
+
+### Add manufacturer and warranty data
+
+COBie's Type sheet has columns for the manufacturer, model number and warranty. Bonsai fills them from standard property sets on the types. With [Chapter 22](../part-4-data/22-property-sets.md)'s property set tools, add to the door and window types:
+
+| Type | `Pset_ManufacturerTypeInformation` | | `Pset_Warranty` |
+| --- | --- | --- | --- |
+| | **Manufacturer** | **ModelLabel** | **WarrantyPeriod** |
+| D01 | Example Türen AG | ET-Double 1800 | P5Y |
+| W01 | Example Fenster GmbH | EF-Shop 2400 | P5Y |
+| W02 | Example Fenster GmbH | EF-Office 1500 | P5Y |
+
+The manufacturers are placeholders. `P5Y` is an ISO 8601 duration: five years.
+
+### Add a contact
+
+COBie's Contact sheet lists the people and companies responsible for the data. In **Project Overview › Stakeholders**:
+
+1. In **People**, click **Add Person**. With the pencil, set **Identification** `FM-01`, **GivenName** `Anna` and **FamilyName** `Becker`. Add an `IfcTelecomAddress` with the email `facilities@example.com` and a phone number.
+2. In **Organisations**, add one with **Identification** `KMU-FM` and **Name** `KMU Facilities`.
+3. In **Owner History**, choose that person and organisation and click **Add Person And Organisation**.
+
+## Export COBie
+
+1. Open the **Facility Management** tab and find **Handover › Facility Management**.
+2. Tick **Load from Memory** to export the model that's open.
+3. Choose **COBie 2.4 Legacy** as the engine, and **xlsx** as the format.
+4. Click **Convert To Spreadsheet** and save as `fm/kmu-cobie.xlsx`.
+
+!!! bug "Use the legacy COBie engine"
+    The **COBie 2.4** engine (the newer one) fails on any model with spaces: `TypeError: can only concatenate list (not "tuple") to list`. The legacy engine produces the same sheets. Listed as [E-14](../appendices/upstream-errata.md).
+
+![Screenshot 36-01 · The Type sheet, showing five of its columns](images/36-01-cobie-type.png)
+
+The export for the reference building:
+
+| Sheet | Rows | Notes |
+| --- | --- | --- |
+| Contact | 1 | Anna Becker, KMU Facilities |
+| Facility | 1 | Building A, in metres and EUR |
+| Floor | 4 | Ground Floor to Roof |
+| Space | 3 | With their classifications from Chapter 23 |
+| Zone | 3 | The office tenancy is two rows: one per space |
+| Type | 5 | FL-80, RF-260, D01, W01, W02 |
+| Component | 13 | Three floor finishes, the roof, the door, eight windows |
+| System | 0 | See below |
+| Job | 11 | The construction programme from Chapter 33 |
+| Document | 13 | Drawings, sheets and schedules from Part 5 |
+| Attribute | 96 | Properties of all the above |
+
+The file is in the repository as [`kmu-cobie.xlsx`](https://github.com/cjosewski/bonsai-book/raw/main/project/fm/kmu-cobie.xlsx).
+
+### Read it critically
+
+- **System is empty.** COBie systems list *components*, and duct segments and fittings aren't COBie component classes. A system of air terminals, fans or valves would appear.
+- **Job is the construction programme.** COBie's Job sheet is meant for *maintenance* jobs. Delete the construction rows before handover, or keep construction schedules in a separate file.
+- **`n/a` everywhere else.** Serial numbers, installation dates and replacement costs are blank because the model doesn't have them yet. They're usually added by the contractor at the end of construction, in the same property sets.
+- **CreatedBy is `n/a` for most rows.** Once a person and organisation exist, Bonsai records who created each new element, in its owner history. Everything modelled before that has none.
+
+Owners usually specify which COBie fields they require. Write those as an IDS ([Chapter 25](../part-4-data/25-ids-validation.md)) and check the model before exporting.
+
+### Other engines
+
+The **IFC Basic** engine writes a simpler spreadsheet: facilities, storeys, spaces, zones, element types, elements and systems, with classification codes in their own columns. It's a useful quick asset list. It too keys elements by name, and for the reference building it lists the zones and the structural analysis model as systems, and the length unit as millimetres although the model is in metres; check its output.
+
+**Merge Spreadsheets** combines exports from several models, such as one per building or discipline, into one.
+
+## Common problems
+
+**Components are missing.**
+: Two components have the same name. Give them unique names.
+
+**Manufacturer is `n/a`.**
+: The property must be on the *type*, in `Pset_ManufacturerTypeInformation`.
+
+**Convert To Spreadsheet is greyed out.**
+: Tick **Load from Memory**, or choose an IFC file.
+
+## Checkpoint
+
+[`36-handover.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/36-handover.ifc): everything from Chapter 35, with numbered windows and floor finishes, manufacturer and warranty data on the door and window types, and the facilities contact. The COBie export is in [`project/fm/`](https://github.com/cjosewski/bonsai-book/tree/main/project/fm).
+
+## Next
+
+That completes Part 6. [Part 7](../part-7-coordination/index.md) takes the model out into the project team: federation, clash detection and BCF.
