@@ -55,5 +55,7 @@ Naming: `NN-short-description.ifc`, where `NN` is the chapter number. Every chec
 | `costs/design-estimate.csv`, `costs/design-stage-estimate.xlsx` | Chapter 32: the cost CSV for import, and the XLSX export |
 | `33-work-schedule.ifc` | Chapter 33: "Construction programme" work schedule with tasks, dependencies, outputs and a 5-day calendar |
 | `schedules/construction-programme.xml` | Chapter 33: the programme exported as Microsoft Project XML |
+| `34-structural.ifc` | Chapter 34: force units and the analytical model of frame B, with supports and a dead load case |
+| `scripts/frame_b.py` | Chapter 34: the script that adds frame B's members and connections |
 
 Licence: CC BY-SA 4.0.

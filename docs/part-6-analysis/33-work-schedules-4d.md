@@ -134,7 +134,7 @@ Elements of tasks that haven't started are hidden, elements under construction a
 Bonsai keyframes every element's visibility and colour: 327 frames, about 14 seconds at 24 fps. Press ++space++ in the viewport to play it. Each element appears in green when its task starts and fades to its normal colour as the task finishes. **Add Camera** adds a camera for rendering the animation to a video with Blender's usual render settings.
 
 !!! warning "Reset before you carry on modelling"
-    The snapshot and the animation hide elements and colour them with keyframes. Click **Reset Animation** when you're done, or elements stay hidden and the viewport stays in object colours.
+    The snapshot and the animation hide elements and colour them with keyframes. Click **Reset Animation** when you're done, or elements stay hidden and the viewport stays in object colours. Reset Animation leaves behind the date counter, a text object named `Timeline`: delete it in the Outliner. It's a Blender object only, not part of the IFC.
 
 ## Exchange with scheduling software
 
