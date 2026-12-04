@@ -36,5 +36,7 @@ Naming: `NN-short-description.ifc`, where `NN` is the chapter number. Every chec
 | `19-custom-elements.ifc` | Chapter 19: the shop counter as IfcFurniture |
 | `20-types.ifc` | Chapter 20: occurrences named by type, unused types purged |
 | `21-materials.ifc` | Chapter 21: surface styles and physical properties on every material |
+| `22-psets.ifc` | Chapter 22: standard property sets on every type, an occurrence override, the KMU_Handover custom set |
+| `templates/kmu-psets.ifc` | Chapter 22: property set template for KMU_Handover |
 
 Licence: CC BY-SA 4.0.
