@@ -6,6 +6,8 @@
   //   Production branch: main
   "name": "bonsai-book",
   "compatibility_date": "2026-12-03",
+  // Branch and PR builds run `wrangler preview`, which requires this block (may be empty).
+  "previews": {},
   "assets": {
     // MkDocs writes the built site here; only this folder is published.
     "directory": "./site",
