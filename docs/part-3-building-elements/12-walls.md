@@ -97,7 +97,7 @@ Bonsai creates four walls on the Ground Floor and joins them at the corners. Bec
 ## Give the type its real layers
 
 1. Click any one of the new walls.
-2. In *Properties › Geometry and Materials › Object Materials*, the panel reads **Inherited Material: EW-340**: the wall gets its layers from its type. Click the **edit** icon (pencil).
+2. In *Properties › Geometry and Materials › Object Materials*, the panel starts with **Inherited Material**: the wall gets its layers from its type. It shows the name of the type's layer set, which is empty for now, so it reads *Unnamed*. Click the **edit** icon (pencil).
 3. Under **Material Layers**, the existing 200 mm layer is listed between **Interior** at the top and **Exterior** at the bottom. Click its **edit** icon, set its material to *Render*, its **LayerThickness** to `0.01` and its **Name** to `Render`, and click the tick to save the layer.
 4. In the drop-down above the list, choose *Mineral wool* and click **+**. A new layer is added on the inside. Edit it as before: `0.14` m, name *Mineral wool*.
 5. Add *Calcium silicate masonry* (`0.175` m) and *Gypsum plaster* (`0.015` m) the same way.

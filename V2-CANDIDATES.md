@@ -15,3 +15,5 @@ Add an entry whenever you cut something, or catch yourself wanting to expand a s
 ## Part 3 · Building elements
 
 - **Ch 12:** Interior wall types and partitions; curtain walls; sloped and clipped wall tops; walls extended to the underside of slabs and roofs; wall naming and numbering conventions; the BBIM custom offset property set; the in-viewport parametric edit mode; layer-based quantities.
+- **Ch 13:** Pitched, hipped and gable roofs with the roof tool; slabs stopping at the structure with continuous insulation past the slab edge; slab edge details and the custom slab reference offset; sloped slabs and ramps; lightened slabs and their quantities.
+- **Ch 14:** Steel frames from the steel libraries, with Butt and Mitre connections; beams modelled as downstands only; structural analysis models (Part 6); precise placement by typed coordinates instead of snapping; arrays of columns along a grid.

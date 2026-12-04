@@ -27,5 +27,7 @@ Naming: `NN-short-description.ifc`, where `NN` is the chapter number. Every chec
 | `10-georeferenced.ifc` | Chapter 10: projected CRS and map conversion |
 | `11-libraries.ifc` | Chapter 11: first wall, slab, column and door types |
 | `12-walls.ifc` | Chapter 12: EW-340 wall type and exterior walls on three storeys |
+| `13-slabs.ifc` | Chapter 13: SL-220 slab type, four slabs, walls trimmed to the slabs |
+| `14-structure.ifc` | Chapter 14: column and beam types, two columns and a beam on grid B |
 
 Licence: CC BY-SA 4.0.
