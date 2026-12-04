@@ -39,5 +39,6 @@ Naming: `NN-short-description.ifc`, where `NN` is the chapter number. Every chec
 | `22-psets.ifc` | Chapter 22: standard property sets on every type, an occurrence override, the KMU_Handover custom set |
 | `templates/kmu-psets.ifc` | Chapter 22: property set template for KMU_Handover |
 | `23-classification.ifc` | Chapter 23: Uniclass on every type and space; DIN 277-2 room-use codes from the bSDD |
+| `24-bulk.ifc` | Chapter 24: KMU_Handover cost group and supplier on all external walls |
 
 Licence: CC BY-SA 4.0.
