@@ -22,3 +22,8 @@ Add an entry whenever you cut something, or catch yourself wanting to expand a s
 - **Ch 17:** Ceilings and ceiling grids; external cladding as coverings; skirting and wall tiling; flat-roof falls, upstands and outlets; coverings driven by space boundaries; finishes schedules.
 - **Ch 18:** Subdividing floors into rooms with partitions; space heights to soffit and accurate volumes; space boundaries for energy analysis; fire compartments and other zone types; area measurement standards (gross, net, usable) and their differences between countries.
 - **Ch 19:** Furniture layouts from the furniture library; equipment with ports (Part 6); custom extruded profiles from sketches; representation choices and file size; converting proxies from other software into proper classes.
+
+## Part 4 · Data
+
+- **Ch 20:** Custom occurrence naming functions; type geometry with representation maps; converting untyped elements into typed ones in bulk; type libraries with property sets.
+- **Ch 21:** Constituent sets for windows and doors; textures and render styles; material property sets for acoustics and fire; material layer property sets; external styles from Blender materials.

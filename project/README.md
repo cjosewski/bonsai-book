@@ -34,5 +34,7 @@ Naming: `NN-short-description.ifc`, where `NN` is the chapter number. Every chec
 | `17-coverings.ifc` | Chapter 17: floor finishes on three storeys and the roof build-up |
 | `18-spaces.ifc` | Chapter 18: spaces with names, numbers and quantities; tenancy zones |
 | `19-custom-elements.ifc` | Chapter 19: the shop counter as IfcFurniture |
+| `20-types.ifc` | Chapter 20: occurrences named by type, unused types purged |
+| `21-materials.ifc` | Chapter 21: surface styles and physical properties on every material |
 
 Licence: CC BY-SA 4.0.
