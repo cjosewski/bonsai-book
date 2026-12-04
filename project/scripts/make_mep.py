@@ -43,7 +43,12 @@ if not storey:
     )
     ifcopenshell.api.geometry.edit_object_placement(model, product=storey)
 duct_type = next(t for t in model.by_type("IfcDuctSegmentType") if t.Name == "DU-400x200")
-profile = ifcopenshell.util.element.get_material(duct_type).MaterialProfiles[0].Profile
+material_profile = ifcopenshell.util.element.get_material(duct_type).MaterialProfiles[0]
+profile = material_profile.Profile
+# Quick Create gave the architect's duct type the project's first material
+# (render); the consultant's ducts are galvanised steel.
+steel = ifcopenshell.api.material.add_material(model, name="Galvanised steel", category="steel")
+material_profile.Material = steel
 body = ifcopenshell.util.representation.get_context(model, "Model", "Body", "MODEL_VIEW")
 
 
