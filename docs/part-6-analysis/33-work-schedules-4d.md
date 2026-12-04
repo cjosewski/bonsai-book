@@ -147,9 +147,9 @@ Planners rarely build programmes in Blender. Bonsai reads and writes their forma
 | Asta Powerproject (PP) | Yes | No |
 | CSV | Yes | No |
 
-The CSV import is the icon next to the **+** in *Work Schedules*. The others are operators without a button at this version. Run them from Blender's Python console, for example `bpy.ops.bim.import_msp('INVOKE_DEFAULT')`, which opens a file browser. With *Developer Extras* on in *Preferences › Interface*, ++f3++ also finds them by name: **Import P6**, **Import MSP**, **Export MSP**.
+They're in Blender's **File** menu: **File › Import** has *Work Schedule (.csv)*, *P6 (.xml)*, *P6 (.xer)*, *Powerproject (.pp)* and *Microsoft Project (.xml)*; **File › Export** has *P6 (.xml)* and *Microsoft Project (.xml)*. The CSV import is also the icon next to the **+** in *Work Schedules*.
 
-The programme exported with **Export MSP** is in the repository as [`construction-programme.xml`](https://github.com/cjosewski/bonsai-book/blob/main/project/schedules/construction-programme.xml). It carries the tasks, durations, dates, dependencies, critical flags and the 5-day calendar. It doesn't carry the outputs: the link to the model lives only in the IFC. **Export MSP** exports the file's first work schedule, whichever one is being edited.
+The programme exported with **File › Export › Microsoft Project (.xml)** is in the repository as [`construction-programme.xml`](https://github.com/cjosewski/bonsai-book/blob/main/project/schedules/construction-programme.xml). It carries the tasks, durations, dates, dependencies, critical flags and the 5-day calendar. It doesn't carry the outputs: the link to the model lives only in the IFC. The export takes the file's first work schedule, whichever one is being edited.
 
 An imported programme has no outputs. The workflow is: import the planner's programme, assign outputs in Bonsai, and re-import updated dates as the programme moves.
 

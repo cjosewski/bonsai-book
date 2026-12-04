@@ -1,9 +1,102 @@
 # 41. Interoperability
 
---8<-- "planned.md"
+--8<-- "tested-on.md"
 
-## Planned scope
+IFC is the common language, but every tool speaks it with an accent. A model exported from SketchUp, Revit or Archicad arrives in Bonsai as valid IFC that still looks and behaves differently from one you modelled yourself, and a Bonsai model arriving in those tools loses some of what made it useful. This chapter is about knowing what to expect in each direction, and the checks that save you from surprises.
 
-- Receiving models from Revit, Archicad, Tekla and FreeCAD
-- Sending Bonsai models to them: what survives and what doesn't
-- Geometry-only import for visualisation
+## What IFC carries well, and what it doesn't
+
+| Usually survives | Often lost or changed |
+| --- | --- |
+| Element classes, names, GlobalIds | Parametric behaviour: a wall is just a solid or a mesh in the other tool |
+| Geometry, placed correctly | Editability: imported elements are often "dumb" geometry |
+| Storeys, spaces, zones | Element joins and openings that update automatically |
+| Property and quantity sets | Custom property sets, unless mapped on export and import |
+| Materials and layer sets | Styles beyond simple colours |
+| Types | Drawings, sheets and annotation |
+| Classifications | Cost, schedule, structural and system data, depending on the tool |
+
+The upshot: IFC is excellent for **coordination** (Part 7), **handover** (Chapter 36) and **checking** (Chapter 25). It's a poor way to hand an editable design from one authoring tool to another, whichever two tools they are.
+
+## Receiving a model from another tool
+
+buildingSMART publishes small test models exported from real tools. The *Simple-Scene* architecture model, exported from SketchUp with the IFC Manager plug-in, comes in IFC2X3 and IFC4 versions: download both from the [Sample-Test-Files repository](https://github.com/buildingSMART/Sample-Test-Files).
+
+Open the IFC4 one with **File › Open IFC Project**. It loads in a fraction of a second:
+
+![Screenshot 41-01 · buildingSMART's SketchUp sample house in Bonsai](images/41-01-sample-house.png){ width="480" }
+
+Now look at what you've got. The same house in its two versions:
+
+| | IFC2X3 export | IFC4 export |
+| --- | --- | --- |
+| Elements | 4 walls, 3 slabs, 1 roof, 1 furnishing, 5 proxies | 4 walls, 3 slabs, 1 roof, 1 furniture, 1 chimney, 3 proxies |
+| Geometry | `Brep` (faceted solids) | `Tessellation` (meshes) |
+| Length unit | Millimetres | Millimetres |
+| Georeferencing | None | Map conversion, grid north rotated 60° |
+
+Things to notice:
+
+- **Classes depend on the schema.** IFC2X3 has no `IfcChimney`, so the exporter wrote a proxy. Migrating the IFC2X3 file to IFC4 later doesn't bring the chimney back: a proxy stays a proxy.
+- **The walls aren't Bonsai walls.** They have a material but no layer set usage, and their geometry is a mesh. In Bonsai you can edit them as meshes (++tab++), but the Wall Tool's thickness, extend and join commands don't apply.
+- **Units are the sender's.** Bonsai converts on the fly; the file keeps millimetres. Mixed units only matter when you merge ([Chapter 38](38-merging-and-patching.md)), which converts the second model to the first's units.
+
+### A checklist for incoming models
+
+1. **Coordinates**: link it ([Chapter 37](37-federation.md)) and check it lands where your model is.
+2. **Classes**: count the proxies. Many proxies means the exporter's class mapping needs work; ask the sender to fix it at source.
+3. **Data**: check the property sets you need are there, with an IDS ([Chapter 25](../part-4-data/25-ids-validation.md)).
+4. **Validity**: run *Debug › Validate IFC File* ([Chapter 38](38-merging-and-patching.md#check-your-own-model-first)).
+5. **GlobalIds**: ask the sender to keep them stable between versions. Without that, clash and BCF history breaks ([Chapter 40](40-bcf.md)).
+
+### Geometry only
+
+For a visualisation, or as a backdrop you'll never query, **File › Import › IFC (Geometry Only)** brings a model into the current scene as plain Blender objects, without its IFC data. It doesn't touch your IFC file: the objects aren't IFC elements, and they aren't saved with your model.
+
+## Sending a Bonsai model to other tools
+
+The reference model is IFC4, and that's what to send: Revit, Archicad, Tekla, Vectorworks, Allplan and Solibri all read IFC4 Reference View files.
+
+### IFC2X3
+
+Some recipients still ask for IFC2X3. The **Migrate** patch recipe converts between versions ([Chapter 38](38-merging-and-patching.md)), and Bonsai warns that downgrading is lossy. For the reference model at this version, it doesn't get that far:
+
+| Migration | Result |
+| --- | --- |
+| SketchUp sample, IFC2X3 → IFC4 | Works. Some IFC4-only attributes are left empty, with warnings |
+| Reference model, IFC4 → IFC2X3 | Fails: 87 entities have no IFC2X3 equivalent |
+| Reference model's walls, slabs, windows and doors only, IFC4 → IFC2X3 | Fails: 23 entities |
+
+The failures are things IFC2X3 can't express: material profile sets (the columns and beams), georeferencing (`IfcMapConversion`), the `IfcDuration` warranty periods from Chapter 36, and schedule and classification attributes IFC2X3 doesn't have. Migrate stops rather than write a file that silently drops them.
+
+If IFC2X3 is a contract requirement, agree it before modelling starts, and model within what IFC2X3 can carry. Better: ask whether IFC4 is acceptable. Most tools have read it for years.
+
+### What the recipient sees
+
+Whatever tool opens a Bonsai IFC, expect:
+
+- **Walls, slabs, columns and beams as solids** with the right class, materials and properties, but not as native, editable walls with layers that update.
+- **Doors and windows as solids** placed in their openings, not as parametric families or objects.
+- **Your property sets and classifications**, if their importer maps them.
+- **No drawings.** Sheets and drawings stay in Bonsai; send PDFs or SVGs separately (Part 5).
+
+The recipient should *link* or *reference* the IFC, not open and edit it, for the reasons in [Chapter 37](37-federation.md).
+
+## Common problems
+
+**Elements from another tool are all `IfcBuildingElementProxy`.**
+: The exporter's class mapping is missing. Ask the sender to map their categories to IFC classes and export again.
+
+**The model arrives far away from mine.**
+: Different coordinate systems or origins. See [Chapter 37](37-federation.md#true-coordinates).
+
+**Migrate stops with a list of entities.**
+: The target schema can't express them. Send IFC4, or remove what can't be migrated first.
+
+## Checkpoint
+
+No model changes in this chapter.
+
+## Next
+
+[Chapter 42](42-large-models.md) covers working with models far bigger than the reference building.
