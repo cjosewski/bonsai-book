@@ -30,5 +30,6 @@ Naming: `NN-short-description.ifc`, where `NN` is the chapter number. Every chec
 | `13-slabs.ifc` | Chapter 13: SL-220 slab type, four slabs, walls trimmed to the slabs |
 | `14-structure.ifc` | Chapter 14: column and beam types, two columns and a beam on grid B |
 | `15-openings.ifc` | Chapter 15: parametric door and window types, south facade door and windows |
+| `16-stair.ifc` | Chapter 16: stair flight, stairwell opening and railing |
 
 Licence: CC BY-SA 4.0.

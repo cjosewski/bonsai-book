@@ -60,6 +60,11 @@ The slab traced from walls builds upwards from the storey elevation, so its top 
 1. Set **DirectionSense** to `NEGATIVE`.
 2. Click the **tick** at the top of the panel.
 
+!!! warning "Select only the slab"
+    Edits in **Object Materials** apply to *every selected element*, not just the one shown in the panel. After you trace a slab, the walls you traced are still selected. If you change DirectionSense then, the walls flip too and jump outside the grid. This was checked on Bonsai 0.9.0post1. Click the slab on its own before you edit it.
+
+    The same behaviour is useful on purpose: once all four slabs exist, you can select all of them and set DirectionSense once.
+
 ![Screenshot 13-01 · The slab's layer set usage, with DirectionSense set to NEGATIVE](images/13-01-slab-direction-sense.png){ width="612" }
 
 The slab flips to run from −0.220 to ±0.000. DirectionSense belongs to each slab (the usage), not to the type, so you'll set it on every slab you trace.
@@ -79,7 +84,7 @@ For each row:
 1. In *Spatial Decomposition*, highlight the storey and click **Set Default**.
 2. Select the walls in the last column.
 3. Press ++shift+a++ with the **Slab Tool** active.
-4. In **Object Materials**, set the new slab's **DirectionSense** to `NEGATIVE`.
+4. Click the new slab on its own, and in **Object Materials** set its **DirectionSense** to `NEGATIVE`.
 
 When you've finished, set the default container back to **Ground Floor**.
 
