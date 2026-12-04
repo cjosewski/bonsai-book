@@ -30,7 +30,18 @@ model = ifcpatch.execute(
 
 project = model.by_type("IfcProject")[0]
 project.Description = "Mechanical services, consultant model"
-storey = next(s for s in model.by_type("IfcBuildingStorey") if s.Name == "Ground Floor")
+storey = next((s for s in model.by_type("IfcBuildingStorey") if s.Name == "Ground Floor"), None)
+if not storey:
+    # ExtractElements only keeps storeys that contain extracted elements.
+    # Recreate the ground floor with the architect's GlobalId, so the two
+    # models agree on which storey is which.
+    original = next(s for s in ifcopenshell.open(source).by_type("IfcBuildingStorey") if s.Name == "Ground Floor")
+    storey = ifcopenshell.api.root.create_entity(model, ifc_class="IfcBuildingStorey", name="Ground Floor")
+    storey.GlobalId, storey.Elevation = original.GlobalId, original.Elevation
+    ifcopenshell.api.aggregate.assign_object(
+        model, products=[storey], relating_object=model.by_type("IfcBuilding")[0]
+    )
+    ifcopenshell.api.geometry.edit_object_placement(model, product=storey)
 duct_type = next(t for t in model.by_type("IfcDuctSegmentType") if t.Name == "DU-400x200")
 profile = ifcopenshell.util.element.get_material(duct_type).MaterialProfiles[0].Profile
 body = ifcopenshell.util.representation.get_context(model, "Model", "Body", "MODEL_VIEW")
