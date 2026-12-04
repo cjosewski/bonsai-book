@@ -66,5 +66,6 @@ Naming: `NN-short-description.ifc`, where `NN` is the chapter number. Every chec
 | `38-validated.ifc` | Chapter 38: Chapter 37's model cleaned until it validates without errors |
 | `clash/kmu-clash-sets.json` | Chapter 39: the two clash sets, services against structure and clearance |
 | `bcf/kmu-coordination.bcf` | Chapter 40: two coordination topics for the services consultant, BCF 2.1 |
+| `scripts/make_tower.py` | Chapter 42: generates the 20-storey test tower (not committed; about 5 MB) |
 
 Licence: CC BY-SA 4.0.

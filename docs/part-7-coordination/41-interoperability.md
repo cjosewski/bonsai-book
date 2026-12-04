@@ -51,7 +51,12 @@ Things to notice:
 
 ### Geometry only
 
-For a visualisation, or as a backdrop you'll never query, **File › Import › IFC (Geometry Only)** brings a model into the current scene as plain Blender objects, without its IFC data. It doesn't touch your IFC file: the objects aren't IFC elements, and they aren't saved with your model.
+For a visualisation, or a backdrop you'll never query, **File › Import › IFC (Geometry Only)** brings a model in as plain Blender objects, without its IFC data.
+
+!!! danger "Not with your project open"
+    The import converts the **whole scene** to plain Blender objects, not just the imported model. With the reference model open, its objects lose their IFC data and the project closes. Undo doesn't bring it back; reopen the IFC file. See [erratum E-20](../appendices/upstream-errata.md).
+
+    Import into a new, empty Blender file, save that as a `.blend`, and append its objects (**File › Append**) where you need them.
 
 ## Sending a Bonsai model to other tools
 

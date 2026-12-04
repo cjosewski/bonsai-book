@@ -21,12 +21,20 @@ Bonsai publishes a stable release roughly every two months, and each one carries
 | 4 · Data | Written, first draft |
 | 5 · Documentation | Written, first draft |
 | 6 · Analysis and management | Written, first draft |
-| 7 · Coordination | Planned |
+| 7 · Coordination | Written, first draft |
 | 8 · Extending Bonsai | Planned |
 
 "First draft" means the steps match the upstream documentation and source at the pinned version. It does **not** yet mean every step has been clicked through by a second person on all three operating systems. Chapters move to "Reviewed" when that has happened.
 
 ## Changelog
+
+### 2026-12-04: Part 7 · Coordination
+
+- Chapters 37–42 written and tested on Blender 5.2.5 and Bonsai 0.9.0post1 (Windows), with 9 screenshots and two reference-project checkpoints, `37-federated.ifc` and `38-validated.ifc`.
+- New files in `project/`: the services consultant's model `disciplines/kmu-mep.ifc` and the script that made it, the clash sets, a BCF file with two coordination topics, and the tower generator `scripts/make_tower.py` for Chapter 42.
+- New [errata](../appendices/upstream-errata.md) E-15 to E-20: the link georeferencing indicator with relative paths, **Load from Memory** changing the open model, Optimise producing invalid files, smart clash grouping needing scikit-learn, BCF viewpoints failing on grid axes and links, and **IFC (Geometry Only)** import stripping the open project.
+- Fixed: checkpoints `34-structural.ifc` to `36-handover.ifc` defined the linear moment unit incorrectly (25 validation errors). They now use N·m/m. Chapter 38 starts from a model that validates without errors.
+- Noted along the way: clash BCF export writes one file per clash set and leaves a clash camera and a reduced render resolution behind; migrating the reference model to IFC2X3 fails on 87 entities; turning off **Load Geometry** barely speeds up loading. The chapters cover them.
 
 ### 2026-12-04: Part 6 · Analysis and management
 
