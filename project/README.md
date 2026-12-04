@@ -2,8 +2,29 @@
 
 The book follows one building from an empty file to coordinated documentation. Each chapter that changes the model saves a checkpoint here, so a reader can start any chapter without doing the ones before it.
 
-Naming: `NN-short-description.ifc`, where `NN` is the chapter number. Save every checkpoint with the Bonsai version named in `docs/about/edition.md`.
+## The building
 
-No checkpoints yet. Part 1 explores a sample model and creates a throwaway one. The reference project starts in Part 2.
+| | |
+| --- | --- |
+| Use | Shops on the ground floor, offices above |
+| Footprint | 18 m × 12 m |
+| Grid | 01–04 at 6 m centres along X; A–C at 6 m centres along Y |
+| Storeys | Ground Floor ±0.000 · Level 1 +4.000 · Level 2 +7.200 · Roof +10.400 |
+| Schema and units | IFC4, metres, square metres, cubic metres |
+| Location (illustrative) | Karlsruhe, Germany · ETRS89 / UTM zone 32N (EPSG:25832) |
+
+The coordinates are made up for teaching. They are not survey data.
+
+## Files
+
+Naming: `NN-short-description.ifc`, where `NN` is the chapter number. Every checkpoint is saved with the Bonsai version named in `docs/about/edition.md`.
+
+| File | State after |
+| --- | --- |
+| `07-project-setup.ifc` | Chapter 7: schema, units, header and project name |
+| `08-spatial-structure.ifc` | Chapter 8: site, building and four storeys |
+| `09-grids.ifc` | Chapter 9: structural grid |
+| `10-georeferenced.ifc` | Chapter 10: projected CRS and map conversion |
+| `11-libraries.ifc` | Chapter 11: first wall, slab, column and door types |
 
 Licence: CC BY-SA 4.0.

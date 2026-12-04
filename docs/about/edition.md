@@ -16,7 +16,7 @@ Bonsai publishes a stable release roughly every two months, and each one carries
 | Part | Status |
 | --- | --- |
 | 1 · Foundations | Written, first draft |
-| 2 · Project setup | Planned |
+| 2 · Project setup | Written, first draft |
 | 3 · Building elements | Planned |
 | 4 · Data | Planned |
 | 5 · Documentation | Planned |
@@ -27,6 +27,12 @@ Bonsai publishes a stable release roughly every two months, and each one carries
 "First draft" means the steps match the upstream documentation and source at the pinned version. It does **not** yet mean every step has been clicked through by a second person on all three operating systems. Chapters move to "Reviewed" when that has happened.
 
 ## Changelog
+
+### 2026-12-04: Part 2 · Project setup
+
+- Chapters 7–11 written and every step clicked through on Blender 5.2.5 and Bonsai 0.9.0post1 (Windows), with 8 screenshots.
+- Five reference-project checkpoints added to `project/`, from `07-project-setup.ifc` to `11-libraries.ifc`, each checked with IfcOpenShell.
+- Noted along the way: typing a storey elevation in Spatial Decomposition moves the storey but leaves the `Elevation` attribute empty, and the georeferencing panel starts with `EPSG:3857`. Chapters 8 and 10 cover both.
 
 ### 2026-12-04: Part 1 screenshots
 

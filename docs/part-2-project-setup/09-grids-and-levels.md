@@ -1,10 +1,68 @@
 # 9. Grids and levels
 
---8<-- "planned.md"
+--8<-- "tested-on.md"
 
-## Planned scope
+A structural grid is the frame everyone on a project refers to: "the column at B/03", "the wall between grids 01 and 02". In IFC the grid is a real object, `IfcGrid`, that travels with the model, so a structural engineer opening your file sees the same lines and labels you do. In this chapter you'll add the reference building's grid.
 
-- Creating an IfcGrid and editing axes
-- Naming conventions for axes and storeys
-- Snapping elements to grid intersections
-- Grids that span storeys
+## Concepts
+
+An `IfcGrid` is made of axes (`IfcGridAxis`). Each axis is a line with a tag, such as `A` or `03`. The axes are grouped in two directions:
+
+- **U axes** run parallel to X and are spaced along Y. Bonsai tags them with letters: A, B, C…
+- **V axes** run parallel to Y and are spaced along X. Bonsai tags them with zero-padded numbers: 01, 02, 03…
+
+Like any other element, the grid is contained in a storey. Bonsai puts it in the default container, which for the reference building is the Ground Floor.
+
+!!! note "Levels"
+    Many CAD tools have a separate "level" object for horizontal datums. In IFC, the storeys you set up in [Chapter 8](08-spatial-structure.md) *are* the levels. There's nothing more to add for the reference building.
+
+## Add the grid
+
+The reference building is 18 m × 12 m: four grid lines at 6 m along X (01–04) and three at 6 m along Y (A–C). If you're starting here, open [`08-spatial-structure.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/08-spatial-structure.ifc).
+
+1. Check that *Project Overview › Spatial Decomposition* reads **Default: Ground Floor**.
+2. Make sure you're in Object Mode, with nothing selected.
+3. Below the spatial tree, open **Grids** and click **Add Grids**.
+4. Bonsai adds a 3 × 3 grid at 10 m. Open the **Adjust Last Operation** panel in the bottom-left corner of the 3D Viewport (or press ++f9++) and set:
+    - **U Spacing**: 6 m
+    - **Number of U Grids**: 3
+    - **V Spacing**: 6 m
+    - **Number of V Grids**: 4
+
+Each axis line runs 2 m past the outermost grid on each side, so the tags at both ends sit clear of the building.
+
+Press ++7++ on the numeric keypad for a top view, then hover over the Viewport and press ++home++ to fit the grid on screen.
+
+![Screenshot 09-01 · The reference grid from above, with axis tags labelled](images/09-01-grid-top-view.png){ width="695" }
+
+The Outliner now has an **IfcGrid/Grid** object and seven **IfcGridAxis** objects, tagged A–C and 01–04.
+
+!!! warning "Adjust it now"
+    The **Adjust Last Operation** panel only works for the operation you just did. Once you do something else, the panel changes, and you'd have to delete the grid and add it again.
+
+## Show, hide and lock the grid
+
+The **Grids** header has two toggles:
+
+- The **eye** shows and hides all grids.
+- The **padlock** stops you from selecting grid axes by accident while you model. Leave it on unless you're editing the grid.
+
+## Naming conventions
+
+The reference building uses Bonsai's defaults: letters for one direction, numbers for the other. That convention is common but not universal, and some offices swap the two or skip letters that look like numbers, such as I and O. Follow the project's standard if it has one, and keep the tags short. People read them off drawings and say them aloud on site.
+
+## Common problems
+
+**Add Grids is greyed out.**
+: You're in Edit Mode. Press ++tab++ to go back to Object Mode.
+
+**The Adjust Last Operation panel is missing.**
+: You did something after adding the grid, or the panel is collapsed. If it's collapsed, click its header. If it's gone, delete **IfcGrid/Grid** and its axes, and add the grid again.
+
+## Checkpoint
+
+[`09-grids.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/09-grids.ifc): everything from Chapter 8 plus a grid with axes A–C and 01–04 at 6 m centres, contained in the Ground Floor.
+
+## Next
+
+[Chapter 10](10-georeferencing.md) places the building at its real-world location.

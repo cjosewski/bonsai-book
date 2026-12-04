@@ -1,10 +1,84 @@
 # 11. Libraries and reusable types
 
---8<-- "planned.md"
+--8<-- "tested-on.md"
 
-## Planned scope
+In Bonsai you rarely model a wall from nothing. You pick a wall *type*, which carries the thickness, the material layers and the properties, and place occurrences of it. This chapter brings the reference building's first types into the project from a library file: one wall, one slab, one column and one door.
 
-- Element type libraries and why you should model from them
-- Appending types from another IFC file
-- Building an office library: walls, slabs, doors and windows
-- Sharing libraries across projects
+## Concepts
+
+### Why model from types
+
+[Chapter 1](../part-1-foundations/01-bim-and-ifc.md) introduced types and occurrences. A type such as *WAL200* holds everything its occurrences share. Change the type, and every wall of that type follows. Schedules can count by type, and specifications can refer to it by name. A model built from a few well-defined types is easier to check, cost and change than one where every wall is a one-off.
+
+### A library is an IFC file
+
+A Bonsai library is an ordinary IFC file that holds types and the things they need: materials, profiles and styles. Libraries can group their contents into one or more `IfcProjectLibrary` entities. When you append a type, Bonsai copies it and everything it depends on into your project. After that the copy is yours: changing the library later doesn't change the project, and the other way round.
+
+Bonsai ships with several libraries, including:
+
+| Library | Contents |
+| --- | --- |
+| IFC4 Demo Library | A small set of generic walls, slabs, columns, beams, doors, windows and coverings |
+| IFC4 EU Steel, IFC4 US Steel, IFC4 AU Steel | Standard steel sections |
+| IFC4 Furniture Library | Furniture |
+| IFC4 Entourage Library, IFC4 Landscape Library | Entourage and landscape objects |
+
+IFC2X3 and IFC4X3 versions of the demo library are included too.
+
+## Append types from the demo library
+
+If you're starting here, open [`10-georeferenced.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/10-georeferenced.ifc).
+
+1. Open *Project Overview › Project Setup › Project Library*.
+2. In the drop-down at the top, choose **IFC4 Demo Library**. To use a library file of your own, click the **folder** icon instead and browse to it.
+3. The second row shows the file that's loaded, *IFC4 Demo Library - IFC4*. The drop-down under it chooses one of the file's project libraries. This file has one: **Bonsai Demo Library**.
+4. The list shows `IfcTypeProduct`. Click the **triangle** beside it to open it, and you'll see one row per type class, with a count on each.
+5. Open `IfcWallType`. Click the **paperclip** (append) button on **WAL200**.
+6. Click the **back** button (the arrow with a bar, above the list) to return to the classes.
+7. Repeat for **FLR200** under `IfcSlabType`, **C1** under `IfcColumnType` and **DT01** under `IfcDoorType`.
+
+![Screenshot 11-01 · The Project Library after appending WAL200: the folder button, the append button and the tick](images/11-01-project-library.png){ width="612" }
+
+A **tick** replaces the paperclip on types already in your project, so you can't append the same one twice by accident. The **diamond** next to it is for *declaring* a type as part of a project library, which matters when you build a library of your own. You don't need it here.
+
+The four types are now in the project's `IfcTypeProduct` collection in the Outliner. They have no occurrences yet. You'll place walls, slabs, columns and doors from them in Part 3.
+
+## What came with the types
+
+Each type brought its material definition:
+
+| Type | Class | Material |
+| --- | --- | --- |
+| WAL200 | `IfcWallType` | Layer set: one 200 mm layer |
+| FLR200 | `IfcSlabType` | Layer set: one 200 mm layer |
+| C1 | `IfcColumnType` | Profile set |
+| DT01 | `IfcDoorType` | None |
+
+The demo library's layers all use a placeholder material called *Unknown*. That's fine for learning. For a real project, you'd give each type real materials, such as concrete, masonry or insulation, with their own layers. Part 3 covers that.
+
+## Building your own office library
+
+The demo library is a starting point. Most offices keep their own: the wall build-ups, slab types and door types they actually specify, with their standard property sets filled in. A library file is a normal IFC project, so you can build one with everything in this book and load it with the **folder** button.
+
+Two habits help:
+
+- **Keep the library under version control**, like the book's own files, so you can see what changed and when.
+- **Append, don't link.** Appended types are a snapshot. When the library improves, update projects on purpose, not by accident.
+
+## Common problems
+
+**There's a tick where the paperclip should be.**
+: The type is already in the project. Look for it in the Outliner's `IfcTypeProduct` collection.
+
+**Materials end up duplicated.**
+: By default Bonsai reuses materials, profiles and styles that have the same name as ones already in the project. Holding ++alt++ while you click the paperclip turns that off and can create duplicates, so only do it on purpose.
+
+## Checkpoint
+
+[`11-libraries.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/11-libraries.ifc): everything from Chapter 10 plus the types WAL200, FLR200, C1 and DT01 from the IFC4 Demo Library.
+
+That's the reference project set up: schema and units, a named project, a spatial structure, a grid, a location and a starter set of types. Part 3 starts modelling with them.
+
+## Next
+
+Part 3 · Building elements. Until it's written, the [glossary](../appendices/glossary.md) and the [further resources](../appendices/further-resources.md) are good places to keep reading.
