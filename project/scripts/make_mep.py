@@ -60,7 +60,7 @@ def placement(origin, direction):
 def add_port(segment, origin, direction, flow):
     port = ifcopenshell.api.system.add_port(model, element=segment)
     port.PredefinedType = "DUCT"
-    port.SystemType = "SUPPLYAIR"
+    port.SystemType = "VENTILATION"
     port.FlowDirection = flow
     ifcopenshell.api.geometry.edit_object_placement(model, product=port, matrix=placement(origin, direction))
     return port
