@@ -35,3 +35,4 @@ Add an entry whenever you cut something, or catch yourself wanting to expand a s
 ## Part 5 · Documentation
 
 - **Ch 26:** Underlays and shading styles; Freestyle linework; perspective model views; interior elevations; drawing linked models; view templates by duplicating drawings; cut heights for split-level plans; site plans with georeferenced coordinates.
+- **Ch 27:** Annotation types (presets) and the Annotation Type Manager; leaders and notes; fill areas and hatches by hand; revision clouds; plan level marks and spot heights; tagging every room and door on all storeys; rotation modes for tags; falls on flat roofs.

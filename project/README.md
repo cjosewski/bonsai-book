@@ -43,5 +43,6 @@ Naming: `NN-short-description.ifc`, where `NN` is the chapter number. Every chec
 | `25-validated.ifc` | Chapter 25: Warranty added; passes every specification in `ids/kmu-requirements.ids` |
 | `ids/kmu-requirements.ids` | Chapter 25: the reference project's IDS; `ids/make_ids.py` regenerates it with IfcTester |
 | `26-drawings.ifc` | Chapter 26: ground floor and Level 1 plans, Level 1 RCP, south elevation, east section |
+| `27-annotation.ifc` | Chapter 27: room label, door and window tags, stair arrow, dimensions; tidied grid and level marks |
 
 Licence: CC BY-SA 4.0.
