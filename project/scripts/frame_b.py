@@ -49,8 +49,19 @@ if "FORCEUNIT" not in units:
     derived = [
         ifcopenshell.api.unit.add_derived_unit(model, "LINEARFORCEUNIT", None, {newton: 1, metre: -1}),
         ifcopenshell.api.unit.add_derived_unit(model, "PLANARFORCEUNIT", None, {newton: 1, metre: -2}),
-        ifcopenshell.api.unit.add_derived_unit(model, "LINEARMOMENTUNIT", None, {newton: 1}),
     ]
+    # N·m/m: the length appears twice, so build it directly (IFC rejects a
+    # derived unit with a single element of exponent 1)
+    derived.append(
+        model.createIfcDerivedUnit(
+            [
+                model.createIfcDerivedUnitElement(newton, 1),
+                model.createIfcDerivedUnitElement(metre, 1),
+                model.createIfcDerivedUnitElement(metre, -1),
+            ],
+            "LINEARMOMENTUNIT",
+        )
+    )
     ifcopenshell.api.unit.assign_unit(model, units=[newton, *derived])
 
 created = {}
