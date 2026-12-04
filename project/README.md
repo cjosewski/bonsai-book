@@ -40,5 +40,7 @@ Naming: `NN-short-description.ifc`, where `NN` is the chapter number. Every chec
 | `templates/kmu-psets.ifc` | Chapter 22: property set template for KMU_Handover |
 | `23-classification.ifc` | Chapter 23: Uniclass on every type and space; DIN 277-2 room-use codes from the bSDD |
 | `24-bulk.ifc` | Chapter 24: KMU_Handover cost group and supplier on all external walls |
+| `25-validated.ifc` | Chapter 25: Warranty added; passes every specification in `ids/kmu-requirements.ids` |
+| `ids/kmu-requirements.ids` | Chapter 25: the reference project's IDS; `ids/make_ids.py` regenerates it with IfcTester |
 
 Licence: CC BY-SA 4.0.

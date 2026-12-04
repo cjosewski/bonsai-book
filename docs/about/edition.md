@@ -18,7 +18,7 @@ Bonsai publishes a stable release roughly every two months, and each one carries
 | 1 · Foundations | Written, first draft |
 | 2 · Project setup | Written, first draft |
 | 3 · Building elements | Written, first draft |
-| 4 · Data | Planned |
+| 4 · Data | Written, first draft |
 | 5 · Documentation | Planned |
 | 6 · Analysis and management | Planned |
 | 7 · Coordination | Planned |
@@ -27,6 +27,13 @@ Bonsai publishes a stable release roughly every two months, and each one carries
 "First draft" means the steps match the upstream documentation and source at the pinned version. It does **not** yet mean every step has been clicked through by a second person on all three operating systems. Chapters move to "Reviewed" when that has happened.
 
 ## Changelog
+
+### 2026-12-04: Part 4 · Data
+
+- Chapters 20–25 written and tested on Blender 5.2.5 and Bonsai 0.9.0post1 (Windows), with 20 screenshots and six reference-project checkpoints, from `20-types.ifc` to `25-validated.ifc`.
+- New files in `project/`: a property set template, `templates/kmu-psets.ifc`, and the reference project's IDS, `ids/kmu-requirements.ids`, with the script that generates it. The final checkpoint passes every specification in it.
+- Chapter 23 adds DIN 277-2 room-use codes live from the bSDD, so that section needs an internet connection.
+- Noted along the way: the Bulk Property Editor defaults each new row's measure type to `IfcAbsorbedDoseMeasure` and includes the active element even when it isn't selected; a bSDD search with the IFC class filter on finds nothing in dictionaries that don't link their classes to IFC. Chapters 23–25 cover all three.
 
 ### 2026-12-04: Part 3 · Building elements
 
