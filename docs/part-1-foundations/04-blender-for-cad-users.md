@@ -30,10 +30,7 @@ Orbiting turns around the centre of the view. Zoom to an object with ++numpad-de
 
 If you have no numeric keypad, use the **navigation gizmo** at the top right of the Viewport. Click an axis ball to look along it, drag the gizmo to orbit, drag the magnifier to zoom, drag the hand to pan, and click the grid icon to toggle perspective and orthographic. You can also turn on **Edit › Preferences › Input › Emulate Numpad**, which makes the number row act as a keypad.
 
-!!! screenshot "Screenshot 04-01 · Navigation gizmo"
-    **File:** `images/04-01-navigation-gizmo.png`  
-    **Setup:** Any model, default viewport.  
-    **Frame:** Top-right corner of the Viewport: axis gizmo, zoom, pan, camera and perspective/orthographic buttons. Label each.
+![Screenshot 04-01 · The navigation gizmo, labelled](images/04-01-navigation-gizmo.png){ width="580" }
 
 ### Walking through a building
 
@@ -49,10 +46,7 @@ For interiors, select the **Explore** tool in the toolbar and press ++shift+w++ 
 | Look at the selection on its own | ++numpad-slash++ (again to return) | *View › Local View* |
 | See through surfaces | ++alt+z++ | X-Ray button, top right of the Viewport |
 
-!!! screenshot "Screenshot 04-02 · X-Ray on"
-    **File:** `images/04-02-x-ray-on.png`  
-    **Setup:** FZK-Haus, perspective view from outside, X-Ray on.  
-    **Frame:** Viewport, with the X-Ray button visible and highlighted.
+![Screenshot 04-02 · FZK-Haus with X-Ray on](images/04-02-x-ray-on.png)
 
 Hiding only affects what you see. It doesn't change the IFC.
 

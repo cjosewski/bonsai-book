@@ -107,16 +107,13 @@ The Bonsai developers publish a daily build for people who want the newest fixes
 
 ## When Bonsai shows an error
 
-Bonsai is still alpha-quality software, and sometimes an operation fails with an error box full of Python. When that happens:
+Bonsai is still alpha-quality software, and sometimes an operation fails. When it does, a red **Bonsai experienced an error :(** panel appears at the top of the Properties panel, with buttons to **View the console for full logs**, **Copy Error Message To Clipboard** and **How Can I Fix This?**. The × at its top right dismisses it. When that happens:
 
 1. Click **Copy Error Message To Clipboard**.
 2. Save your work under a *new* file name if you can, so you don't overwrite a good file with a damaged one.
 3. Report the bug at [github.com/IfcOpenShell/IfcOpenShell/issues](https://github.com/IfcOpenShell/IfcOpenShell/issues/new). Paste the error, say what you were doing, and attach the IFC or screenshots if you can share them.
 
-!!! screenshot "Screenshot 02-06 · Bonsai error dialog"
-    **File:** `images/02-06-bonsai-error-dialog.png`  
-    **Setup:** Optional. Any Bonsai error popup showing **Copy Error Message To Clipboard**.  
-    **Frame:** The error popup only.
+![Screenshot 02-06 · Bonsai's error panel](images/02-06-bonsai-error-dialog.png){ width="607" }
 
 Reporting bugs is how Bonsai gets better. The developers are responsive, and a clear report with a sample file usually gets fixed quickly.
 

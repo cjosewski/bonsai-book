@@ -43,10 +43,7 @@ IfcProject
 
 If Blender's default cube, camera and light were in the scene, Bonsai clears them away.
 
-!!! screenshot "Screenshot 06-02 · The starting spatial tree"
-    **File:** `images/06-02-the-starting-spatial-tree.png`  
-    **Setup:** Immediately after New Metric (m) Project.  
-    **Frame:** Spatial Decomposition panel and Outliner side by side.
+![Screenshot 06-02 · The Outliner and Spatial Decomposition straight after New Metric (m) Project](images/06-02-the-starting-spatial-tree.png)
 
 ## Make an IFC element
 
@@ -55,14 +52,13 @@ Any Blender object becomes part of the IFC model once you give it an **IFC class
 1. Hover over the Viewport and choose **Add › Mesh › Cube**. It's just a Blender object for now, not part of the IFC.
 2. Make sure only the cube is selected (outlined in orange).
 3. Open *Properties › Object Information*.
-4. Set the **Products** drop-down to `IfcElement`, the **Class** drop-down to `IfcColumn`, and click **Assign IFC Class**.
+4. In the **Object** panel, change the **Products** drop-down from its default (`IfcElementType`, which is for types) to `IfcElement`.
+5. Set the **Class** drop-down to `IfcColumn`. Bonsai fills in **Predefined Type** (`COLUMN`) and **Contexts** (`Model/Body/MODEL_VIEW`, the 3D body) for you.
+6. Click **Assign IFC Class**.
 
-!!! screenshot "Screenshot 06-03 · Assigning an IFC class"
-    **File:** `images/06-03-assigning-an-ifc-class.png`  
-    **Setup:** Cube selected, Object Information, Products = IfcElement, Class = IfcColumn, before clicking Assign IFC Class.  
-    **Frame:** Class assignment panel with the **Assign IFC Class** button.
+![Screenshot 06-03 · Products IfcElement, Class IfcColumn, ready to assign](images/06-03-assigning-an-ifc-class.png){ width="607" }
 
-The cube is now an `IfcColumn`. Look at *Object Information › Spatial Container*: Bonsai has already placed it in the storey, because every IFC element needs a location.
+The cube is now an `IfcColumn`: the Object panel shows `IfcColumn[COLUMN]`, and the object is renamed `IfcColumn/Cube` in the Outliner. Look at the **Spatial Container** sub-panel: Bonsai has already placed it in *My Storey*, because every IFC element needs a location.
 
 !!! tip
     IFC doesn't care what an element looks like. You can make a cube-shaped door or a sphere-shaped wall, and the class still decides how other software treats it. Choosing the right class is your responsibility. The [IFC class search tool](https://bonsaibim.org/search-ifc-class.html) helps.
@@ -72,10 +68,7 @@ Fill in a little data to make it real:
 1. In *Object Information › Attributes*, click **Edit** (the pencil icon), set **Name** to `C-01`, and click **Save Attributes** (the check mark).
 2. Move the column up so it sits on the storey: hover over the Viewport and type ++g++ ++z++ `1` ++enter++ (the cube is 2 m tall and centred on its origin).
 
-!!! screenshot "Screenshot 06-04 · Editing the Name attribute"
-    **File:** `images/06-04-editing-the-name-attribute.png`  
-    **Setup:** Column selected, Attributes in edit mode, Name = C-01, before Save Attributes.  
-    **Frame:** Attributes panel with the Save Attributes check mark.
+![Screenshot 06-04 · Editing the Name attribute before Save Attributes](images/06-04-editing-the-name-attribute.png){ width="607" }
 
 ## Save the IFC
 
