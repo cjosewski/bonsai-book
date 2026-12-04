@@ -39,7 +39,7 @@ The site is a static-assets Cloudflare Worker, set up the same way as the author
 | Build command | `pip install -r requirements.txt && mkdocs build --strict` |
 | Deploy command | `npx wrangler deploy` |
 | Asset directory | `./site` |
-| Python | 3.14, from `.python-version` (preinstalled in the build image) |
+| Python | 3.14.8, from `.python-version`. Pin the exact version preinstalled in the Workers Builds image; any other version is compiled from source and adds about 3 minutes |
 
 ## Contributing
 
