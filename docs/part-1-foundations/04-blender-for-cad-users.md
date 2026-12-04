@@ -76,10 +76,7 @@ Blender transforms work differently from CAD commands. You press a key, move the
 
 So ++g++ ++z++ `3` ++enter++ moves the selection up three metres.
 
-!!! screenshot "Screenshot 04-03 · A typed move in progress"
-    **File:** `images/04-03-a-typed-move-in-progress.png`  
-    **Setup:** First-project column from Chapter 6 selected; G, Z, 3 pressed but not confirmed.  
-    **Frame:** Viewport showing the Z axis line and the header text with the typed value (`D: 3 m` or similar).
+![Screenshot 04-03 · A move in progress: G, Z, 3 reads D: 3 m along global Z](images/04-03-a-typed-move-in-progress.png)
 
 !!! warning "Scaling building elements"
     Don't use ++s++ to resize walls, slabs, columns or beams. Their size comes from IFC parameters: layer thicknesses, profiles, heights. Scaling the Blender object puts the two out of step. Part 3 shows the proper way to change each element's dimensions.
@@ -89,13 +86,12 @@ The *Geometry and Materials › Placement* panel in Properties shows and edits a
 ## Snapping
 
 1. Click the **magnet** icon at the top centre of the Viewport, or press ++shift+tab++, to turn snapping on.
-2. Open the drop-down next to it and choose what to snap to. Hold ++shift++ to pick more than one. **Vertex**, **Edge**, **Edge Center** and **Face** together work well for building work.
+2. Open the drop-down next to it and choose what to snap to under **Snap Target**. Hold ++shift++ to pick more than one. **Vertex**, **Edge**, **Edge Center** and **Face** together work well for building work.
 3. While moving something, hold ++ctrl++ to flip snapping on or off temporarily.
 
-!!! screenshot "Screenshot 04-04 · Snap targets"
-    **File:** `images/04-04-snap-targets.png`  
-    **Setup:** Snap drop-down open with Vertex, Edge, Edge Center and Face selected.  
-    **Frame:** Magnet icon and open drop-down.
+Further down the same drop-down, a **Bonsai Snap Target** section sets what Bonsai's own creation tools (Wall, Slab and so on) snap to. Part 3 covers it.
+
+![Screenshot 04-04 · The snapping drop-down with Vertex, Edge, Face and Edge Center selected](images/04-04-snap-targets.png){ width="350" }
 
 ## Measuring
 
@@ -104,10 +100,7 @@ The *Geometry and Materials › Placement* panel in Properties shows and edits a
 3. Drag from the first point to the second. Press ++x++, ++y++ or ++z++ while dragging to lock the line to an axis.
 4. To remove a measurement, click one of its ends and press ++delete++.
 
-!!! screenshot "Screenshot 04-05 · A measurement"
-    **File:** `images/04-05-a-measurement.png`  
-    **Setup:** FZK-Haus, top view, Measure tool active, one measurement across a room snapped wall to wall.  
-    **Frame:** Viewport around the measurement, with the length label readable.
+![Screenshot 04-05 · The Measure tool showing the external wall is 10 m long](images/04-05-a-measurement.png){ width="850" }
 
 For an element's overall size, see *Geometry and Materials › Placement › Derived Coordinates*. Measurements are only on screen. They aren't saved to the IFC.
 
@@ -117,6 +110,7 @@ Some Blender operations, such as duplicating, deleting and joining, would leave 
 
 | Key | In Bonsai |
 | --- | --- |
+| ++g++ | IFC move (Bonsai's move, which keeps the IFC placement in step; it behaves like Blender's ++g++) |
 | ++shift+d++ | IFC duplicate (creates a new IFC element with a new `GlobalId`) |
 | ++alt+d++ | IFC duplicate linked |
 | ++x++ / ++delete++ | IFC delete (++delete++ without confirmation) |

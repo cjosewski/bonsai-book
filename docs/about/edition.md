@@ -28,9 +28,10 @@ Bonsai publishes a stable release roughly every two months, and each one carries
 
 ## Changelog
 
-### 2026-12-04: first screenshots
+### 2026-12-04: Part 1 screenshots
 
-- First captures (05-01, 05-02) taken on Blender 5.2.5 and Bonsai 0.9.0post1 in a clean profile.
+- 31 of 33 Part 1 screenshots captured on Blender 5.2.5 and Bonsai 0.9.0post1 in a clean profile. Still to come: the Bonsai update button (02-05, needs a newer release to exist) and the first project in a web viewer (06-05).
+- Capturing exposed places where the text, following the official docs, no longer matched the UI. Chapters 2–6 now describe what's actually on screen: the Object panel and its sub-panels, the `IfcTypeProduct` collection, the grouped toolbar, the Bookmark tab, the error panel, the `Products` default, and Bonsai's own handling of ++g++. See errata E-5 and E-6.
 
 ### 2026-12-04: screenshot placeholders
 
