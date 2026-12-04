@@ -33,5 +33,6 @@ Naming: `NN-short-description.ifc`, where `NN` is the chapter number. Every chec
 | `16-stair.ifc` | Chapter 16: stair flight, stairwell opening and railing |
 | `17-coverings.ifc` | Chapter 17: floor finishes on three storeys and the roof build-up |
 | `18-spaces.ifc` | Chapter 18: spaces with names, numbers and quantities; tenancy zones |
+| `19-custom-elements.ifc` | Chapter 19: the shop counter as IfcFurniture |
 
 Licence: CC BY-SA 4.0.

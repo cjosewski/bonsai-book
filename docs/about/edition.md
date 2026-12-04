@@ -17,7 +17,7 @@ Bonsai publishes a stable release roughly every two months, and each one carries
 | --- | --- |
 | 1 · Foundations | Written, first draft |
 | 2 · Project setup | Written, first draft |
-| 3 · Building elements | Planned |
+| 3 · Building elements | Written, first draft |
 | 4 · Data | Planned |
 | 5 · Documentation | Planned |
 | 6 · Analysis and management | Planned |
@@ -27,6 +27,13 @@ Bonsai publishes a stable release roughly every two months, and each one carries
 "First draft" means the steps match the upstream documentation and source at the pinned version. It does **not** yet mean every step has been clicked through by a second person on all three operating systems. Chapters move to "Reviewed" when that has happened.
 
 ## Changelog
+
+### 2026-12-04: Part 3 · Building elements
+
+- Chapters 12–19 written and tested on Blender 5.2.5 and Bonsai 0.9.0post1 (Windows), with 25 screenshots and eight reference-project checkpoints, from `12-walls.ifc` to `19-custom-elements.ifc`.
+- Checkpoints 13–15 were rebuilt after testing found the Level 2 walls flipped outside the grid. The cause was editing a slab's materials while the traced walls were still selected: **Object Materials** applies edits to every selected element. Chapter 13 now warns about this.
+- New [errata](../appendices/upstream-errata.md) E-7 and E-8: moving doors and the Door tool's placement differ from the official guide.
+- A `V2-CANDIDATES.md` list in the repository collects material held back for a second, longer edition.
 
 ### 2026-12-04: Part 2 · Project setup
 
