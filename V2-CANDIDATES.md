@@ -2,6 +2,8 @@
 
 Material that would make the book better but doesn't fit v1's scope. v1 stays tight. When v1 is complete, this list becomes the starting outline for v2. See the edition notes in `docs/about/edition.md`.
 
+The plan for v2, which draws on this list, is in [`V2-PLAN.md`](V2-PLAN.md).
+
 Add an entry whenever you cut something, or catch yourself wanting to expand a section. Note the chapter it came from.
 
 ## Part 2 · Project setup
