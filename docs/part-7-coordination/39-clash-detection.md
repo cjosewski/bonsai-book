@@ -1,9 +1,105 @@
 # 39. Clash detection
 
---8<-- "planned.md"
+--8<-- "tested-on.md"
 
-## Planned scope
+Two models that each look right can still collide: a duct through a beam, a pipe through a column, a cable tray too close to a slab to install. **Clash detection** finds those places automatically. In this chapter you'll check the services model against the building's structure, both for hard clashes and for clearance, and review the results.
 
-- Clash sets, tolerances and rules
-- Reviewing and grouping clashes
-- Reporting results
+## Concepts
+
+### Clash sets
+
+A **clash set** compares two groups of elements, **A** and **B**. Each group is one or more IFC files, optionally filtered to some elements. Bonsai's clash engine, IfcClash, checks every element in A against every element in B.
+
+| Mode | Finds | Setting |
+| --- | --- | --- |
+| **Intersection** | Elements that pierce or protrude into each other | **Tolerance**: ignore overlaps smaller than this |
+| **Collision** | Elements that touch or overlap at all | **Allow Touching**: ignore surfaces that only touch |
+| **Clearance** | Elements closer than a distance, even if they don't touch | **Clearance**: the minimum gap |
+
+Intersection is the everyday check. Clearance catches what intersection can't: a duct with 20 mm to spare under a slab is not a clash, but nobody can install, insulate or maintain it.
+
+### Files, not the open model
+
+Clash sources are **files on disk**. IfcClash reads them fresh, so save your model before running a check. The linked services model is already a file.
+
+## Set up the clash sets
+
+If you're starting here, open [`38-validated.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/38-validated.ifc) and link `disciplines/kmu-mep.ifc` ([Chapter 37](37-federation.md)).
+
+Open **Quality and Coordination › Clash Detection › Clash Sets**.
+
+### Services against structure
+
+1. Click **Add Clash Set**. Name it `Services vs structure`, with mode **Intersection** and **Tolerance** `0.002` m.
+2. Next to **Group A**, click **+**. Choose `38-validated.ifc` with the folder icon, and set the mode to **Include**.
+3. Expand **Filter** and add a filter for the classes `IfcBeam, IfcColumn, IfcSlab, IfcWall`, as you would in a search ([Chapter 24](../part-4-data/24-bulk-editing.md)).
+4. Next to **Group B**, click **+**, choose `disciplines/kmu-mep.ifc`, and leave it on **All Elements**.
+
+![Screenshot 39-01 · The intersection clash set: structure in group A, the services model in group B](images/39-01-clash-set.png){ width="610" }
+
+**Include** keeps only the filtered elements; **Exclude** keeps everything except them. Without a filter, furniture, coverings and spaces would clash too: the duct passes through the ceiling void of the office space, which is exactly where it should be.
+
+### Clearance under the structure
+
+Add a second set, `Services clearance`, with mode **Clearance** and **Clearance** `0.1` m. Group A is `38-validated.ifc` including `IfcBeam, IfcSlab`; group B is the services model, all elements.
+
+A 100 mm clearance is a common allowance for hangers, insulation and access. Your project's services brief will say what yours is.
+
+## Run the check
+
+1. Set **Export Path** to `clash/kmu-clashes.json`.
+2. Click **Execute IFC Clash**.
+
+Both sets run in a fraction of a second for the reference building. Bonsai saves the results and loads them into **Clash Manager**.
+
+| Clash set | Clashes | What they are |
+| --- | --- | --- |
+| Services vs structure | 1 | The SA-02 branch through beam BE-300x500: a pierce of 200 mm |
+| Services clearance | 6 | Every duct run is 80 mm below a slab, less than 100 mm: SA-01's two segments and bend under the Level 2 slab, SA-02's main run and branch under the Level 1 slab. And the branch passes through the beam |
+
+![Screenshot 39-02 · The clearance results in Clash Manager](images/39-02-clash-results.png)
+
+The clearance result is the more useful one here. The consultant ran the ducts as high as possible, which is usually right, but left no room for hangers. Either the ducts drop by 20 mm, or the team agrees that 80 mm is enough for this duct size.
+
+## Review a clash
+
+In **Clash Manager**, choose the clash set, select a clash in the list, and click **Select Clash**:
+
+- the element from your model is selected, and the view zooms to the clash point;
+- the clash type and depth are drawn in the Viewport, here *Pierce 200mm*;
+- the linked model is selected as a whole, because its elements aren't separate objects.
+
+![Screenshot 39-03 · Select Clash on the beam and the SA-02 branch, in X-ray](images/39-03-clash-in-view.png){ width="560" }
+
+The icon next to **Select Clash** hides the clash marker again. The tick box on each row is a reviewed flag for your own use: it isn't saved in the results.
+
+### Grouping
+
+On a real project, one duct run can cause hundreds of clashes. **Smart Clash Manager** groups nearby clashes into one issue each. At this version it needs the Python package *scikit-learn*, which isn't installed with Bonsai, and fails with `No module named 'sklearn'` without it. Listed as [E-18](../appendices/upstream-errata.md).
+
+### Saving the setup
+
+The import and export icons next to **Add Clash Set** save the clash sets themselves, without results, as a JSON file. Keep one in the project folder, so every check runs the same way.
+
+## From clashes to issues
+
+A clash list says *where*; it doesn't say *who* or *what next*. Choose a **.bcf** file instead of **.json** as the export path, and every clash becomes a BCF topic, with a viewpoint, that the team can comment on and track. [Chapter 40](40-bcf.md) does that.
+
+## Common problems
+
+**Every element clashes with everything.**
+: The groups aren't filtered: spaces, coverings and openings are clashing. Include only what matters in group A.
+
+**Execute IFC Clash says a source doesn't exist.**
+: Clash sources are absolute file paths. Save your model first, and check the path.
+
+**Results don't reflect my latest change.**
+: Save the model and run the check again. IfcClash reads files, not the open model.
+
+## Checkpoint
+
+No model changes in this chapter. The clash setup is in [`project/clash/kmu-clash-sets.json`](https://github.com/cjosewski/bonsai-book/blob/main/project/clash/kmu-clash-sets.json); import it, then point the sources at your copies of the two files: Bonsai needs absolute paths.
+
+## Next
+
+[Chapter 40](40-bcf.md) turns the clashes into BCF issues and tracks them with the consultant.

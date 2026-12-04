@@ -64,5 +64,6 @@ Naming: `NN-short-description.ifc`, where `NN` is the chapter number. Every chec
 | `disciplines/kmu-mep.ifc` | Part 7: the mechanical consultant's model, systems SA-01 and SA-02 |
 | `scripts/make_mep.py` | Part 7: how `kmu-mep.ifc` was made |
 | `38-validated.ifc` | Chapter 38: Chapter 37's model cleaned until it validates without errors |
+| `clash/kmu-clash-sets.json` | Chapter 39: the two clash sets, services against structure and clearance |
 
 Licence: CC BY-SA 4.0.
