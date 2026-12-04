@@ -4,6 +4,17 @@
 
 - `shotlist.py`: lists every screenshot placeholder (`!!! screenshot` admonitions) with its setup, framing and target file. `--missing` shows only those not yet captured; `--json` feeds a capture script.
 
+- `place_shot.py`: replaces a placeholder with its captured image (`python scripts/place_shot.py 05-02 "alt text"`). Panel crops display at half their pixel width; pass `--full` for whole-window shots.
+
+## Capture setup
+
+Screenshots are taken in a clean Blender profile so personal add-ons and themes never appear:
+
+- **Blender 5.2.5** portable zip and **Bonsai 0.9.0post1** (`add-on-bonsai-v0.9.0-post1-windows-x64.zip`, Python 3.13), both checked against their published SHA-256.
+- Started with `BLENDER_USER_CONFIG`, `BLENDER_USER_SCRIPTS`, `BLENDER_USER_EXTENSIONS` and `BLENDER_USER_DATAFILES` pointing at an empty folder, so only Bonsai (and the capture-automation add-on) is enabled, with the default theme.
+- Interface scale 2.0 on a 4K display: the same layout as 1920×1080 at scale 1.0, captured at double resolution.
+- Raw captures go to `.capture/` (git-ignored). Crops are saved under `docs/<part>/images/`; whole-window shots are resized to 1920 px wide. All are reduced to a 256-colour palette, which UI screenshots survive without visible loss.
+
 ## Planned
 
 Bonsai ships a stable release about every two months. Retaking hundreds of screenshots by hand each time doesn't scale, so the plan is to make the book reproducible:

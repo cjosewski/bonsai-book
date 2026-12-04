@@ -20,19 +20,13 @@ For more sample files, see the [OSArch AEC Open Data directory](https://wiki.osa
 
 The house appears in the 3D Viewport. If it's off-screen, hover over the Viewport and press ++home++.
 
-!!! screenshot "Screenshot 05-01 · FZK-Haus opened"
-    **File:** `images/05-01-fzk-haus-opened.png`  
-    **Setup:** AC20-FZK-Haus.ifc just opened, Home pressed, solid shading.  
-    **Frame:** Whole window.
+![Screenshot 05-01 · AC20-FZK-Haus just opened in Bonsai](images/05-01-fzk-haus-opened.png)
 
 ## Check the schema first
 
 Open *Properties › Project Overview › Project Info*. It shows the file name and the **IFC Schema**.
 
-!!! screenshot "Screenshot 05-02 · Project Info"
-    **File:** `images/05-02-project-info.png`  
-    **Setup:** FZK-Haus open, Project Overview tab, Project Info panel expanded.  
-    **Frame:** Project Info panel, with the file name and IFC Schema readable.
+![Screenshot 05-02 · Project Info showing the IFC4 schema](images/05-02-project-info.png){ width="607" }
 
 Always check this first. The schema decides what the model *can* contain. An IFC2X3 model can't be georeferenced and lacks many IFC4 features, so if something seems to be missing, the schema may be why. Note which schema FZK-Haus uses. You'll need it for the exercise at the end of this chapter.
 

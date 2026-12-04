@@ -28,6 +28,10 @@ Bonsai publishes a stable release roughly every two months, and each one carries
 
 ## Changelog
 
+### 2026-12-04: first screenshots
+
+- First captures (05-01, 05-02) taken on Blender 5.2.5 and Bonsai 0.9.0post1 in a clean profile.
+
 ### 2026-12-04: screenshot placeholders
 
 - 33 screenshot placeholders added across Part 1, each with a setup and framing brief. They show as dashed boxes until the images are captured.

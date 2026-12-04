@@ -84,3 +84,9 @@ body, .md-typeset {
   -webkit-mask-image: var(--md-admonition-icon--screenshot);
           mask-image: var(--md-admonition-icon--screenshot);
 }
+
+/* Captured screenshots */
+.md-typeset img[src*="images/"] {
+  border: 1px solid #2a3038;
+  border-radius: 2px;
+}
