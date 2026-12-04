@@ -51,5 +51,7 @@ Naming: `NN-short-description.ifc`, where `NN` is the chapter number. Every chec
 | `30-schedules.ifc` | Chapter 30: door and window schedule, room schedule, sheet A-601 |
 | `schedules/*.ods`, `schedules/*.json` | Chapter 30: the schedule spreadsheets with column widths, and their export settings |
 | `31-quantities.ifc` | Chapter 31: base quantities on every element (with fallback) |
+| `32-costs.ifc` | Chapter 32: EUR currency, the manual "Design-stage estimate" and the CSV-imported "design-estimate" cost schedules |
+| `costs/design-estimate.csv`, `costs/design-stage-estimate.xlsx` | Chapter 32: the cost CSV for import, and the XLSX export |
 
 Licence: CC BY-SA 4.0.

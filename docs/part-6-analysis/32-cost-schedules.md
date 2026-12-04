@@ -1,9 +1,179 @@
 # 32. Cost schedules
 
---8<-- "planned.md"
+--8<-- "tested-on.md"
 
-## Planned scope
+[Chapter 31](31-quantity-takeoff.md) gave every element its quantities. This chapter prices them. You'll build a design-stage estimate for the reference building as an IFC cost schedule. Its quantities are linked to model elements, so the estimate follows the design. Then you'll export it to a spreadsheet, and build the same schedule a second way, from a CSV file.
 
-- Cost items, rates and formulas
-- Linking quantities to cost items
-- Importing and exporting CSV cost schedules
+## Concepts
+
+### Cost schedules and cost items
+
+IFC stores estimates in the model itself:
+
+| IFC entity | What it is | In this chapter |
+| --- | --- | --- |
+| `IfcCostSchedule` | One estimate, budget or tender. Its predefined type says which: `COSTPLAN`, `ESTIMATE`, `TENDER`, `BUDGET`, `SCHEDULEOFRATES` and others | "Design-stage estimate", a `COSTPLAN` |
+| `IfcCostItem` | One line of the estimate. Items nest: a **summary** item at the top, with child items below it | Cost group 300 with five children |
+| `IfcCostValue` | A rate or amount on an item: a fixed value, or the sum of its children | €420 per m² of external wall |
+| Quantity | How much of the item there is: an area, volume or count, typed in or taken from elements | 566.21 m² of wall |
+
+An item's total is its quantity times its value. A summary item adds up its children.
+
+### Linked quantities
+
+The useful part is the link. When you assign elements to a cost item, Bonsai reads a quantity from each element's base quantities and adds them up. The item remembers which elements it counts, so when the design changes you re-run the take-off and the estimate follows.
+
+The items in this chapter use German DIN 276 cost groups as identifiers (300 *Building construction*, 330 *External walls* and so on). Any system works: NRM, Uniformat or your office's own codes. Classifying the cost items themselves, as [Chapter 23](../part-4-data/23-classification-and-bsdd.md) does for elements, is left for a later edition.
+
+## Set up the schedule
+
+If you're starting here, open [`31-quantities.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/31-quantities.ifc). Make sure its base quantities are current: run the take-off from [Chapter 31](31-quantity-takeoff.md#run-the-take-off) if you've changed the geometry.
+
+1. Open the **Costing and Scheduling** tab and find **Cost Schedules**.
+2. Expand **Settings › Project Currency**. Choose **EUR** (or your currency) and click the **+** next to it. An estimate without a currency is just numbers.
+3. Click the **+** next to *No Cost Schedules found* to add a schedule.
+4. Click its pencil icon and set **Name** to `Design-stage estimate`, **PredefinedType** to `COSTPLAN` and **Status** to `DRAFT`. Confirm with the tick.
+5. Click the list icon next to the schedule to start editing its items.
+
+## Build the items
+
+The estimate has one summary item with five children:
+
+| Identification | Name | Quantity from | Rate (€) |
+| --- | --- | --- | --- |
+| 300 | Building construction | Sum of children | |
+| 330 | External walls | `NetSideArea` of the `EW-340` walls | 420 / m² |
+| 334 | External windows and doors | Count of windows and the door | 1,100 each |
+| 351 | Floor structures | `NetArea` of the slabs | 190 / m² |
+| 352 | Floor finishes | `NetArea` of the `FL-80` coverings | 75 / m² |
+| 363 | Roof coverings | `NetArea` of the `RF-260` covering | 160 / m² |
+
+The rates are illustrative, not market prices.
+
+1. In **Cost Item Tools**, click **Add Summary Cost**.
+2. Select the new item and click **Edit**. A row of icons appears for the selected item: the pencil edits its attributes, the list icon its quantities, and the disc its values.
+3. Click the pencil and set **Identification** to `300` and **Name** to `Building construction`. Confirm with the tick.
+4. With 300 selected, click **Add** five times to add the children. Set each one's identification and name from the table.
+
+### Assign quantities from the model
+
+For each child item:
+
+1. Select the elements to count. A search from [Chapter 24](../part-4-data/24-bulk-editing.md) is quickest: for 330, search for `IfcWall, type="EW-340"`.
+2. Select the cost item in the list and open **Cost Item Quantities**.
+3. Under the *Elements* list, choose the quantity to read, for example `NetSideArea` for walls or `NetArea` for slabs and coverings.
+4. Click the quantity icon next to **Elements**. The selected elements appear in the list, and the item's quantity becomes their sum.
+
+For 334, select the windows and the door and click the **+** instead. It assigns the elements as a **count**, with no quantity name: 9.
+
+!!! warning "Only visible elements are assigned"
+    If a drawing is active, elements outside it are hidden, and only the visible ones get assigned, without any warning. Check the *Elements (n)* count against what you expect. Before assigning, switch back to the full model: in *Drawings*, deactivate the drawing, or run `bpy.ops.bim.activate_model()`.
+
+The quantity is stored as an `IfcQuantityArea` (or volume, or count) on the cost item, linked to the elements. Use the select icon next to *Elements* to show which elements an item counts.
+
+### Add rates and the total
+
+1. Select 330 and click the disc icon (*Values*) in the **Edit** row. Choose **Fixed** as the cost type, type `420` and click **Add Value**.
+2. Repeat for the other children with the rates from the table.
+3. Select 300, choose **Sum** as the cost type and click **Add Value**. Its value is now the sum of its children's totals.
+
+![Screenshot 32-01 · The cost items with quantities, rates and totals](images/32-01-cost-items.png){ width="610" }
+
+The columns are narrow at this panel width; widen the Properties editor, or read the totals from the export below. The estimate for the reference building:
+
+| Item | Quantity | Rate | Total (€) |
+| --- | --- | --- | --- |
+| 330 External walls | 566.21 m² | 420 | 237,809.74 |
+| 334 External windows and doors | 9 | 1,100 | 9,900.00 |
+| 351 Floor structures | 856.01 m² | 190 | 162,641.50 |
+| 352 Floor finishes | 580.20 m² | 75 | 43,514.63 |
+| 363 Roof coverings | 216.00 m² | 160 | 34,560.00 |
+| **300 Building construction** | | | **488,425.87** |
+
+The quantities match the by-type totals from [Chapter 31](31-quantity-takeoff.md#export-quantities-by-type), as they should.
+
+## When the design changes
+
+A linked cost item doesn't copy the elements' quantities: it points at the same quantity entries in the IFC file. Run the quantity take-off again ([Chapter 31](31-quantity-takeoff.md#run-the-take-off)) and it updates those entries in place, so the estimate follows without re-assigning anything.
+
+The link breaks only if a quantity is deleted and created again, for example by removing an element's quantity set by hand. Then select the elements and assign them to the item again.
+
+New elements, such as a wall added after the estimate, aren't in any item until you assign them. Use **Schedule tools › Unassigned** to select the elements that aren't in any cost item.
+
+## Export to a spreadsheet
+
+1. In **Schedule tools**, click **Export spreadsheet**.
+2. Choose **XLSX** as the format, and a folder: `costs/` next to the IFC.
+
+The export writes the items with their quantities and values, and **formulas** for the totals: `=C3*D3` for each item and `=SUM(...)` for the summary. Open it in Excel or LibreOffice, and the totals calculate there.
+
+![Screenshot 32-02 · The XLSX export in LibreOffice Calc, with the columns widened](images/32-02-cost-export.png){ width="560" }
+
+The sheet is a snapshot: changes in it don't come back into the model. The export is in the repository as [`design-stage-estimate.xlsx`](https://github.com/cjosewski/bonsai-book/raw/main/project/costs/design-stage-estimate.xlsx).
+
+!!! bug "ODS export: the summary total is broken"
+    The **ODS** export writes the summary formula with commas, `=SUM(E3,E4,…)`. LibreOffice expects semicolons in ODS files and shows `Err:508` in the summary row. The item totals are fine. Use **XLSX**, or replace the commas with semicolons by hand. Listed as [E-10](../appendices/upstream-errata.md).
+
+## Import a schedule from CSV
+
+Estimators often work from a spreadsheet of items and rates. Bonsai can turn one into a cost schedule, and assign the quantities while it does.
+
+The CSV needs these columns:
+
+| Column | Meaning |
+| --- | --- |
+| `Index` | Nesting level: 1 for top-level items, 2 for their children, and so on |
+| `Identification` | The item code |
+| `Name` | The item name |
+| `Unit` | The quantity's unit, for information |
+| `Value` | The rate. Summary items without a value add up their children |
+| `Query` | Optional: a search query selecting the elements to assign, in the syntax of [Chapter 24](../part-4-data/24-bulk-editing.md) |
+| `Property` | Optional: the quantity to read from those elements. Empty means count them |
+
+The reference file, [`design-estimate.csv`](https://github.com/cjosewski/bonsai-book/blob/main/project/costs/design-estimate.csv):
+
+```csv
+Index,Identification,Name,Unit,Value,Query,Property
+1,300,Building construction,,,,
+2,330,External walls,m2,420,"IfcWall, type=""EW-340""",NetSideArea
+2,334,External windows and doors,,1100,IfcWindow + IfcDoor,
+2,343,Columns and beams,m3,650,IfcColumn + IfcBeam,NetVolume
+2,351,Floor structures,m2,190,IfcSlab,NetArea
+2,352,Floor finishes,m2,75,"IfcCovering, type=""FL-80""",NetArea
+2,363,Roof coverings,m2,160,"IfcCovering, type=""RF-260""",NetArea
+```
+
+It adds one item the manual schedule left out: 343 *Columns and beams*, priced by volume.
+
+1. In **Cost Schedules**, click the import icon next to the **+**.
+2. Choose `costs/design-estimate.csv`. Leave **Is Schedule Of Rates** off: that option makes a rate library rather than an estimate.
+3. Click **Import Cost Schedule CSV**.
+
+Bonsai creates a schedule named after the file, `design-estimate`, with the items nested by `Index`, rates as fixed values, and quantities assigned from the queries. Set its predefined type and status as for the manual schedule. With the extra 3.29 m³ of columns and beams at €650, its total is **€490,564.63**.
+
+The schedule stays linked to the CSV (*Linked CSV* in the schedule's settings). After editing rates in the CSV, click the refresh icon to update the schedule.
+
+!!! tip "Which route?"
+    Build by hand to learn how items, quantities and values fit together. Use CSV for real estimates: the item list and rates live in a file the estimator can edit, and the queries make the element assignment repeatable.
+
+## Common problems
+
+**An item's quantity is too low.**
+: Some elements were hidden when you assigned them (see the warning above), or they aren't in the item at all. Check *Elements (n)* and use the select icon to see which ones are counted.
+
+**The quantity dropdown is missing.**
+: The selected elements have no base quantities. Run the quantity take-off first.
+
+**The summary total is zero.**
+: It needs a **Sum** value. A summary item with no value doesn't add up its children.
+
+**Quantities didn't change after a design change.**
+: Base quantities are stored values. Run the take-off again; the cost items follow.
+
+## Checkpoint
+
+[`32-costs.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/32-costs.ifc): everything from Chapter 31, with the EUR currency, the manual "Design-stage estimate" schedule and the CSV-imported "design-estimate" schedule. The CSV and the XLSX export are in [`project/costs/`](https://github.com/cjosewski/bonsai-book/tree/main/project/costs).
+
+## Next
+
+[Chapter 33](33-work-schedules-4d.md) adds time: a construction schedule whose tasks build the model step by step.

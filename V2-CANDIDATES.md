@@ -43,3 +43,4 @@ Add an entry whenever you cut something, or catch yourself wanting to expand a s
 ## Part 6 · Analysis and management
 
 - **Ch 31:** Writing custom quantity rule sets; layer-by-layer quantities via material layer sets; national measurement standards (DIN 277, NRM, CESMM) mapped to IFC quantities; formwork and side-formwork calculators; quantity checks with IDS; target units for imperial projects.
+- **Ch 32:** Schedules of rates and assigning rates to items; cost value formulas and categories; cost items linked to types (*Cost Item Types*); quantity formulas (`Pset.Property * NetVolume`); resources and productivity-based rates; classifying cost items (DIN 276, NRM, Uniformat); PDF and web-browser exports; comparing estimates across design stages; cost item quantities by layer.
