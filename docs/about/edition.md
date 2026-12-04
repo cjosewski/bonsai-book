@@ -1,0 +1,35 @@
+# This edition
+
+## Versions
+
+| Component | Version |
+| --- | --- |
+| Bonsai | 0.9.0post1 (current stable at the time of writing; 0.9.1 exists only as daily alpha builds) |
+| Blender | 5.2 (Bonsai 0.9.0post1 supports Blender 5.1 or 5.2 with Python 3.13) |
+| Upstream documentation checked against | IfcOpenShell tag `bonsai-0.9.0post1`, commit `2744f842` |
+| Last full check | 2026-12-04 |
+
+Bonsai publishes a stable release roughly every two months, and each one carries hundreds of changes. The book tracks stable releases only, never the daily builds. When a new stable release ships, every written chapter is re-tested and its "Tested on" banner updated.
+
+## Progress
+
+| Part | Status |
+| --- | --- |
+| 1 · Foundations | Written, first draft |
+| 2 · Project setup | Planned |
+| 3 · Building elements | Planned |
+| 4 · Data | Planned |
+| 5 · Documentation | Planned |
+| 6 · Analysis and management | Planned |
+| 7 · Coordination | Planned |
+| 8 · Extending Bonsai | Planned |
+
+"First draft" means the steps match the upstream documentation and source at the pinned version. It does **not** yet mean every step has been clicked through by a second person on all three operating systems. Chapters move to "Reviewed" when that has happened.
+
+## Changelog
+
+### 2026-12-04: first edition begins
+
+- Book structure, style guide and the full eight-part outline.
+- Part 1 · Foundations written.
+- [Upstream errata](../appendices/upstream-errata.md) started. These are places where the official documentation contradicts itself or is out of date.

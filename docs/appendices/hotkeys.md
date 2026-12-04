@@ -1,0 +1,49 @@
+# Hotkeys
+
+--8<-- "tested-on.md"
+
+Hotkeys depend on where the pointer is. Unless noted, these assume the pointer is over the 3D Viewport.
+
+## Bonsai's IFC-aware replacements
+
+Bonsai replaces these Blender hotkeys so the IFC data stays in step. Prefer them to the equivalent Blender menu items.
+
+| Key | Action |
+| --- | --- |
+| ++ctrl+n++ | New IFC Project menu |
+| ++ctrl+s++ | Save IFC Project (also saves the `.blend` if one was saved before) |
+| ++shift+d++ | IFC Duplicate |
+| ++alt+d++ | IFC Duplicate Linked |
+| ++ctrl+shift+d++ | Duplicate IFC Aggregate |
+| ++ctrl+j++ | IFC Join |
+| ++ctrl+v++ | IFC Paste |
+| ++m++ | IFC Move |
+| ++tab++ | IFC edit mode |
+| ++x++ | IFC Delete |
+| ++shift+x++ | IFC Delete (global) |
+| ++delete++ | IFC Delete without confirmation |
+| ++shift+delete++ | IFC Delete without confirmation (global) |
+| ++p++ | IFC Separate (in mesh edit mode) |
+| ++ctrl+tab++ | Switch between the last two Properties tabs (pointer over Properties) |
+
+Individual tools, such as the Wall tool and the Annotation tool, have more hotkeys. They're shown in the Status Bar while the tool is active.
+
+## Blender keys used in this book
+
+| Key | Action |
+| --- | --- |
+| ++middle-button++ drag | Orbit |
+| ++shift++ + ++middle-button++ drag | Pan |
+| Wheel | Zoom |
+| ++numpad-7++ / ++numpad-1++ / ++numpad-3++ | Top / front / right view (++ctrl++ for the opposite) |
+| ++numpad-5++ | Perspective ↔ orthographic |
+| ++numpad-decimal++ | Frame selected |
+| ++home++ | Frame all |
+| ++numpad-slash++ | Local view on/off |
+| ++shift+w++ | Walk mode (with the Explore tool) |
+| ++a++ / ++alt+a++ | Select all / none |
+| ++h++ / ++shift+h++ / ++alt+h++ | Hide selected / hide unselected / show all |
+| ++alt+z++ | X-Ray |
+| ++g++ / ++r++ / ++s++ | Move / rotate / scale, then ++x++ ++y++ ++z++ to constrain and type a value |
+| ++shift+tab++ | Snapping on/off |
+| ++t++ / ++n++ | Toolbar / sidebar on/off |

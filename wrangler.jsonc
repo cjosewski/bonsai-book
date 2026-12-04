@@ -1,0 +1,15 @@
+{
+  // Static-assets-only Worker, deployed the same way as aia-portfolio.
+  // Workers Builds settings for this repo:
+  //   Build command:  pip install -r requirements.txt && mkdocs build --strict
+  //   Deploy command: npx wrangler deploy
+  //   Production branch: main
+  "name": "bonsai-book",
+  "compatibility_date": "2026-12-03",
+  "assets": {
+    // MkDocs writes the built site here; only this folder is published.
+    "directory": "./site",
+    // MkDocs emits 404.html at the site root.
+    "not_found_handling": "404-page"
+  }
+}

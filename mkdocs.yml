@@ -1,0 +1,145 @@
+site_name: "Bonsai BIM: The Living Book"
+site_description: A comprehensive, versioned, openly licensed book on native IFC authoring with Bonsai for Blender.
+site_author: Chad Josewski
+repo_url: https://github.com/cjosewski/bonsai-book
+repo_name: cjosewski/bonsai-book
+edit_uri: edit/main/docs/
+copyright: >-
+  Text © 2026 Chad Josewski and contributors, CC BY-SA 4.0 ·
+  Code samples GPL-3.0-or-later ·
+  Not affiliated with the IfcOpenShell project or the Blender Foundation.
+
+theme:
+  name: material
+  language: en
+  palette:
+    scheme: slate
+  font: false
+  icon:
+    repo: fontawesome/brands/github
+    edit: material/pencil
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - navigation.instant
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+    - content.action.edit
+    - toc.follow
+
+extra_css:
+  - assets/stylesheets/extra.css
+
+extra:
+  edition:
+    bonsai: "0.9.0post1"
+    blender: "5.2"
+    blender_supported: "5.1 or 5.2"
+    ifcopenshell_commit: "2744f8426bdef98a486406628a121298a5479690"
+    checked: "2026-12-04"
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.keys
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.snippets:
+      base_path: [snippets]
+      check_paths: true
+
+validation:
+  links:
+    not_found: warn
+    anchors: warn
+
+nav:
+  - Home:
+      - index.md
+      - How to read this book: about/how-to-read.md
+      - This edition: about/edition.md
+      - Sources and acknowledgements: about/sources.md
+      - Contributing: about/contributing.md
+  - "1 · Foundations":
+      - part-1-foundations/index.md
+      - part-1-foundations/01-bim-and-ifc.md
+      - part-1-foundations/02-installation.md
+      - part-1-foundations/03-interface.md
+      - part-1-foundations/04-blender-for-cad-users.md
+      - part-1-foundations/05-exploring-a-model.md
+      - part-1-foundations/06-first-project.md
+  - "2 · Setup":
+      - part-2-project-setup/index.md
+      - part-2-project-setup/07-schemas-units-templates.md
+      - part-2-project-setup/08-spatial-structure.md
+      - part-2-project-setup/09-grids-and-levels.md
+      - part-2-project-setup/10-georeferencing.md
+      - part-2-project-setup/11-libraries.md
+  - "3 · Elements":
+      - part-3-building-elements/index.md
+      - part-3-building-elements/12-walls.md
+      - part-3-building-elements/13-slabs-and-roofs.md
+      - part-3-building-elements/14-columns-and-beams.md
+      - part-3-building-elements/15-openings-doors-windows.md
+      - part-3-building-elements/16-stairs-and-railings.md
+      - part-3-building-elements/17-coverings-and-finishes.md
+      - part-3-building-elements/18-spaces-and-zones.md
+      - part-3-building-elements/19-custom-elements.md
+  - "4 · Data":
+      - part-4-data/index.md
+      - part-4-data/20-types-and-occurrences.md
+      - part-4-data/21-materials-layers-profiles.md
+      - part-4-data/22-property-sets.md
+      - part-4-data/23-classification-and-bsdd.md
+      - part-4-data/24-bulk-editing.md
+      - part-4-data/25-ids-validation.md
+  - "5 · Drawings":
+      - part-5-documentation/index.md
+      - part-5-documentation/26-drawings-and-views.md
+      - part-5-documentation/27-annotation.md
+      - part-5-documentation/28-drawing-styles.md
+      - part-5-documentation/29-sheets-and-titleblocks.md
+      - part-5-documentation/30-schedules.md
+  - "6 · Analysis":
+      - part-6-analysis/index.md
+      - part-6-analysis/31-quantity-takeoff.md
+      - part-6-analysis/32-cost-schedules.md
+      - part-6-analysis/33-work-schedules-4d.md
+      - part-6-analysis/34-structural-analysis.md
+      - part-6-analysis/35-services-and-systems.md
+      - part-6-analysis/36-facility-management.md
+  - "7 · Coordination":
+      - part-7-coordination/index.md
+      - part-7-coordination/37-federation.md
+      - part-7-coordination/38-merging-and-patching.md
+      - part-7-coordination/39-clash-detection.md
+      - part-7-coordination/40-bcf.md
+      - part-7-coordination/41-interoperability.md
+      - part-7-coordination/42-large-models.md
+  - "8 · Extending":
+      - part-8-extending/index.md
+      - part-8-extending/43-ifcopenshell-python.md
+      - part-8-extending/44-ifcpatch-recipes.md
+      - part-8-extending/45-git-and-revisions.md
+      - part-8-extending/46-visualization-in-cycles.md
+      - part-8-extending/47-automating-the-book.md
+  - Appendices:
+      - appendices/index.md
+      - appendices/hotkeys.md
+      - appendices/glossary.md
+      - appendices/upstream-errata.md
+      - appendices/further-resources.md
