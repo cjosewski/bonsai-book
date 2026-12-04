@@ -3,7 +3,7 @@
 A comprehensive, versioned, openly licensed book on native IFC authoring with [Bonsai](https://bonsaibim.org/) for [Blender](https://www.blender.org/).
 
 - **Edition:** first, in progress. Written for Bonsai 0.9.0post1 on Blender 5.2.
-- **Status:** Part 1 (Foundations) written; Parts 2–8 outlined. See [`docs/about/edition.md`](docs/about/edition.md).
+- **Status:** all eight parts written and tested, first draft. See [`docs/about/edition.md`](docs/about/edition.md).
 - **Licence:** text CC BY-SA 4.0 ([`LICENSE.md`](LICENSE.md)); code samples and scripts GPL-3.0-or-later ([`LICENSE-CODE`](LICENSE-CODE)).
 
 ## Layout
@@ -13,7 +13,7 @@ A comprehensive, versioned, openly licensed book on native IFC authoring with [B
 | `docs/` | The book, one Markdown file per chapter |
 | `snippets/` | Shared fragments included in chapters (the "Tested on" banner, the "Planned" notice) |
 | `project/` | Reference-project checkpoint IFC files, one per chapter that changes the model |
-| `scripts/` | Automation: screenshot capture and step testing in Blender (planned) |
+| `scripts/` | The book's tools: checkpoint tests, screenshot placeholders and capture helpers (see Chapter 47) |
 | `STYLE.md` | Writing and testing rules for every chapter |
 | `mkdocs.yml` | Site configuration and table of contents |
 | `wrangler.jsonc` | Cloudflare Worker that serves the built site |

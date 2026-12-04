@@ -6,6 +6,10 @@
 
 - `place_shot.py`: replaces a placeholder with its captured image (`python scripts/place_shot.py 05-02 "alt text"`). Panel crops display at half their pixel width; pass `--full` for whole-window shots.
 
+- `check_checkpoints.py`: opens every checkpoint in `project/`, validates it, and checks the facts each chapter promises (`EXPECT`). Known issues are recorded by count, so a release that changes them fails. `--rules` adds the EXPRESS rules (about a minute). Exits non-zero on failure.
+
+- `capture/`: the screenshot tools. `launch-capture-blender.ps1` starts the clean capture Blender; `cap_helpers.py` drives its interface (screenshots, tabs, closed panels, a wide Properties editor); `crop.py` turns a raw capture into a book image. See Chapter 47.
+
 ## Capture setup
 
 Screenshots are taken in a clean Blender profile so personal add-ons and themes never appear:
@@ -21,6 +25,6 @@ Bonsai ships a stable release about every two months. Retaking hundreds of scree
 
 1. **Build scripts per chapter.** Blender Python scripts that rebuild the chapter's model state from the previous checkpoint, using the same IfcOpenShell API calls the UI uses.
 2. **Screenshot capture.** Run Blender with a fixed window size and theme, open the checkpoint, set up the panels, and save each screenshot named in the chapter.
-3. **Step tests.** Assert that each checkpoint contains what the chapter says it should (classes, counts, property values, quantities), so a release that changes behavior fails loudly.
+3. **Step tests.** Assert that each checkpoint contains what the chapter says it should (classes, counts, property values, quantities), so a release that changes behavior fails loudly. Started: `check_checkpoints.py`.
 
 Licence: GPL-3.0-or-later (see `../LICENSE-CODE`).

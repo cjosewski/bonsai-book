@@ -22,11 +22,20 @@ Bonsai publishes a stable release roughly every two months, and each one carries
 | 5 · Documentation | Written, first draft |
 | 6 · Analysis and management | Written, first draft |
 | 7 · Coordination | Written, first draft |
-| 8 · Extending Bonsai | Planned |
+| 8 · Extending Bonsai | Written, first draft |
 
 "First draft" means the steps match the upstream documentation and source at the pinned version. It does **not** yet mean every step has been clicked through by a second person on all three operating systems. Chapters move to "Reviewed" when that has happened.
 
 ## Changelog
+
+### 2026-12-04: Part 8 · Extending Bonsai
+
+- Chapters 43–47 written and tested on Blender 5.2.5 and Bonsai 0.9.0post1 (Windows), with 5 screenshots, a Cycles render and two reference-project checkpoints, `43-scripted.ifc` and `46-render.ifc`. All eight parts are now written.
+- New files in `project/`: the Chapter 43 scripts (a CSV report, a geometry check, the daylight script), the `DaylightCheck` IfcPatch recipe, and the render material library and scene script.
+- New book tools in `scripts/`: `check_checkpoints.py`, which validates every checkpoint and checks what each chapter promises, and the screenshot capture helpers.
+- New [errata](../appendices/upstream-errata.md) E-21 to E-23: SplitByBuildingStorey failing on Windows, window materials assigned to an occurrence instead of its type, and hidden spaces and types appearing in renders.
+- Noted along the way: script changes bypass Bonsai's undo and panel caches; IfcPatch's command line overwrites the input without `-o`, and `IFCPATCH_RECIPE_DIR` hides the built-in recipes; IFC4 has no *PHYSICAL* reflectance method; External styles apply only in Material Preview and Rendered shading. The chapters cover them.
+- The new checkpoint tests show that checkpoints 13 to 16 aren't schema-valid, because types exist there before their materials are complete; the counts are recorded as known.
 
 ### 2026-12-04: Part 7 · Coordination
 

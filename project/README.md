@@ -67,5 +67,10 @@ Naming: `NN-short-description.ifc`, where `NN` is the chapter number. Every chec
 | `clash/kmu-clash-sets.json` | Chapter 39: the two clash sets, services against structure and clearance |
 | `bcf/kmu-coordination.bcf` | Chapter 40: two coordination topics for the services consultant, BCF 2.1 |
 | `scripts/make_tower.py` | Chapter 42: generates the 20-storey test tower (not committed; about 5 MB) |
+| `43-scripted.ifc` | Chapter 43: the KMU_Daylight property set on the three spaces |
+| `scripts/window_report.py`, `scripts/wall_volumes.py`, `scripts/daylight.py` | Chapter 43: a CSV report, a geometry check and the daylight script |
+| `recipes/DaylightCheck.py` | Chapter 44: the daylight script as an IfcPatch recipe |
+| `46-render.ifc` | Chapter 46: glass and aluminium window materials, Render styles, and External styles pointing at `render/kmu-materials.blend` |
+| `render/kmu-materials.blend`, `render/render_scene.py` | Chapter 46: the Cycles material library and the script that sets up the render scene |
 
 Licence: CC BY-SA 4.0.
