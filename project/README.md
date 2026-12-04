@@ -50,5 +50,6 @@ Naming: `NN-short-description.ifc`, where `NN` is the chapter number. Every chec
 | `layouts/*.svg` | Chapter 29: sheet layouts with the drawing positions used in the book |
 | `30-schedules.ifc` | Chapter 30: door and window schedule, room schedule, sheet A-601 |
 | `schedules/*.ods`, `schedules/*.json` | Chapter 30: the schedule spreadsheets with column widths, and their export settings |
+| `31-quantities.ifc` | Chapter 31: base quantities on every element (with fallback) |
 
 Licence: CC BY-SA 4.0.

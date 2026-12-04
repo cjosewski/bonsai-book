@@ -39,3 +39,7 @@ Add an entry whenever you cut something, or catch yourself wanting to expand a s
 - **Ch 28:** Custom hatch patterns in `patterns.svg`; custom markers and symbols; shading styles and underlays; drawing styles per scale (1:50 vs 1:200); demolition and existing/new styling via phase properties; printing and PDF line weight checks.
 - **Ch 29:** Building a title block in Inkscape from scratch; revision registers and issue sheets; drawing lists; batch PDF export with Inkscape on all platforms; DWG via the ODA converter; references and images on sheets; sheet sets for tender packages.
 - **Ch 30:** Grouped schedules with counts (one row per type); finish schedules from coverings; schedules from XLSX with merged headers; round-tripping edits back into the model with Import to IFC; the Web UI spreadsheet view; schedule styles in `schedule.css`.
+
+## Part 6 · Analysis and management
+
+- **Ch 31:** Writing custom quantity rule sets; layer-by-layer quantities via material layer sets; national measurement standards (DIN 277, NRM, CESMM) mapped to IFC quantities; formwork and side-formwork calculators; quantity checks with IDS; target units for imperial projects.

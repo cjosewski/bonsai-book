@@ -1,10 +1,135 @@
 # 31. Quantity take-off
 
---8<-- "planned.md"
+--8<-- "tested-on.md"
 
-## Planned scope
+A model that knows its own geometry can measure itself. In this chapter you'll calculate base quantities for every element in the reference building, see what they mean and where they can mislead, and export a quantity summary by type: the first thing a cost planner asks for.
 
-- Base quantities and how Bonsai calculates them
-- Net vs. gross, and keeping quantities current
-- Layered elements: separating finishes from cores
-- Exporting quantities
+## Concepts
+
+### Base quantities
+
+IFC defines a standard quantity set for most element classes, named `Qto_<Class>BaseQuantities`: `Qto_WallBaseQuantities`, `Qto_SlabBaseQuantities` and so on. Each lists the quantities that class should carry:
+
+| Class | Main quantities |
+| --- | --- |
+| Wall | Length, Height, Width, Gross/Net side area, Gross/Net volume, weight |
+| Slab | Width, Length, Depth, Gross/Net area, Gross/Net volume, perimeter, weight |
+| Column, Beam | Length, surface areas, Gross/Net volume, weight |
+| Covering | Gross/Net area, Width (thickness) |
+| Space | Floor, ceiling and wall areas, perimeter, height, volume |
+| Door, Window | Width, Height, Area, Perimeter |
+
+Bonsai calculates them from the geometry with a **rule set** from IfcOpenShell's quantity engine, `ifc5d`. Like all property sets, they're stored in the IFC file, so anyone receiving the model gets them.
+
+### Gross and net
+
+**Gross** is the element as if it had no openings; **net** is with openings taken out. For the ground floor's front wall:
+
+| Quantity | Value |
+| --- | --- |
+| GrossSideArea | 69.10 m² |
+| NetSideArea | 53.44 m² |
+| Difference | 15.66 m² |
+
+The difference is exactly the openings: two windows at 2.4 × 2.4 m and the door at 1.8 × 2.3 m. Measure and price in net quantities, unless your measurement standard says otherwise.
+
+### Weights come from materials
+
+The weight quantities (`GrossWeight`, `NetWeight`) multiply each layer's volume by its material's `MassDensity`. That's the density you entered in [Chapter 21](../part-4-data/21-materials-layers-profiles.md#add-physical-properties). The front wall weighs 18.1 t net. A material without a density contributes nothing.
+
+## Run the take-off
+
+If you're starting here, open [`30-schedules.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/30-schedules.ifc).
+
+1. Open the **Costing and Scheduling** tab. In **Quantity Take-off**, the panel says *Quantifying All Objects* when nothing is selected. Select elements first to quantify only those.
+2. Leave the rule set at **IFC4 Base Quantities - IfcOpenShell**.
+3. Click the round toggle on the right of the rule set to turn on **fallback**.
+4. Leave the target units at their defaults, the project's units.
+5. Click **Perform Quantity Take-off**.
+
+![Screenshot 31-01 · The Quantity Take-off panel, with fallback on](images/31-01-qto-panel.png){ width="610" }
+
+Bonsai reports *Quantities are calculated for 46 elements. 1 of them were not quantified*. Select any element and look at *Object Information › Quantity Sets* to see its results.
+
+### The two rule sets, and fallback
+
+| Rule set | Geometry engine | Notes |
+| --- | --- | --- |
+| **IFC4 Base Quantities - IfcOpenShell** | IfcOpenShell | The default. Leaves some quantities empty, including all door quantities and railing length |
+| **IFC4 Base Quantities - Blender** | Blender | Fills those in, measuring the Blender mesh |
+
+With fallback on, elements the first rule set can't quantify are passed to the second. Without it, the first run on the reference building leaves out the door and the railing.
+
+The one element left is the shop counter. `IfcFurniture` has no standard base quantity set, so there's nothing to calculate. That's expected.
+
+## Check what was measured
+
+Quantities are measurements of geometry, and geometry isn't always what a schedule means:
+
+| Element | Quantity | Measured | Attribute | Why |
+| --- | --- | --- | --- | --- |
+| Door D01 | Width | 1.85 m | `OverallWidth` 1.80 m | The measurement includes the frame |
+| Door D01 | Area | 5.26 m² | 1.80 × 2.30 = 4.14 m² | The largest side face, including frame and lining |
+| Window W01 | Area | 6.35 m² | 2.40 × 2.40 = 5.76 m² | As for the door |
+
+For doors and windows, schedule the **attributes** `OverallWidth` and `OverallHeight`, as [Chapter 30](../part-5-documentation/30-schedules.md) does. Use the base quantities for walls, slabs, structure and finishes, where the geometry *is* the quantity.
+
+!!! warning "Quantities don't update themselves"
+    Base quantities are stored values, calculated when you click the button. Move a wall and its `NetSideArea` stays where it was. Run the take-off again after any geometry change, and before every cost estimate or schedule export.
+
+## Layered elements and finishes
+
+A wall's base quantities describe the whole wall. They don't split its 340 mm into render, insulation, masonry and plaster. To price those separately, derive the layer quantities:
+
+- **Areas:** each layer's area equals the wall's side area. The 566 m² of external wall is also 566 m² of render and 566 m² of plaster, near enough.
+- **Volumes:** a layer's volume is that area times the layer's thickness, from the layer set in [Chapter 21](../part-4-data/21-materials-layers-profiles.md).
+
+Finishes modelled as **coverings** are different: each covering is its own element with its own quantities. That's why the reference building models its floor finishes and roof build-up as coverings in [Chapter 17](../part-3-building-elements/17-coverings-and-finishes.md): their areas come straight out.
+
+## Export quantities by type
+
+A cost planner wants totals per type, not 46 rows. Use the spreadsheet export from Chapter 30 with **grouping**:
+
+1. In *Quality and Coordination › Collaboration › Spreadsheet Import/Export*, add one search group per class: `IfcWall`, `IfcSlab`, `IfcColumn`, `IfcBeam`, `IfcCovering`.
+2. Add the columns, with grouping from **Show Grouping**:
+
+    | Query | Header | Group | Formatting |
+    | --- | --- | --- | --- |
+    | `class` | Class | Group | |
+    | `type.Name` | Type | Group | |
+    | `/Qto_.*BaseQuantities/./Net(Side)?Area/` | Net area (m²) | Sum | `round({{value}}, 0.1)` |
+    | `/Qto_.*BaseQuantities/.NetVolume` | Net volume (m³) | Sum | `round({{value}}, 0.01)` |
+    | `/Qto_.*BaseQuantities/.NetWeight` | Net weight (kg) | Sum | `round({{value}}, 1)` |
+
+3. Export as `schedules/quantities-by-type.ods`, with **Generate SVG** ticked.
+
+Rows with the same value in every **Group** column are merged into one, and the **Sum** columns are added up. The patterns in the queries read whichever quantity set an element has: a wall's `NetSideArea` and a slab's `NetArea` land in the same column.
+
+![Screenshot 31-02 · Quantities by type for the reference building](images/31-02-quantities-by-type.png){ width="560" }
+
+The settings are in the repository as [`quantities-by-type.json`](https://github.com/cjosewski/bonsai-book/blob/main/project/schedules/quantities-by-type.json); load them with **Load CSV Settings**.
+
+Read the table with the measurement rules in mind:
+
+- **Slabs, 856 m².** Four slabs of 18 × 12 m would be 864 m². The 8 m² difference is the stair opening in the Level 1 slab.
+- **Floor finish FL-80, 580 m².** It's the net floor area of three storeys, less the stair opening on Level 1.
+- **Zeros.** Columns and beams have no "net area" quantity, and coverings have no volume or weight quantities. A zero means "not measured", not "nothing there".
+
+## Common problems
+
+**An element has no quantities.**
+: Its class may have no standard quantity set (furniture), or the rule set leaves it empty. Turn on fallback, and check the report at the bottom of the window.
+
+**Quantities are out of date.**
+: Run the take-off again. It overwrites the stored values.
+
+**Weights are zero.**
+: The materials need a `MassDensity` in `Pset_MaterialCommon` ([Chapter 21](../part-4-data/21-materials-layers-profiles.md)).
+
+## Checkpoint
+
+[`31-quantities.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/31-quantities.ifc): everything from Chapter 30, with base quantities on every element except the counter. The summary is in [`project/schedules/quantities-by-type.ods`](https://github.com/cjosewski/bonsai-book/raw/main/project/schedules/quantities-by-type.ods).
+
+## Next
+
+[Chapter 32](32-cost-schedules.md) turns these quantities into money: a cost schedule whose quantities are linked to the model.
