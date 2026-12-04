@@ -20,7 +20,7 @@ A comprehensive, versioned, openly licensed book on native IFC authoring with [B
 
 ## Preview locally
 
-Requires Python 3.13.
+Requires Python 3.14.
 
 ```sh
 pip install -r requirements.txt
@@ -39,7 +39,7 @@ The site is a static-assets Cloudflare Worker, set up the same way as the author
 | Build command | `pip install -r requirements.txt && mkdocs build --strict` |
 | Deploy command | `npx wrangler deploy` |
 | Asset directory | `./site` |
-| Python | 3.13, from `.python-version` |
+| Python | 3.14, from `.python-version` (preinstalled in the build image) |
 
 ## Contributing
 
