@@ -27,4 +27,4 @@ The material that exists today is spread out. The official documentation is broa
 
 ## Status of this edition
 
-This is the **first edition, in progress**, written for **Bonsai 0.9.0post1 on Blender 5.2**. Part 1 is written. The later parts are outlined and marked *Planned* until they are written and tested. [This edition](about/edition.md) tracks what's done.
+This is the **first edition, in progress**, written for **Bonsai 0.9.0post1 on Blender 5.2**. Parts 1 to 6 are written. Parts 7 and 8 are outlined and marked *Planned* until they are written and tested. [This edition](about/edition.md) tracks what's done.
