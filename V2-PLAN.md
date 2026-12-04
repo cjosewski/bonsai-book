@@ -1,6 +1,6 @@
 # v2 plan
 
-**Status:** draft for discussion, 2026-12-04. Supersedes nothing yet: v1 stays the live edition until v2 is ready.
+**Status:** draft, 2026-12-04; release and second project decided. Supersedes nothing yet: v1 stays the live edition until v2 is ready.
 
 This plan turns [`V2-CANDIDATES.md`](V2-CANDIDATES.md) into an edition. The candidates are the raw material; this file decides the shape, the reference projects, the order of work and the rules.
 
@@ -19,6 +19,8 @@ This plan turns [`V2-CANDIDATES.md`](V2-CANDIDATES.md) into an edition. The cand
 | Where the plan lives | This file, in the repository | Reviewed and versioned like the book |
 | Structure | **Renumber into three tiers**: Core, Intermediate, Advanced | v1 URLs need redirects; checkpoints and images are renamed (see [§ 7](#7-renumbering-and-redirects)) |
 | Reference projects | Keep the small **KMU** building for Core; add a **second, larger project** for Intermediate and Advanced | Two checkpoint chains; a project brief to write before any chapter (see [§ 4](#4-reference-projects)) |
+| Pinned release | **Stay on the 0.9.x series**: the newest 0.9.x stable release at the start of phase 0 (0.9.0post1 today) | v2 doesn't wait for a major release; a later 0.9.x is absorbed by rerunning the build and tests |
+| Second project | **The harbour project as proposed** in § 4 | The brief can be written now; only the final name is open |
 
 ## 3. Shape of the edition
 
@@ -42,9 +44,9 @@ v1's three-storey mixed-use building in Karlsruhe, unchanged in concept. Its che
 
 ### The harbour project (Intermediate and Advanced)
 
-A working name; the brief is the first deliverable of v2. Proposed:
+The programme below is agreed; "harbour project" is a working name. Writing the full brief is the first deliverable of v2.
 
-| Aspect | Proposal | Why |
+| Aspect | Decision | Why |
 | --- | --- | --- |
 | Site | Karlsruhe Rheinhafen, same georeferencing as KMU (ETRS89 / UTM 32N) | Reuses Core's georeferencing; real survey-style site with a level change |
 | Programme | Two buildings on one site: a six-storey mixed-use block (retail, offices, apartments over a one-level basement car park) and a refurbished two-storey existing warehouse, joined by a link bridge | Multiple buildings, an existing building for phasing and renovation, a basement for below-grade work |
@@ -223,7 +225,7 @@ v2 is a new edition, so renumbering is allowed, under the rules in [`CONTRIBUTIN
 
 | Phase | Work | Done when |
 | --- | --- | --- |
-| **0. Foundations** | Pin v2's release; retest v1's errata; write the harbour brief; build the automation in § 6; set up CI; add redirects and the tier badge | `build_project.py` rebuilds KMU's chain end to end; CI green |
+| **0. Foundations** | Pin the newest 0.9.x stable release; retest v1's errata; write the harbour brief; build the automation in § 6; set up CI; add redirects and the tier badge | `build_project.py` rebuilds KMU's chain end to end; CI green |
 | **1. Core** | Revise v1 into Parts 1–6 on the new release; port KMU to build scripts; regenerate screenshots | Core published with redirects; v1 frozen at `/v1/` |
 | **2. Harbour model** | Script the full harbour project, all disciplines and phases; check it against the brief | Federated model validates, loads and clashes as intended |
 | **3. Intermediate** | Parts 7–10, in order | Each part published as it's finished |
@@ -237,7 +239,7 @@ Phases 3 and 4 publish part by part, as v1 did. A Bonsai release during writing 
 | Risk | Mitigation |
 | --- | --- |
 | Bonsai releases about every two months and changes the interface | Scripted builds and screenshots (§ 6); pin per phase, not per chapter; publish part by part |
-| A major release (1.0) mid-edition with large changes | Decide at phase 0 whether to wait for it; the tooling makes a late switch affordable |
+| A major release (1.0) mid-edition with large changes | v2 stays on 0.9.x. If a major release ships during writing, finish the current part on 0.9.x, then decide whether to move; the scripted build makes a late switch affordable |
 | New topics turn out unsupported or broken | Feasibility check before writing (§ 5); errata and "what to use instead" sections |
 | The harbour model becomes the bottleneck | Scripted, built incrementally per discipline; Intermediate Part 7 can start on the architecture model alone |
 | Specialist chapters need expertise beyond the author's | Invite guest authors per chapter under the same style and testing rules; credit them in the chapter |
@@ -245,9 +247,9 @@ Phases 3 and 4 publish part by part, as v1 did. A Bonsai release during writing 
 
 ## 10. Open decisions
 
-1. **Pinned release.** Stay on 0.9.x, or wait for the next major release before phase 1?
+1. ~~**Pinned release.**~~ Decided: stay on 0.9.x (§ 2).
 2. **Tier presentation.** A badge per chapter only, or separate nav tabs per tier?
-3. **The harbour project's name and programme.** The proposal in § 4, or something closer to the readers' practice (a school, a housing scheme)?
+3. ~~**The harbour project's programme.**~~ Decided: as proposed in § 4. Still open: its final name.
 4. **Guest authors.** Which specialist chapters, if any, to offer to others?
 5. **Print and PDF.** Is a PDF or print edition of v2 in scope? It affects image resolution and page layout from phase 0.
 6. **Licensing of the harbour project.** Same CC BY-SA 4.0 as the book, so readers can reuse the model?
