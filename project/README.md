@@ -44,5 +44,7 @@ Naming: `NN-short-description.ifc`, where `NN` is the chapter number. Every chec
 | `ids/kmu-requirements.ids` | Chapter 25: the reference project's IDS; `ids/make_ids.py` regenerates it with IfcTester |
 | `26-drawings.ifc` | Chapter 26: ground floor and Level 1 plans, Level 1 RCP, south elevation, east section |
 | `27-annotation.ifc` | Chapter 27: room label, door and window tags, stair arrow, dimensions; tidied grid and level marks |
+| `28-styles.ifc` | Chapter 28: all drawings use `drawings/assets/kmu.css` |
+| `drawings/assets/kmu.css` | Chapter 28: the office drawing standard, Bonsai's `default.css` plus line weights and material hatches |
 
 Licence: CC BY-SA 4.0.

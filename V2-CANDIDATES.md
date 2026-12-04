@@ -36,3 +36,4 @@ Add an entry whenever you cut something, or catch yourself wanting to expand a s
 
 - **Ch 26:** Underlays and shading styles; Freestyle linework; perspective model views; interior elevations; drawing linked models; view templates by duplicating drawings; cut heights for split-level plans; site plans with georeferenced coordinates.
 - **Ch 27:** Annotation types (presets) and the Annotation Type Manager; leaders and notes; fill areas and hatches by hand; revision clouds; plan level marks and spot heights; tagging every room and door on all storeys; rotation modes for tags; falls on flat roofs.
+- **Ch 28:** Custom hatch patterns in `patterns.svg`; custom markers and symbols; shading styles and underlays; drawing styles per scale (1:50 vs 1:200); demolition and existing/new styling via phase properties; printing and PDF line weight checks.

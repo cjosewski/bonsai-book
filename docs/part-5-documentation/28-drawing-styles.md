@@ -1,9 +1,143 @@
 # 28. Drawing styles
 
---8<-- "planned.md"
+--8<-- "tested-on.md"
 
-## Planned scope
+Bonsai's default drawings are legible but crude: everything cut is solid black, and every projected line has the same weight. In this chapter you'll write the reference office's drawing standard as a stylesheet: a line hierarchy, and a hatch for each material in the walls and slabs. Every drawing that uses the stylesheet picks the standard up, and so does every drawing you add later.
 
-- Line weights, CSS stylesheets and drawing templates
-- Building an office drawing standard
-- Showing materials and cut patterns
+## Concepts
+
+### Drawings are styled with CSS
+
+An SVG drawing is styled the same way as a web page, with **CSS** (Cascading Style Sheets). Each drawing names its stylesheet in `EPset_Drawing.Stylesheet`. When you create the drawing, Bonsai copies that stylesheet into the SVG. If you change the stylesheet, create the drawing again to see the change.
+
+CSS rules pick lines by their **classes**. Bonsai gives every element in the drawing classes describing it. A wall layer cut by the plan is written like this (trimmed):
+
+```xml
+<g class="IfcWall material-EW340 IfcMaterialLayer
+          layer-material-Calciumsilicatemasonry layer-material-category-block cut">
+```
+
+| Class | Means | Example |
+| --- | --- | --- |
+| `IfcWall`, `IfcColumn`, … | The IFC class | `IfcWall` |
+| `cut` or `projection` | Cut by the camera, or seen beyond it | `cut` |
+| `material-…` | The element's material set, spaces and punctuation removed | `material-EW340` |
+| `IfcMaterialLayer` | One layer of a layered element (needs **Generate Material Layers**, Chapter 26) | |
+| `layer-material-…` | That layer's material name | `layer-material-Mineralwool` |
+| `layer-material-category-…` | That layer's material category ([Chapter 21](../part-4-data/21-materials-layers-profiles.md)) | `layer-material-category-block` |
+| `PredefinedType-…` | An annotation's type | `PredefinedType-DIMENSION` |
+
+A rule such as this one gives every cut layer of masonry a diagonal hatch:
+
+```css
+.layer-material-Calciumsilicatemasonry { fill: url(#diagonal1); }
+```
+
+`#diagonal1` is a pattern in `drawings/assets/patterns.svg`. Bonsai's default patterns include `diagonal1`–`3`, `crosshatch1`–`3`, `brick`, `concrete`, `sand`, `earth`, `glass`, `wood`, `steel` and others.
+
+### Line weights are in millimetres
+
+The SVG's units are paper millimetres, so `stroke-width: 0.5` is a 0.5 mm pen, whatever the drawing's scale. Bonsai's defaults are 0.35 mm for cut lines and 0.25 mm for projection.
+
+## The office standard
+
+The reference office's standard is in the repository as [`project/drawings/assets/kmu.css`](https://github.com/cjosewski/bonsai-book/blob/main/project/drawings/assets/kmu.css). It's Bonsai's `default.css` with this block added at the end, where later rules win:
+
+```css
+/* Line hierarchy: heavy cut outlines, light projection */
+.cut { fill: white; stroke: black; stroke-width: 0.5; }
+.projection { stroke: #444444; stroke-width: 0.18; }
+
+/* Spaces are volumes, so a plan cuts them too. Keep them invisible:
+   without this, the white .cut fill above would cover the whole room. */
+.IfcSpace.cut { fill: none; stroke: none; }
+
+/* Layers inside a cut element: thin dividing lines */
+.IfcMaterialLayer.cut { stroke-width: 0.13; }
+
+/* Material hatches, by material name (spaces removed) */
+.layer-material-Render,
+.layer-material-Gypsumplaster { fill: #eeeeee; }
+.layer-material-Mineralwool,
+.layer-material-EPSinsulation { fill: url(#diagonal3); }
+.layer-material-Calciumsilicatemasonry { fill: url(#diagonal1); }
+.layer-material-Reinforcedconcrete { fill: url(#concrete); }
+.layer-material-Cementscreed { fill: url(#sand); }
+.layer-material-Ceramictiles { fill: #dddddd; }
+.layer-material-Bituminousmembrane { fill: black; }
+.layer-material-Gravel { fill: url(#earth); }
+
+/* Columns and beams use profile sets, not layers: style by class */
+.IfcColumn.cut, .IfcBeam.cut { fill: url(#concrete); }
+
+/* Doors and windows in projection: a touch heavier than other projection */
+.IfcDoor.projection, .IfcWindow.projection { stroke: black; stroke-width: 0.25; }
+
+/* Grids lighter than the building. Don't change their stroke-width:
+   the grid bubbles are SVG markers, and markers scale with it. */
+.PredefinedType-GRID { stroke: #666666; }
+```
+
+Two rules are there because of mistakes made while testing them:
+
+- **`.IfcSpace.cut`.** The default stylesheet hides spaces with a rule *before* its `.cut` rule. Adding a white `.cut` fill at the end overrode it, and the plan came out empty: the shop's space, cut by the plan, was painted white over everything inside it. When two rules are equally specific, the later one wins.
+- **The grid note.** Thinner grid lines also shrank the grid bubbles, which are SVG markers sized by the line's width.
+
+## Use the stylesheet
+
+If you're starting here, open [`27-annotation.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/27-annotation.ifc).
+
+1. Copy `kmu.css` into the `drawings/assets/` folder next to your IFC file, beside `default.css`.
+2. Select a drawing's camera. A quick way: activate the drawing, then click its camera's frame in the Viewport.
+3. In *Object Information › Property Sets*, click the **pencil** on `EPset_Drawing`, set **Stylesheet** to `drawings/assets/kmu.css`, and save.
+4. Repeat for the other four drawings, then tick them all and ++shift++-click **Create Drawing**.
+
+![Screenshot 28-04 · EPset_Drawing on the ground floor plan, pointing at kmu.css](images/28-04-epset-drawing.png){ width="610" }
+
+`EPset_Drawing` holds the rest of the drawing's settings too: the exclude filter from Chapter 26, the scale, and the paths to markers, symbols and patterns.
+
+![Screenshot 28-01 · The ground floor plan in the office standard](images/28-01-styled-plan.png){ width="560" }
+
+The walls now show their build-up, the columns are hatched as concrete, and the grid sits back behind the building. Zoomed in, each layer of the external wall is visible: render, insulation, masonry and plaster.
+
+![Screenshot 28-03 · The south-west corner of the plan, enlarged: four wall layers](images/28-03-wall-detail.png){ width="480" }
+
+The section shows the same standard applied to slabs and the roof build-up:
+
+![Screenshot 28-02 · The east section in the office standard](images/28-02-styled-section.png){ width="520" }
+
+!!! tip "Make it the default"
+    Bonsai's add-on preferences have a **Default Stylesheet** setting, `drawings/assets/default.css` out of the box. Set it to `drawings/assets/kmu.css`, and drawings you add from then on use the office standard without editing `EPset_Drawing`. Drawings that already exist keep the stylesheet they were created with.
+
+## Test changes in a browser
+
+Because the SVG carries a copy of the stylesheet, you can experiment without Blender. Open a drawing in a web browser, press ++f12++ for the developer tools, and edit the CSS in the `<style>` element: the browser updates the drawing as you type. When a change works, copy it into `kmu.css` and create the drawings again.
+
+## Building your own standard
+
+- **Name materials consistently.** Rules target material names, so `Mineral wool` in one project and `Mineralwool insulation` in the next won't match the same rule. A project library ([Chapter 11](../part-2-project-setup/11-libraries.md)) with fixed material names makes a stylesheet reusable.
+- **Prefer categories for broad rules.** `layer-material-category-concrete` catches every concrete material, whatever its name. Use names for exceptions.
+- **Keep the default intact.** Add your rules at the end of a copy, as `kmu.css` does, rather than editing `default.css`. Bonsai restores the default file whenever it's missing, and updates may change it.
+- **Keep the assets with the project.** The `drawings/assets` folder is part of the project, like the IFC file. Put it under version control too.
+
+## Common problems
+
+**The drawing didn't change.**
+: The stylesheet is copied when the drawing is created. Create it again. Also check that `EPset_Drawing.Stylesheet` names the right file, relative to the IFC file.
+
+**Everything inside a room disappeared.**
+: A `.cut` fill is covering the space. Add `.IfcSpace.cut { fill: none; stroke: none; }` after it.
+
+**A hatch doesn't appear.**
+: Check the class name in the SVG: open it in a text editor or the browser's developer tools and search for `layer-material-`. Spaces and punctuation are removed from material names, and the case must match.
+
+**Grid bubbles or dimension arrows changed size.**
+: They're markers, scaled by the line's stroke width. Leave `stroke-width` alone on grids, dimensions and level marks.
+
+## Checkpoint
+
+[`28-styles.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/28-styles.ifc): everything from Chapter 27, with all five drawings using `drawings/assets/kmu.css`. Put [`kmu.css`](https://github.com/cjosewski/bonsai-book/blob/main/project/drawings/assets/kmu.css) in your `drawings/assets` folder before creating them.
+
+## Next
+
+[Chapter 29](29-sheets-and-titleblocks.md) puts the drawings on sheets with a title block, which also fills in the drawing and sheet numbers on every section and elevation mark.
