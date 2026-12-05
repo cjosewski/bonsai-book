@@ -22,8 +22,8 @@ This plan turns [`V2-CANDIDATES.md`](V2-CANDIDATES.md) into an edition. The cand
 | Pinned release | **Stay on the 0.9.x series**: the newest 0.9.x stable release at the start of phase 0 (0.9.0post1 today) | v2 doesn't wait for a major release; a later 0.9.x is absorbed by rerunning the build and tests |
 | Second project | **The harbour project as proposed** in § 4 | The brief can be written now; only the final name is open |
 | Title | ***Bonsai for Blender: In Practice*** | Used on the site, the PDF and any print edition |
-| Authors | **Single author**, no guest chapters for now | Specialist chapters stay within what can be tested here (§ 9) |
-| Print | **Print-ready from the start**, whether or not hard copies follow | Layout, images and links follow the print rules in § 6 |
+| Authors | **Single author**; specialists brought in per section when needed | The author drafts and tests specialist sections first, then a specialist co-authors the section or checks the results, credited in the chapter (§ 9) |
+| Print | **Print-ready from the start**, for print on demand; trim **7.5 × 9.25 in** | Layout, images and links follow the print rules in § 6; the downloadable PDF uses the same page size |
 
 ## 3. Shape of the edition
 
@@ -215,7 +215,9 @@ v1 was written by testing every step live and saving checkpoints by hand. That d
 6. **Errata carry forward.** v1's 23 errata are retested on v2's pinned release first. Fixed ones are removed and their workarounds taken out of the chapters.
 7. **Print-ready.** The web edition stays primary, but every page must also work on paper:
     - A PDF build from the same Markdown runs in CI from phase 0, so print problems show up chapter by chapter, not at the end.
+    - Page: 7.5 × 9.25 in, a standard print-on-demand trim close to the usual size of technical books. Text block about 6 in wide, so a full-width figure needs about 1,800 px at 300 dpi.
     - Screenshots are captured at 4K and cropped so that, at print width, they're at least 300 dpi. Diagrams are vector (SVG).
+    - Colour interior, since screenshots and colour-coded figures depend on it. Print-on-demand colour has a page limit (600 pages on KDP), so the page count is tracked from the first PDF build.
     - Nothing depends on colour alone, or on interaction: tabbed content (Windows / macOS / Linux) prints as consecutive blocks, and colour-coded figures also carry labels.
     - Links print as footnotes or a short URL; cross-references say the chapter number and title, not "below" or "here".
     - Code blocks fit about 80 characters, so they don't wrap on the page.
@@ -252,7 +254,7 @@ Phases 3 and 4 publish part by part, as v1 did. A Bonsai release during writing 
 | A major release (1.0) mid-edition with large changes | v2 stays on 0.9.x. If a major release ships during writing, finish the current part on 0.9.x, then decide whether to move; the scripted build makes a late switch affordable |
 | New topics turn out unsupported or broken | Feasibility check before writing (§ 5); errata and "what to use instead" sections |
 | The harbour model becomes the bottleneck | Scripted, built incrementally per discipline; Intermediate Part 7 can start on the architecture model alone |
-| Specialist chapters need expertise beyond the author's | Single author for now: scope each specialist chapter to what can be tested on the pinned release, and move the rest to a v3 candidates list |
+| Specialist chapters need expertise beyond the author's | Draft and test the section first, then bring in a specialist to co-author it or check the results; what can't be tested on the pinned release moves to a v3 candidates list |
 | Length creep | Word budgets per tier: Core 45,000, Intermediate 40,000, Advanced 35,000. Over budget goes to a v3 candidates list |
 
 ## 10. Open decisions
@@ -260,6 +262,6 @@ Phases 3 and 4 publish part by part, as v1 did. A Bonsai release during writing 
 1. ~~**Pinned release.**~~ Decided: stay on 0.9.x (§ 2).
 2. **Tier presentation.** A badge per chapter only, or separate nav tabs per tier?
 3. ~~**The harbour project's programme.**~~ Decided: as proposed in § 4. Still open: its final name.
-4. ~~**Guest authors.**~~ Decided: none for now (§ 2).
-5. ~~**Print and PDF.**~~ Decided: print-ready from phase 0 (§ 6). Still open: whether to publish a PDF, print on demand, or both, and the page size.
+4. ~~**Guest authors.**~~ Decided: specialists co-author or check sections as needed (§ 2).
+5. ~~**Print and PDF.**~~ Decided: print on demand at 7.5 × 9.25 in, print-ready from phase 0 (§ 6). Still open: which print-on-demand service, and whether the PDF is sold, free, or both.
 6. **Licensing of the harbour project.** Same CC BY-SA 4.0 as the book, so readers can reuse the model?
