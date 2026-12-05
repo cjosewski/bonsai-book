@@ -1,6 +1,6 @@
-# v2 plan
+# v2 plan: *Bonsai for Blender: In Practice*
 
-**Status:** draft, 2026-12-04; release and second project decided. Supersedes nothing yet: v1 stays the live edition until v2 is ready.
+**Status:** draft, 2026-12-04; title, release, second project, authorship and print decided. Supersedes nothing yet: v1 stays the live edition until v2 is ready.
 
 This plan turns [`V2-CANDIDATES.md`](V2-CANDIDATES.md) into an edition. The candidates are the raw material; this file decides the shape, the reference projects, the order of work and the rules.
 
@@ -21,6 +21,9 @@ This plan turns [`V2-CANDIDATES.md`](V2-CANDIDATES.md) into an edition. The cand
 | Reference projects | Keep the small **KMU** building for Core; add a **second, larger project** for Intermediate and Advanced | Two checkpoint chains; a project brief to write before any chapter (see [§ 4](#4-reference-projects)) |
 | Pinned release | **Stay on the 0.9.x series**: the newest 0.9.x stable release at the start of phase 0 (0.9.0post1 today) | v2 doesn't wait for a major release; a later 0.9.x is absorbed by rerunning the build and tests |
 | Second project | **The harbour project as proposed** in § 4 | The brief can be written now; only the final name is open |
+| Title | ***Bonsai for Blender: In Practice*** | Used on the site, the PDF and any print edition |
+| Authors | **Single author**, no guest chapters for now | Specialist chapters stay within what can be tested here (§ 9) |
+| Print | **Print-ready from the start**, whether or not hard copies follow | Layout, images and links follow the print rules in § 6 |
 
 ## 3. Shape of the edition
 
@@ -210,6 +213,13 @@ v1 was written by testing every step live and saving checkpoints by hand. That d
 4. **Manual test still required.** A script proves the result; only a person clicking through proves the steps. Every chapter gets one manual pass on the pinned release before it's marked written, and a second person's pass before *Reviewed*.
 5. **CI on every pull request:** `mkdocs build --strict`, build the project, check the checkpoints. Screenshot regeneration runs on release changes, not every commit.
 6. **Errata carry forward.** v1's 23 errata are retested on v2's pinned release first. Fixed ones are removed and their workarounds taken out of the chapters.
+7. **Print-ready.** The web edition stays primary, but every page must also work on paper:
+    - A PDF build from the same Markdown runs in CI from phase 0, so print problems show up chapter by chapter, not at the end.
+    - Screenshots are captured at 4K and cropped so that, at print width, they're at least 300 dpi. Diagrams are vector (SVG).
+    - Nothing depends on colour alone, or on interaction: tabbed content (Windows / macOS / Linux) prints as consecutive blocks, and colour-coded figures also carry labels.
+    - Links print as footnotes or a short URL; cross-references say the chapter number and title, not "below" or "here".
+    - Code blocks fit about 80 characters, so they don't wrap on the page.
+    - Third-party material (sample files, logos, screenshots of other software) is checked for print reuse rights before it goes in.
 
 ## 7. Renumbering and redirects
 
@@ -225,7 +235,7 @@ v2 is a new edition, so renumbering is allowed, under the rules in [`CONTRIBUTIN
 
 | Phase | Work | Done when |
 | --- | --- | --- |
-| **0. Foundations** | Pin the newest 0.9.x stable release; retest v1's errata; write the harbour brief; build the automation in § 6; set up CI; add redirects and the tier badge | `build_project.py` rebuilds KMU's chain end to end; CI green |
+| **0. Foundations** | Pin the newest 0.9.x stable release; set up the PDF build; retest v1's errata; write the harbour brief; build the automation in § 6; set up CI; add redirects and the tier badge | `build_project.py` rebuilds KMU's chain end to end; CI green |
 | **1. Core** | Revise v1 into Parts 1–6 on the new release; port KMU to build scripts; regenerate screenshots | Core published with redirects; v1 frozen at `/v1/` |
 | **2. Harbour model** | Script the full harbour project, all disciplines and phases; check it against the brief | Federated model validates, loads and clashes as intended |
 | **3. Intermediate** | Parts 7–10, in order | Each part published as it's finished |
@@ -242,7 +252,7 @@ Phases 3 and 4 publish part by part, as v1 did. A Bonsai release during writing 
 | A major release (1.0) mid-edition with large changes | v2 stays on 0.9.x. If a major release ships during writing, finish the current part on 0.9.x, then decide whether to move; the scripted build makes a late switch affordable |
 | New topics turn out unsupported or broken | Feasibility check before writing (§ 5); errata and "what to use instead" sections |
 | The harbour model becomes the bottleneck | Scripted, built incrementally per discipline; Intermediate Part 7 can start on the architecture model alone |
-| Specialist chapters need expertise beyond the author's | Invite guest authors per chapter under the same style and testing rules; credit them in the chapter |
+| Specialist chapters need expertise beyond the author's | Single author for now: scope each specialist chapter to what can be tested on the pinned release, and move the rest to a v3 candidates list |
 | Length creep | Word budgets per tier: Core 45,000, Intermediate 40,000, Advanced 35,000. Over budget goes to a v3 candidates list |
 
 ## 10. Open decisions
@@ -250,6 +260,6 @@ Phases 3 and 4 publish part by part, as v1 did. A Bonsai release during writing 
 1. ~~**Pinned release.**~~ Decided: stay on 0.9.x (§ 2).
 2. **Tier presentation.** A badge per chapter only, or separate nav tabs per tier?
 3. ~~**The harbour project's programme.**~~ Decided: as proposed in § 4. Still open: its final name.
-4. **Guest authors.** Which specialist chapters, if any, to offer to others?
-5. **Print and PDF.** Is a PDF or print edition of v2 in scope? It affects image resolution and page layout from phase 0.
+4. ~~**Guest authors.**~~ Decided: none for now (§ 2).
+5. ~~**Print and PDF.**~~ Decided: print-ready from phase 0 (§ 6). Still open: whether to publish a PDF, print on demand, or both, and the page size.
 6. **Licensing of the harbour project.** Same CC BY-SA 4.0 as the book, so readers can reuse the model?
