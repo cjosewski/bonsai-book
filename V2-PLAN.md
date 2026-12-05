@@ -21,6 +21,7 @@ This plan turns [`V2-CANDIDATES.md`](V2-CANDIDATES.md) into an edition. The cand
 | Reference projects | Keep the small **KMU** building for Core; add a **second, larger project** for Intermediate and Advanced | Two checkpoint chains; a project brief to write before any chapter (see [§ 4](#4-reference-projects)) |
 | Pinned release | **Stay on the 0.9.x series**: the newest 0.9.x stable release at the start of phase 0 (0.9.0post1 today) | v2 doesn't wait for a major release; a later 0.9.x is absorbed by rerunning the build and tests |
 | Second project | **The harbour project as proposed** in § 4 | The brief can be written now; only the final name is open |
+| Priorities | **1. The community, 2. a publisher, 3. income** | Free to read online stays the default; the licence and print plans must not rule out a publisher |
 | Title | ***Bonsai for Blender: In Practice*** | Used on the site, the PDF and any print edition |
 | Authors | **Single author**; specialists brought in per section when needed | The author drafts and tests specialist sections first, then a specialist co-authors the section or checks the results, credited in the chapter (§ 9) |
 | Print | **Print-ready from the start**, for print on demand; trim **7.5 × 9.25 in** | Layout, images and links follow the print rules in § 6; the downloadable PDF uses the same page size |
@@ -264,4 +265,5 @@ Phases 3 and 4 publish part by part, as v1 did. A Bonsai release during writing 
 3. ~~**The harbour project's programme.**~~ Decided: as proposed in § 4. Still open: its final name.
 4. ~~**Guest authors.**~~ Decided: specialists co-author or check sections as needed (§ 2).
 5. ~~**Print and PDF.**~~ Decided: print on demand at 7.5 × 9.25 in, print-ready from phase 0 (§ 6). Still open: which print-on-demand service, and whether the PDF is sold, free, or both.
-6. **Licensing of the harbour project.** Same CC BY-SA 4.0 as the book, so readers can reuse the model?
+6. **Licensing of the harbour project.** Same licence as the book's text, so readers can reuse the model?
+7. **Licence for v2's text.** Leading option, given the priorities: free online under CC BY-NC-SA 4.0, which keeps the book free for the community but reserves commercial printing for the author or a publisher, as several open technical books have done. v1 stays CC BY-SA. To decide before any v2 chapter is published; take advice if a publisher or money is involved.
