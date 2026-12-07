@@ -74,6 +74,7 @@ nav:
       - This edition: about/edition.md
       - Sources and acknowledgements: about/sources.md
       - Contributing: about/contributing.md
+  - Contents: contents.md
   - "1 · Foundations":
       - part-1-foundations/index.md
       - part-1-foundations/01-bim-and-ifc.md
@@ -143,3 +144,6 @@ nav:
       - appendices/glossary.md
       - appendices/upstream-errata.md
       - appendices/further-resources.md
+
+hooks:
+  - hooks/contents.py
