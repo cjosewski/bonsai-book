@@ -10,7 +10,7 @@ We'll use **AC20-FZK-Haus**, a small two-storey house published by the Karlsruhe
 
 [Download AC20-FZK-Haus.ifc](https://www.ifcwiki.org/images/e/e3/AC20-FZK-Haus.ifc){ .md-button }
 
-For more sample files, see the [OSArch AEC Open Data directory](https://wiki.osarch.org/index.php?title=AEC_Open_Data_directory).
+For more sample files, see the [OSArch AEC Open Data directory](https://wiki.osarch.org/aec-open-data-directory/).
 
 ## Open the model
 
