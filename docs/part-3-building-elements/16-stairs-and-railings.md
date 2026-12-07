@@ -65,6 +65,9 @@ The flight now runs from x = 17.6 m down to x ≈ 11.1 m, with its top tread at 
 
     Codes also set limits on the riser, the going, the clear width, the headroom and the number of risers in a single flight. Twenty-three risers in one flight is more than many codes allow for some building uses, which would mean adding a landing. Your code decides.
 
+!!! tip "Moving the stair with Blender's own tools"
+    The stair is still an ordinary Blender object. ++g++ moves it and ++r++ ++z++ turns it in plan, and with snapping on ([Chapter 4](../part-1-foundations/04-blender-for-cad-users.md#snapping)) you can put one of its corners exactly on a corner of the slab or a wall. Bonsai records the new position in the IFC, as it does when you type it into *Placement*. What doesn't last is editing its shape directly: if you press ++tab++ and move its vertices, the stair is rebuilt from its parameters the next time you click **Finish Editing**, and the change is lost. Change the parameters instead. The same goes for Bonsai's other parametric elements, such as doors and windows.
+
 ## Cut the stairwell
 
 The Level 1 slab still covers the stair. Cut an opening through it with an ordinary Blender mesh.
