@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{#
+  Cloudflare Web Analytics: anonymous, no cookies. Added only when
+  extra.cloudflare_web_analytics in mkdocs.yml holds the site's token.
+  It follows Material's instant navigation on its own.
+#}
+{% block analytics %}
+  {{ super() }}
+  {% if config.extra.cloudflare_web_analytics %}
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token": "{{ config.extra.cloudflare_web_analytics }}"}'></script>
+  {% endif %}
+{% endblock %}

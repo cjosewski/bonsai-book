@@ -26,6 +26,10 @@ Bonsai publishes a stable release roughly every two months, and each one carries
 
 "First draft" means the steps match the upstream documentation and source at the pinned version. It does **not** yet mean every step has been clicked through by a second person on all three operating systems. Chapters move to "Reviewed" when that has happened.
 
+## Privacy
+
+The site counts visits with Cloudflare Web Analytics, which is anonymous and sets no cookies.
+
 ## Changelog
 
 ### 2026-12-07: Screenshot 02-05, moving stairs, OSArch Wiki
