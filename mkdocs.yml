@@ -37,7 +37,7 @@ extra_css:
 
 extra:
   # Cloudflare Web Analytics site token (public; it ends up in every page). Empty: off.
-  cloudflare_web_analytics: ""
+  cloudflare_web_analytics: "5f2ca1381ed5420c970b0c54998bc32a"
   edition:
     bonsai: "0.9.0post1"
     blender: "5.2"
