@@ -79,10 +79,7 @@ Bonsai ships a new stable release roughly every two months. To update:
 2. If an update is available, an **Update** button appears next to Bonsai. Click it.
 3. Restart Blender.
 
-!!! screenshot "Screenshot 02-05 · Update button for Bonsai"
-    **File:** `images/02-05-update-button-for-bonsai.png`  
-    **Setup:** Only possible when an update is available. Capture at the next release, or skip.  
-    **Frame:** Bonsai row in Get Extensions with the **Update** button.
+![Screenshot 02-05 · Get Extensions offering an update for Bonsai](images/02-05-update-button-for-bonsai.png){ width="760" }
 
 !!! tip
     Read the release notes on the [OSArch forum](https://community.osarch.org/) before updating in the middle of a project, and save a copy of your IFC first. Bonsai is still pre-1.0 software, and behavior does change between releases.

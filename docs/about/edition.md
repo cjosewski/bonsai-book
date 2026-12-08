@@ -28,6 +28,12 @@ Bonsai publishes a stable release roughly every two months, and each one carries
 
 ## Changelog
 
+### 2026-12-07: Screenshot 02-05, moving stairs, OSArch Wiki
+
+- Screenshot 02-05, Bonsai's **Update** button, captured. 0.9.0post1 is still the newest stable release, so it shows Get Extensions offering the update from an older one (0.8.5), installed in a throwaway profile. Part 1 now has 32 of its 33 screenshots; 06-05 is still to come.
+- Chapter 16: a tip on moving a parametric stair with Blender's ++g++ and ++r++ ++z++ and snapping, and why editing its vertices doesn't last.
+- Further resources: the OSArch Wiki and its Bonsai pages. The link to the AEC Open Data directory, broken when the wiki moved, is fixed.
+
 ### 2026-12-04: Part 8 · Extending Bonsai
 
 - Chapters 43–47 written and tested on Blender 5.2.5 and Bonsai 0.9.0post1 (Windows), with 5 screenshots, a Cycles render and two reference-project checkpoints, `43-scripted.ifc` and `46-render.ifc`. All eight parts are now written.
