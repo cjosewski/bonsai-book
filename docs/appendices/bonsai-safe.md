@@ -8,17 +8,74 @@ An application template is a separate start-up setup for Blender. Your normal Bl
 
 [Download bonsai_safe.zip](../downloads/bonsai_safe.zip){ .md-button }
 
-Tested with Blender 5.1 and 5.2 and Bonsai 0.9.x.
+Needs Blender 5.2 LTS (also tested on 5.1) with Bonsai 0.9.x installed and enabled.
 
 ## Install it
 
-1. In Blender, click the **Blender logo** at the left end of the Topbar and choose **Install Application Template…**.
-2. Pick `bonsai_safe.zip`.
-3. Start it with **File › New › Bonsai Safe**, or from the splash screen.
+### From inside Blender
 
-To start Blender straight into it, run `blender --app-template bonsai_safe` from a command line or a desktop shortcut.
+1. Download `bonsai_safe.zip`. Don't unzip it.
+2. In Blender, click the **Blender logo** at the left end of the Topbar and choose **Install Application Template…**.
+3. Pick `bonsai_safe.zip` and click **Install Application Template**.
+4. Start it with **File › New › Bonsai Safe**, or pick **Bonsai Safe** on the splash screen.
 
 The template has no preferences of its own. It uses your normal Blender preferences, so Bonsai stays installed and enabled.
+
+### By hand
+
+Unzip `bonsai_safe.zip` and copy the `bonsai_safe` folder into Blender's folder for your own application templates, creating `bl_app_templates_user` if it isn't there:
+
+| System | Folder |
+| --- | --- |
+| Windows | `%APPDATA%\Blender Foundation\Blender\5.2\scripts\startup\bl_app_templates_user\` |
+| macOS | `~/Library/Application Support/Blender/5.2/scripts/startup/bl_app_templates_user/` |
+| Linux | `~/.config/blender/5.2/scripts/startup/bl_app_templates_user/` |
+
+The result should be:
+
+```text
+bl_app_templates_user/
+└── bonsai_safe/
+    ├── __init__.py
+    ├── startup.blend
+    ├── README.md
+    └── tools/
+        └── build_and_test.py
+```
+
+Restart Blender, then choose **File › New › Bonsai Safe**.
+
+### Start Blender straight into it
+
+From a command line:
+
+```bash
+# Windows
+"C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" --app-template bonsai_safe
+
+# macOS
+/Applications/Blender.app/Contents/MacOS/Blender --app-template bonsai_safe
+
+# Linux
+blender --app-template bonsai_safe
+```
+
+On Windows, put the same command in the **Target** box of a desktop shortcut for a one-click *Blender (Bonsai Safe)* launcher. To have Blender open in the template every time, switch to it and save your preferences (**Edit › Preferences › ☰ › Save Preferences**).
+
+### Check that it works
+
+Open or create a Bonsai project, select an IFC element such as a wall, and go through this list:
+
+- [ ] **Object menu:** Apply, Mirror, Parent and Modifiers are gone, and **IFC Join** and **IFC Duplicate Linked** are where Join and Duplicate Linked were.
+- [ ] **Toolbar, Object Mode:** no Scale, Scale Cage or Transform tool. Press ++tab++, and Scale is there in Edit Mode.
+- [ ] **Hotkeys:** ++s++ and ++ctrl+a++ show a warning in the status bar instead of running.
+- [ ] **Plain objects:** with a non-IFC object selected, ++s++, ++ctrl+a++ and the full Object menu work as normal.
+- [ ] **Edit Mode warning:** entering Edit Mode on the wall from the mode drop-down (not ++tab++) shows a red warning in the Viewport header.
+- [ ] **IFC Item mode:** switching to Bonsai's IFC Item mode doesn't show that warning.
+- [ ] **Modifier warning:** after adding a modifier to an IFC element, the header shows *1 IFC object(s) with modifiers*. Clicking it selects the element.
+- [ ] **Workspaces:** the tabs are Layout, Modeling, Shading, Rendering, Compositing and Scripting only.
+
+If an item fails, note which one, with your exact Blender version (**Help › About**) and Bonsai version (**Edit › Preferences › Add-ons › Bonsai**), and report it.
 
 ## What it changes
 
@@ -70,6 +127,21 @@ All the behaviour is driven by four tables at the top of the template's `__init_
 | `TOOLBAR_REMOVE` | The toolbar tools removed |
 | `GUARDED_KEYS` | The hotkeys guarded, and the message each one shows |
 
-The workspaces and hidden tabs are stored in the template's `startup.blend`. To change them, set the layout up in Blender while the template is active and choose **File › Defaults › Save Startup File**. The template's `tools/build_and_test.py` rebuilds the file from scratch and checks the template against Blender without opening a window.
+Restart Blender after editing the tables.
+
+The workspaces and hidden tabs are stored in the template's `startup.blend`. There are two ways to change them:
+
+- Set the layout up in Blender while the template is active, and choose **File › Defaults › Save Startup File**.
+- Rebuild the file from the script, which also checks the template against Blender without opening a window and ends with `RESULT: ALL PASS`. It needs Blender's Python module, installed with `pip install bpy==5.2.5`:
+
+    ```bash
+    python tools/build_and_test.py path/to/bonsai_safe
+    ```
 
 The template doesn't rewrite Blender's menus. It runs Blender's own menu code and leaves out or swaps the named items as they're drawn, so anything it doesn't name still appears. That keeps it working across Blender releases, as long as the names of the hidden items don't change.
+
+## Update or remove it
+
+**Update:** install the new zip the same way, over the old one. If you saved your own startup file while using the template, choose **File › Defaults › Load Factory Settings** with the template active, to pick up the new `startup.blend`.
+
+**Remove:** switch back with **File › New › General**, delete the `bonsai_safe` folder from `bl_app_templates_user` (see the table under [By hand](#by-hand)), and restart Blender. Your normal startup file and preferences were never changed.

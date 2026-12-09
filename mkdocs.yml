@@ -54,6 +54,8 @@ markdown_extensions:
   - tables
   - toc:
       permalink: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
   - pymdownx.details
   - pymdownx.keys
   - pymdownx.superfences
