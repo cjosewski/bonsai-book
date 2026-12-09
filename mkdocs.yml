@@ -75,6 +75,7 @@ nav:
       - index.md
       - How to read this book: about/how-to-read.md
       - This edition: about/edition.md
+      - Changelog: about/changelog.md
       - Sources and acknowledgements: about/sources.md
       - Contributing: about/contributing.md
   - Contents: contents.md
