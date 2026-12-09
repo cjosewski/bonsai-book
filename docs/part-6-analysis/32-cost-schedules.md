@@ -30,10 +30,10 @@ The items in this chapter use German DIN 276 cost groups as identifiers (300 *Bu
 If you're starting here, open [`31-quantities.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/31-quantities.ifc). Make sure its base quantities are current: run the take-off from [Chapter 31](31-quantity-takeoff.md#run-the-take-off) if you've changed the geometry.
 
 1. Open the **Costing and Scheduling** tab and find **Cost Schedules**.
-2. Expand **Settings › Project Currency**. Choose **EUR** (or your currency) and click the **+** next to it. An estimate without a currency is just numbers.
-3. Click the **+** next to *No Cost Schedules found* to add a schedule.
-4. Click its pencil icon and set **Name** to `Design-stage estimate`, **PredefinedType** to `COSTPLAN` and **Status** to `DRAFT`. Confirm with the tick.
-5. Click the list icon next to the schedule to start editing its items.
+2. Click the **+** next to *No Cost Schedules found.* to add a schedule.
+3. Click its pencil icon and set **Name** to `Design-stage estimate`, **PredefinedType** to `COSTPLAN` and **Status** to `DRAFT`. Confirm with the tick.
+4. Click the list icon next to the schedule to start editing its items.
+5. Under **Settings**, click **Project Currency**. Choose **EUR** (or your currency) and click the **+** next to it. An estimate without a currency is just numbers.
 
 ## Build the items
 
@@ -155,6 +155,63 @@ The schedule stays linked to the CSV (*Linked CSV* in the schedule's settings). 
 
 !!! tip "Which route?"
     Build by hand to learn how items, quantities and values fit together. Use CSV for real estimates: the item list and rates live in a file the estimator can edit, and the queries make the element assignment repeatable.
+
+## The cost panels in full
+
+### Cost Schedules
+
+With no schedule open, the top row reads *N Cost Schedules Found* (or *No Cost Schedules found.*), with **Export All Schedules** and a printer icon (**Export Cost Schedule to PDF**) when there are any, **+** to add a schedule and the **import** icon for a CSV. Each schedule row shows *name[type]* and:
+
+| Button | What it does |
+| --- | --- |
+| List | Opens the schedule's items for editing |
+| Pencil | Edits the schedule's attributes, such as **Name**, **PredefinedType** and **Status** |
+| Duplicate (**Copy Cost Schedule**) | Copies the schedule with its items |
+| **X** | Deletes the schedule |
+
+While a schedule is open, the panel shows *Currently editing: name[type]*, a cross to close it, and:
+
+- **Linked CSV**: the CSV file it was imported from, with a refresh icon to re-read it and an **X** to unlink it, or *No CSV file found* and an import icon.
+- **Schedule tools**: **Export spreadsheet** (CSV, XLSX or ODS to a folder), **Generate spreadsheet browser** (opens the schedule in Bonsai's web interface in your browser), **Assigned** (selects every element the schedule counts) and **Unassigned** (selects every element no cost item counts).
+- **Settings**: **Project Currency** shows the currency, with an **X** to remove it, or *No currency set* with a currency drop-down (or **Custom** and an ISO 4217 code) and **+**. **Schedule Columns** adds named columns: each column is a *category*, so an item can carry a separate value per column, such as *Labour* and *Material*.
+
+**Cost Item Tools.** **Add Summary Cost** adds a top-level item; **Expand All** and **Contract All** open or close the tree. For the highlighted item: **Add** (a child), **Copy** and **Delete**, and **Edit**, which shows a second row:
+
+| Button | What it does |
+| --- | --- |
+| Link (**Change Cost Item Parent**) | Turns on parent-picking: a link icon appears on every row; click one to move the highlighted item under it |
+| Sort (**Enable Reorder**) | Shows up and down arrows on the rows |
+| Properties (**Quantities**) | Edits the item's own quantities |
+| Disc (**Values**) | Edits the item's values |
+| Pencil | Edits the item's attributes: **Identification**, **Name**, **Description** and more |
+
+**The list.** Columns are **ID**, **Name**, **Unit**, **Quantity**, **Value**, any schedule columns, and **Total Cost** (**Rate** for a schedule of rates). Double-click an ID or name to rename it. A magnifier in the value column shows which rate an item takes its value from.
+
+**Quantities** (properties icon): a drop-down for the quantity class (*IfcQuantityArea*, *IfcQuantityVolume*, *IfcQuantityCount* and so on; fixed once the item has one) and **+** to add a quantity you type in. Each quantity has a pencil and an **X**.
+
+**Values** (disc icon): a cost type and **Add Value**. **Fixed** takes a number, **Sum** adds up the children, and **Category** takes a column name. Each value has a **formula** icon, which lets you type the value as a formula such as `420 * 1.19`, a pencil for its attributes, and an **X**.
+
+### Cost Item Quantities
+
+Opens below the list for the highlighted item, with three columns:
+
+- **Elements (n)**: the arrow selects them. With elements selected: the quantity-name drop-down and the **properties** icon assign them with that quantity; **+** assigns them as a count; minus removes them. **Show nested** includes the elements of child items. **Clear assignments** removes them all.
+- **Tasks (n)**: the same for the task highlighted in *Work Schedules* ([Chapter 33](33-work-schedules-4d.md)).
+- **Resources (n)**: the same for the resource highlighted in *Resources*. The **disc** icon (**Calculate Cost Item Resource Value**) replaces the item's values with a value calculated from its resources.
+
+Each assigned row shows the element and its quantity, with an arrow to select it and an **X** to unassign it.
+
+### Cost Item Rates
+
+A drop-down of the project's cost schedules, and the items of the one chosen. Choose a schedule of rates, such as one imported with **Is Schedule Of Rates**. Highlight a rate and click the **copy** icon (**Assign Cost Rate Value**) to give the highlighted cost item that rate. The item keeps pointing at the rate, so changing the rate changes every item that uses it.
+
+### Cost Item Types
+
+Replaces *Cost Item Quantities* when the open schedule is a schedule of rates. A rate is assigned to element *types* rather than elements: select some occurrences (or the types themselves) and click **+** to assign their types, minus to remove them, and the arrow to select them.
+
+### 5D Tools
+
+**Get Product Cost Assignments** lists every cost item that counts the selected element, with its share of the item's quantity. The pen icon on a row highlights that item in its schedule.
 
 ## Common problems
 

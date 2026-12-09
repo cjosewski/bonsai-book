@@ -94,6 +94,32 @@ Practical rules that make round trips work:
 - **Don't renumber or regenerate GlobalIds** in either model between exchanges, or the viewpoints stop finding their elements.
 - **Close topics, don't delete them**, so the history of decisions survives.
 
+## The BCF panels in full
+
+### BCF Project
+
+With no project loaded: **New Project**, **Load Project** and **BCF Version** (*v3.0*, the default for new projects, or *v2.1*). Once loaded:
+
+- **Save Current Project**, **Save Project As...** and the cross to close it.
+- **BCF Version** of the loaded project, **Project Name** and **Author Email**.
+- The **topics** list, with **+** and minus. The pencil on the highlighted topic makes it editable: **Description**, **Type**, **Status**, **Priority**, **Stage**, **Assigned To** and **Due Date**. Below them, the creation (or last modified) date and author.
+- **BCF Viewpoints**: a drop-down of the topic's viewpoints, with the scene icon (**Activate Viewpoint**), **+** (adds the current view) and **X**.
+
+### BCF Metadata
+
+The topic's links to other files and topics, each with **+** fields at the bottom and an **X** on each item:
+
+- **Header Files**: the IFC files the topic refers to, with date, IFC project and spatial element. A globe opens a URL; refresh loads an IFC file from the BCF; folder extracts a file stored inside the BCF.
+- **Reference Links**: web links.
+- **Labels**: free-text tags.
+- **BIM Snippet**: a file with part of a model or data, its type and schema.
+- **Document References**: documents, stored in the BCF or linked, with descriptions.
+- **Related Topics**: other topics in the project. *No topics to add as related.* if there are none.
+
+### BCF Comments
+
+**Comment Text Width** sets where comments wrap. Each comment shows its author and date (an asterisk if modified), a scene icon if it has a viewpoint, a **pencil** to edit and **X** to delete. At the bottom: the comment box, **Has Related Viewpoint** and **Add Comment**.
+
 ## Common problems
 
 **Activate Viewpoint shows nothing selected.**

@@ -24,7 +24,7 @@ If you're starting here, open [`32-costs.ifc`](https://github.com/cjosewski/bons
 1. Open the **Costing and Scheduling** tab and scroll to **Construction Scheduling › Work Schedules**.
 2. Click the **+**. Name the schedule `Construction programme`, choose **PLANNED** as the type, and click **OK**.
 3. Click the schedule's pencil icon and set **StartTime** to `2027-03-01`. Confirm with the tick.
-4. Click the list icon next to the schedule to edit its tasks.
+4. Click the tasks icon (the first icon) next to the schedule to edit its tasks.
 
 ### Set up the calendar
 
@@ -152,6 +152,85 @@ They're in Blender's **File** menu: **File › Import** has *Work Schedule (.csv
 The programme exported with **File › Export › Microsoft Project (.xml)** is in the repository as [`construction-programme.xml`](https://github.com/cjosewski/bonsai-book/blob/main/project/schedules/construction-programme.xml). It carries the tasks, durations, dates, dependencies, critical flags and the 5-day calendar. It doesn't carry the outputs: the link to the model lives only in the IFC. The export takes the file's first work schedule, whichever one is being edited.
 
 An imported programme has no outputs. The workflow is: import the planner's programme, assign outputs in Bonsai, and re-import updated dates as the programme moves.
+
+## The scheduling panels in full
+
+### Work Plans
+
+A work plan groups several work schedules, for example a main contractor's programme with its subcontractors'. *N Work Plans Found* (or *No Work Plans found.*) with **+** adds one. Each plan has a **pencil** for its attributes, a schedules icon to assign work schedules to it from a drop-down (or *No schedules found. See Work Schedule Panel*), and **X**.
+
+### Work Schedules
+
+**Schedule rows.** *N Work Schedules Found* (or *No Work Schedules found.*), **+** and the CSV **import** icon. Each schedule shows *name[type]* with:
+
+| Button | What it does |
+| --- | --- |
+| Tasks icon | Opens the schedule's tasks |
+| Pencil | Edits its attributes, such as **Name**, **PredefinedType** and **StartTime** |
+| Duplicate (**Copy Work Schedule**) | Copies the schedule with its tasks |
+| **X** | Deletes it |
+
+**While the tasks are open**, the schedule row has **Cancel**, and below it:
+
+- **Schedule tools**: **Generate Gantt**, **Re-calculate Schedule**, **Select Assigned** (every element the schedule's tasks output) and **Select Unassigned**. For a `PLANNED` schedule there is also a **Baselines** toggle. **Add Baseline** saves a named copy of the current dates; each baseline has **Compare** (a Gantt chart of the baseline against the current programme), **Display Schedule** and **X**.
+- **Settings › Schedule Columns**: adds columns to the task list. **Setup Default Columns** adds start, finish and duration. Otherwise choose a kind (task, task time or other), an attribute, and **+**. Each column has a sort icon; the arrows beside **+** reverse the sort.
+
+**Task Tools.** **Add Summary Task**, **Expand All** and **Contract All**. For the highlighted task: **Add** (a child), **Copy** and **Delete**, and **Edit**, which shows:
+
+| Button | What it does |
+| --- | --- |
+| **Select Elements** | Selects the task's outputs. The eye icon beside it, **Auto Select**, does this whenever you click a task |
+| Sort (**Enable Reorder**) | Shows up and down arrows on the rows |
+| Tracking (**Task Sequence**) | Shows the task's **Predecessors** and **Successors**, and arrows on the other rows to add them (below) |
+| Clock (**Task Time**) | Edits **ScheduleStart**, **ScheduleDuration**, **ScheduleFinish** and the other time attributes |
+| Square (**Task Calendar**) | Assigns a calendar from a drop-down, or shows the assigned one with **X**. With no calendars: *Must Create a Calendar First* |
+| Pencil | Edits the task's attributes, such as **Identification**, **Name** and **PredefinedType**. Tick boxes appear on the other rows; the **copy** icon beside an attribute copies its value to the ticked tasks |
+
+**The task list.** **ID**, **Name** and your columns. A value with an asterisk, such as `2027-03-08*`, is derived: worked out from the children or the dependencies rather than stored on the task.
+
+**Sequences.** In sequence mode, each predecessor and successor is listed with its ID, name and **SequenceType** (finish-to-start and so on). For each: **Edit Sequence** (the type), **Add Time Lag** or **Edit Time Lag** (a lag such as `P2D`, two days), **X** to remove the lag, and **X** to remove the link. On the other rows, the left arrow makes that task a predecessor and the right arrow a successor; click again to remove it.
+
+### Task ICOM
+
+For the highlighted task, three columns:
+
+- **Inputs (n)**: elements the task uses up or removes. **+** assigns the selected elements, minus removes them, the arrow selects them, and the list icon includes nested tasks' inputs.
+- **Resources (n)**: the resource highlighted in *Resources* is assigned with **+**. The thermometer icon (**Calculate Task Duration**) sets the task's duration from its resources' work. The pen on each row jumps to the resource.
+- **Outputs (n)**: elements the task builds, with the same buttons as inputs.
+
+### Work Calendars
+
+*N Work Calendars Found* (or *No Work Calendars found.*) and **+**. Each calendar has a **pencil** for its name, a **grid** icon for its times, and **X**. In the times:
+
+- **Add Work Time** and **Add Exception Time** (holidays, shutdowns). Each time has a name, optional start and finish dates, a pencil and an **X**.
+- Editing a time, a recurrence drop-down and **+**: *Daily*, *Weekly*, *Monthly on Specified Date*, *Monthly on Specified Weekday*, *Yearly on Specified Date* or *Yearly on Specified Weekday*. Each shows the boxes it needs: day numbers, weekdays, months, a **Position** (such as the 1st), an **Interval** (every *n*) and **Occurrences** (how many times).
+- Time periods: a start and end time and **+**, for working hours other than 09:00 to 17:00.
+
+### Animation Tools
+
+Two toggles show **Animation Settings** and **Snapshot Settings**. At the top, **Add Camera** and **Reset Animation**.
+
+**Animation Settings**:
+
+- **Start Date** and **Finish Date** buttons open a date picker; **Guess** takes them from the schedule.
+- **Speed Settings**: *Frame-based* (frames per period of real time), *Duration-based* (video seconds per period of real time) or *Multiplier* (times real speed).
+- **Task Bars**: **Enable Selection** adds a tick box to each task row; **Generate bars** draws a 3D bar in the Viewport for each ticked task, coloured by **color_progress** and **color_full**.
+- **Color Scheme**: one saved in *Animation Color Scheme*, or *No Color Scheme Saved*.
+- **Create Animation**.
+
+**Snapshot Settings**: a **Date** button for the date picker, and **Create SnapShot**.
+
+### Animation Color Scheme
+
+How elements look in the animation, by task type. **Load default** fills in Bonsai's scheme; **Save Scheme** stores your edits in the IFC file and **Load Scheme** brings a saved one back. **INPUT COLORS** and **OUTPUT COLORS** list a colour per task type (*CONSTRUCTION*, *DEMOLITION*, *MOVE* and so on). Not shown in IFC2X3 projects.
+
+### 4D Tools
+
+**Load Tasks** lists the tasks that use the selected element: **Product Input Tasks** and **Product Output Tasks**, with a pen on each to highlight the task. Tick **Filter by Active Schedule** to list only the open schedule's tasks.
+
+### Status
+
+The **Status** panel, in the same tab, filters the Viewport by construction status, for renovation work. Click **Enable Status Filters**, and it lists *No Status*, **NEW**, **EXISTING**, **DEMOLISH**, **TEMPORARY**, **OTHER**, **NOTKNOWN** and **UNSET**, with icons showing which statuses the active element and the model use. Each status has an **eye** to show or hide its elements, an **arrow** to select them, and a **brush** to give the selected elements that status (++alt++-click removes it). The status is written to the element's `Pset_…Common.Status`, or to `EPset_Status` if its class has no common set. The refresh icon re-reads the statuses and the cross turns the filter off.
 
 ## Common problems
 

@@ -50,7 +50,7 @@ for name in ("W01-01", "W02-01"):
 
 ## Render styles
 
-A Shade colour is enough for Solid shading. For a render, give a style a **Render** element too:
+A Shade colour is enough for Solid shading. For a render, give a style a **Render** element too. Every button of the *Styles* panel is described in [Chapter 21](../part-4-data/21-materials-layers-profiles.md#the-styles-panel-in-full).
 
 1. *Geometry and Materials › Styles*, load the surface styles, and select **Glass**.
 2. Under *Surface Style Element*, click **Render**.

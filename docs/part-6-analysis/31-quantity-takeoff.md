@@ -115,6 +115,47 @@ Read the table with the measurement rules in mind:
 - **Floor finish FL-80, 580 m².** It's the net floor area of three storeys, less the stair opening on Level 1.
 - **Zeros.** Columns and beams have no "net area" quantity, and coverings have no volume or weight quantities. A zero means "not measured", not "nothing there".
 
+## The Costing and Scheduling quantity panels in full
+
+The **Costing and Scheduling** tab has four quantity panels.
+
+### Quantity Take-off
+
+| Control | What it does |
+| --- | --- |
+| *Quantifying All Objects* / *Quantifying N Selected Objects* | Says what the take-off will measure |
+| Rule set drop-down | *IFC4 Base Quantities - IfcOpenShell* or *- Blender*. An IFC4X3 project gets the IFC4X3 rule sets instead |
+| Round toggle | **Fallback To Other Calculators**: try the other calculator for whatever the chosen one can't measure |
+| **Target Units** | **Length**, **Area**, **Volume**, **Mass** and **Time**: write quantities in these units instead of the project's. Leave them empty to use the project's units |
+| **Perform Quantity Take-off** | Measures and writes the base quantity sets |
+
+### Manual Quantification
+
+Writes one quantity, measured one way, to the selected elements: useful for a quantity no rule set provides.
+
+1. Choose a **Calculator**, *IfcOpenShell* or *Blender*.
+2. Choose a **Function**. *Gross* functions measure the element without its openings, *net* ones with them: for example *net_get_side_area*, *gross_get_volume* or *get_stair_length*.
+3. If the function returns a measured value, a unit drop-down appears for it.
+4. Type the quantity set and quantity names, such as `Qto_WallBaseQuantities` and `NetSideArea`, or your own.
+5. Click **Calculate Single Quantity**.
+
+### Simple Quantity Calculator
+
+Quick measurements of meshes that aren't written anywhere. The answer appears in the **Results** box, ready to copy.
+
+| Button | Measures |
+| --- | --- |
+| **Calculate Circle Radius** | The radius of a circle through the selected vertices, in Edit Mode |
+| **Calculate Edge Lengths** | The total length of the selected edges |
+| **Calculate Face Areas** | The total area of the selected faces |
+| **Calculate Object Volumes** | The volume of the selected objects |
+| **Calculate Formwork Area** | Every exposed surface except the top, with touching objects merged first, so their shared faces don't count |
+| **Calculate Side Formwork Area** | The vertical faces only: no top or bottom |
+
+### Parametric Cost Relationships
+
+For the selected element, lists each cost item whose quantity is linked to it ([Chapter 32](32-cost-schedules.md)): the cost item's name, and the quantity's name, value and type. With nothing selected it reads **No Selected Object**; with no links, **No Related Cost Item**.
+
 ## Common problems
 
 **An element has no quantities.**

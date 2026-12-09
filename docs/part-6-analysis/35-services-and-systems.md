@@ -87,6 +87,60 @@ Select the east run and expand **Ports**. It has two ports: the west end, *disco
 
 The east run's west end, where a riser or air handling unit would connect, stays undefined. Click **Hide Ports** when you're done.
 
+## The services controls in full
+
+### The Duct, Pipe and Cable Carrier tools
+
+With a segment selected, the tool header adds these to the usual tools:
+
+| Control | What it does |
+| --- | --- |
+| **Extend** (++shift+e++) | Extends the segment's end to the 3D cursor |
+| **Extend Height** (++ctrl+e++) | Extends to the 3D cursor's height |
+| **Add Fitting** (++shift+y++) | With two segments selected, fits what joins them: a bend for the same size at an angle, a transition for different sizes in line. Tees and crosses aren't made at this version. With one segment, a cap |
+| **Add Bend** | A bend between two selected segments, with **Start Length** and **End Length** (straight parts, 0.1 m), and **Bend Inner Radius** (0.2 m) in the redo panel |
+| **Add Transition** | A transition between two selected segments of different sizes, with **Start Length**, **End Length** and **Transition Angle** (30°) |
+| **Add Obstruction** | A cap on a segment's end, with **Obstruction Length** (0.1 m), **Obstruction Position** (*At Cursor*, *At Start* or *At End*) and **Mode** (*Add*, *Remove* or *Toggle*) |
+| **Connect MEP Elements** | Shown when the selection has ports. Joins two selected elements at their closest ports, moving them to meet |
+
+The redo panel is the box at the bottom left of the Viewport, after you run the command.
+
+### Systems
+
+*Services and Systems › Services › Systems*, from the top:
+
+- **Should Draw Decorations**: draws the selected system's flow in the Viewport.
+- **Active system**, with its name, a select arrow and an **X** to remove the selected elements from it, or *No active system is selected*.
+- **Active object systems**: the systems the selected element is in, each with a select arrow and **X**. Or *No System associated with active object*.
+- *N Systems Found in Project* and the **import** icon to load the list. Once loaded: a class drop-down, **+** to add a system of that class, and the cross to close.
+
+The classes are `IfcDistributionSystem` (the usual one, with a predefined type such as `VENTILATION`, `ELECTRICAL` or `DRAINAGE`), `IfcDistributionCircuit`, `IfcBuildingSystem`, `IfcZone` and, in IFC4X3, `IfcBuiltSystem`. For each system in the list: the select arrow, the filled diamond (**Assign System**: adds the selected elements), the hollow diamond (**Unassign System**), a **pencil** for its attributes and **X**.
+
+### Ports
+
+For the selected element: *N Ports Found*, with:
+
+| Button | What it does |
+| --- | --- |
+| Plug (**Connect MEP Elements**) | As in the tool header |
+| Eye and crossed eye | **Show Ports** and **Hide Ports**: ports appear as small objects you can select |
+| **+** (**Add Port**) | Adds a port at the 3D cursor |
+
+Then *Ports located in: element and connected Port/Objects*, one row per port. A row has a connect or **disconnect** button, the port's **flow direction** (click to cycle **SOURCE** → **SINK** → **SOURCEANDSINK** → **NOTDEFINED**), an arrow to select it, and, if it's connected, the other port's direction and name and the element it belongs to. *Port is hidden* means the ports aren't shown; *Port is disconnected* means nothing's attached.
+
+### Port
+
+Opens when a port is selected (after **Show Ports**): *IfcDistributionPort located in: element*, with **X** (**Remove Port**). Its row has the same buttons as in *Ports*: the plug (**Connect Port**: choose another port from a list), the unlink icon (**Disconnect Ports**), the flow direction, and for a connected port, the path icon (**Establish Path Direction**). That sets the directions along every connected segment that has two ports, following on from this one.
+
+### Flow Controls
+
+For a flow element, such as a duct, or a control element, such as a damper actuator or sensor:
+
+- On a flow element: *Controls assigned to the element*, or *No controls assigned to the flow element*. With a control selected too, **+** assigns it.
+- On a control: *Flow element controlled by the flow control*, or *No flow element controlled by the flow control*, with **+**.
+
+Each listed element has an **X** to unassign it and an arrow to select it.
+
 ## Common problems
 
 **The ducts aren't connected.**

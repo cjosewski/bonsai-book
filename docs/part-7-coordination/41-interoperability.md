@@ -87,6 +87,23 @@ Whatever tool opens a Bonsai IFC, expect:
 
 The recipient should *link* or *reference* the IFC, not open and edit it, for the reasons in [Chapter 37](37-federation.md).
 
+## Bonsai's import and export menus
+
+Besides **File › Open IFC Project** (its options are in [Chapter 5](../part-1-foundations/05-exploring-a-model.md)), Bonsai adds these to Blender's **File** menu:
+
+| Menu | Item | Reads or writes | Chapter |
+| --- | --- | --- | --- |
+| **File › Import** | **IFC (Geometry Only)** | An IFC model as plain Blender objects | This chapter |
+| | **Cost Schedule (.csv)** | A cost schedule from a CSV of items, rates and queries | [32](../part-6-analysis/32-cost-schedules.md#import-a-schedule-from-csv) |
+| | **Work Schedule (.csv)** | A work schedule from a CSV of tasks | [33](../part-6-analysis/33-work-schedules-4d.md#exchange-with-scheduling-software) |
+| | **P6 (.xml)**, **P6 (.xer)** | A Primavera P6 programme | 33 |
+| | **Powerproject (.pp)** | An Asta Powerproject programme | 33 |
+| | **Microsoft Project (.xml)** | A Microsoft Project programme | 33 |
+| | **Alignment (.csv)** | A road or rail alignment, for infrastructure models | — |
+| **File › Export** | **P6 (.xml)**, **Microsoft Project (.xml)** | The first work schedule | 33 |
+
+Everything else leaves Bonsai as IFC, or through the panels for drawings (SVG, DXF, PDF), schedules and spreadsheets (CSV, XLSX, ODS), COBie and BCF described in Parts 5 to 7.
+
 ## Common problems
 
 **Elements from another tool are all `IfcBuildingElementProxy`.**

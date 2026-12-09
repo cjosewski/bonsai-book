@@ -123,6 +123,20 @@ The **IFC Basic** engine writes a simpler spreadsheet: facilities, storeys, spac
 
 **Merge Spreadsheets** combines exports from several models, such as one per building or discipline, into one.
 
+## The Facility Management panel in full
+
+*Facility Management › Handover › Facility Management*:
+
+| Control | What it does |
+| --- | --- |
+| **Load from Memory** | Exports the open model. Off by default; only shown while a model is open |
+| **IFC File(s)** | With **Load from Memory** off, the files to export. The **folder** icon can pick several, for one spreadsheet per file |
+| **Engine** | **IFC Basic** (buildingSMART's standard asset properties), **COBie 2.4** or **COBie 2.4 Legacy** (a port of the original COBie implementation) |
+| **Format** | *csv*, *xlsx* or *ods* (the default) |
+| **Convert To Spreadsheet** | Writes the spreadsheet |
+| *N Spreadsheets Selected* | The **folder** icon chooses spreadsheets to merge |
+| **Merge Spreadsheets** | Combines them into one, in the chosen format, using the chosen engine's sheets |
+
 ## Common problems
 
 **Components are missing.**

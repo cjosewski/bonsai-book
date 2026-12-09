@@ -88,6 +88,21 @@ The append icon above the attributes copies the queried element into your model,
 !!! note "The georeferencing indicator"
     The icon at the start of the link's row is meant to show whether the linked model's coordinate system matches yours. With **Use Relative Path**, it shows *No Georef* even when both models are georeferenced: Bonsai looks for the cache relative to Blender's working folder rather than your IFC. The model is still placed correctly. Listed as [E-15](../appendices/upstream-errata.md).
 
+## The Links panel in full
+
+**Link IFC** opens a file browser with these options in its sidebar:
+
+| Option | What it does |
+| --- | --- |
+| **Use Relative Path** | Stores the path relative to your IFC file. Off by default |
+| **Use Cache** | Keeps a `.cache.blend` next to the linked file, so it loads faster next time. On by default |
+| **False Origin Mode** | As when opening a file ([Chapter 10](../part-2-project-setup/10-georeferencing.md)): *Automatic*, *Manual* (with **False Origin** and **Project North**) or *Disabled* |
+| **Query** | Which elements to load, as a selector query. Empty means `IfcElement`, minus proxies, spatial elements and openings |
+
+Each link row has the **georeferencing indicator**, the file path, and toggles for **selectability** (arrow), **wireframe** (cube) and **visibility** (eye). While a link is unloaded, the row has a **chain** icon to load it again. *Object Culling Enabled* appears when Bonsai is hiding small linked objects to keep the Viewport fast.
+
+Below the list, after an **Explore Tool** right-click: the element's attributes, its property sets, its type's property sets, and the **append** icon. Before that, it reads *No Object Queried with Explore Tool*.
+
 ## Common problems
 
 **The linked model is far away, or in the wrong place.**

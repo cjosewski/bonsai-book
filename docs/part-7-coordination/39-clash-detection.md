@@ -50,20 +50,20 @@ A 100 mm clearance is a common allowance for hangers, insulation and access. You
 1. Set **Export Path** to `clash/kmu-clashes.json`.
 2. Click **Execute IFC Clash**.
 
-Both sets run in a fraction of a second for the reference building. Bonsai saves the results and loads them into **Clash Manager**.
+Both sets run in a fraction of a second for the reference building. Bonsai saves the results and lists them at the bottom of *Clash Sets*, for the highlighted clash set.
 
 | Clash set | Clashes | What they are |
 | --- | --- | --- |
 | Services vs structure | 1 | The SA-02 branch through beam BE-300x500: a pierce of 200 mm |
 | Services clearance | 6 | Every duct run is 80 mm below a slab, less than 100 mm: SA-01's two segments and bend under the Level 2 slab, SA-02's main run and branch under the Level 1 slab. And the branch passes through the beam |
 
-![Screenshot 39-02 · The clearance results in Clash Manager](images/39-02-clash-results.png)
+![Screenshot 39-02 · The clearance results under Clash Sets](images/39-02-clash-results.png)
 
 The clearance result is the more useful one here. The consultant ran the ducts as high as possible, which is usually right, but left no room for hangers. Either the ducts drop by 20 mm, or the team agrees that 80 mm is enough for this duct size.
 
 ## Review a clash
 
-In **Clash Manager**, choose the clash set, select a clash in the list, and click **Select Clash**:
+In *Clash Sets*, highlight the clash set, select a clash in the results list, and click **Select Clash**:
 
 - the element from your model is selected, and the view zooms to the clash point;
 - the clash type and depth are drawn in the Viewport, here *Pierce 200mm*;
@@ -75,7 +75,7 @@ The icon next to **Select Clash** hides the clash marker again. The tick box on 
 
 ### Grouping
 
-On a real project, one duct run can cause hundreds of clashes. **Smart Clash Manager** groups nearby clashes into one issue each. At this version it needs the Python package *scikit-learn*, which isn't installed with Bonsai, and fails with `No module named 'sklearn'` without it. Listed as [E-18](../appendices/upstream-errata.md).
+On a real project, one duct run can cause hundreds of clashes. **Smart Clash Manager**, in the *Clash Manager* panel, groups nearby clashes into one issue each. At this version it needs the Python package *scikit-learn*, which isn't installed with Bonsai, and fails with `No module named 'sklearn'` without it. Listed as [E-18](../appendices/upstream-errata.md).
 
 ### Saving the setup
 
@@ -84,6 +84,31 @@ The import and export icons next to **Add Clash Set** save the clash sets themse
 ## From clashes to issues
 
 A clash list says *where*; it doesn't say *who* or *what next*. Choose a **.bcf** file instead of **.json** as the export path, and every clash becomes a BCF topic, with a viewpoint, that the team can comment on and track. [Chapter 40](40-bcf.md) does that.
+
+## The clash panels in full
+
+### Clash Sets
+
+| Control | What it does |
+| --- | --- |
+| **Add Clash Set**, import, export | Adds a set; loads or saves all sets as JSON |
+| The list | The clash sets. Click one to edit it |
+| **Name** and **X** | Renames or removes the set |
+| **Mode** | **Intersection** (protrusions and pierces), **Collision** (any contact) or **Clearance** (closer than a distance) |
+| **Tolerance** | Intersection only: overlaps smaller than this are ignored. 2 mm by default |
+| **Allow Touching** | Collision only: surfaces that only touch don't count |
+| **Clearance** | Clearance only: the minimum distance. 10 mm by default |
+| **Check All** | Intersection and clearance: keeps checking every triangle to report the worst point of each clash, instead of stopping at the first. Slower |
+| **Group A**, **Group B** | **+** adds a source: a file path (or the folder icon) and a mode, **All Elements**, **Include** or **Exclude**. Include and exclude show a **Filter** with search groups. **X** removes the source |
+| **Create Snapshots** | Writes a BCF file with a viewpoint and snapshot per clash |
+| **Export Path** | Where to save results: `.json` for Bonsai's results, `.bcf` for BCF |
+| **Execute IFC Clash** | Runs every clash set |
+
+**The results**, at the bottom of the panel, for the highlighted clash set: *N Clashes Found*, with a **trash** icon that unloads them (*Clashes Are Not Loaded*). The list shows **#**, **Group A Element**, **Group B Element**, **Type** (protrusion, pierce, collision or clearance) and a tick box you can use to mark clashes as reviewed; it isn't saved. **Select Clash** selects and zooms to the highlighted clash; the eye icon hides its marker.
+
+### Clash Manager
+
+The panel itself is empty at this version. **Smart Clash Manager**, inside it, groups a results file's clashes by distance: choose the results file and an output file, set **Smart Clash Grouping Max Distance** (3 m), and click **Smart Group Clashes**. **Load Smart Groups for Active Clash Set** lists the groups; **Select Smart Group** selects a group's elements. It needs *scikit-learn* (see [Grouping](#grouping)).
 
 ## Common problems
 

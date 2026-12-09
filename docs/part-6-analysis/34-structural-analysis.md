@@ -124,6 +124,29 @@ Bonsai describes the model; it doesn't analyse it. Save the IFC and give it to t
 
 Results can come back the same way: IFC has entities for reactions and internal forces (`IfcStructuralResultGroup`), and **Show Loads** can display external reactions when they're present.
 
+## The structural panels in full
+
+### In the Structural tab
+
+**Structural Analysis Models.** *N Structural Analysis Models Found* and a **pencil** to load the list; while it's open, **+** adds a model and the cross closes the list. Each model has a **pencil** for its attributes (**Name**, **PredefinedType**, **OrientationOf2DPlane** and others) and **X**. With an object selected, each row also has a keyframe icon: hollow to **assign** the selected objects to that model, filled to **unassign** them.
+
+**Structural Load Cases.** **Add Structural Load Case**. Each case has a **pencil** for its attributes (**ActionType**, **ActionSource**, **Coefficient**, **SelfWeightCoefficients** and others) and **X**. While a case is open, **+** adds a load group to it. Each load group lists *No Load Groups Found* or its name, with an activities icon and **X**. In a group's activities: a load class drop-down, a load drop-down, **Add** (applies the load to the selected members) and the list of activities with their load classes.
+
+**Show Loads.** **Show Loads** draws the loads in the Viewport; ++esc++ hides them. **Reference Frame** is *Global* or *Local* (along each member). **Activity Type** chooses what to draw: *Actions* (applied loads), *External Reactions* (at supports) or *Internal Reactions* (in members), from analysis results. **Load Groups** picks which case, combination or group, labelled *L.Case*, *L.Comb* or *L.Gr*. Not shown in IFC2X3 projects.
+
+**Structural Loads.** The load library: *N Structural Loads Found*, a **pencil** to open it, a class drop-down (`IfcStructuralLoadLinearForce`, `IfcStructuralLoadSingleForce`, `IfcStructuralLoadPlanarForce`, `IfcStructuralLoadTemperature` and others) and **+**. Each load shows its name, how many activities use it, and its class, with a **pencil** for its values and **X**.
+
+**Boundary Conditions.** A library of named restraints, built the same way: a class drop-down (`IfcBoundaryNodeCondition` for points, `IfcBoundaryEdgeCondition` for edges, `IfcBoundaryFaceCondition` for faces), **+**, and a **pencil** and **X** on each. A library condition can be shared by many connections.
+
+### On a selected structural element
+
+These panels are in *Object Information › Misc*:
+
+- **Structural Member**, for a curve member: **Edit Axis** turns the section's orientation by an **axis angle**.
+- **Structural Connection**, for a point connection: a button to edit the **Connection CS**, its own coordinate system, with **X Angle**, **Y Angle** and **Z Angle**. For a curve connection: **Edit Axis**, as for members.
+- **Structural Boundary Conditions**, for a connection: *No Boundary Condition Found* with **+**, or the condition's type with a **pencil** and **X**. Each stiffness has a tick box for rigid, or a number for a spring, and a round **null** button to leave it free.
+- **Connected Structural Members**, for a connection: a member drop-down and **+** to connect it, and *To Member #name* for each connected member. Each connection can have its own condition at that end, with a **pencil** and **X**, for a hinge at one member but not another.
+
 ## Common problems
 
 **The structural objects aren't visible.**
