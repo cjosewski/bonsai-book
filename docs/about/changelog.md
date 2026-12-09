@@ -1,3 +1,8 @@
+---
+hide:
+  - toc
+---
+
 # Changelog
 
 What changed in each update of this edition, newest first.
