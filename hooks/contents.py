@@ -13,7 +13,8 @@ import re
 
 MARKER = "<!-- contents -->"
 H1 = re.compile(r"^# (.+)$", re.M)
-CHAPTER = re.compile(r"^([0-9]+)\. (.+)$")
+# "12. Walls", and decimal sub-pages such as "2.1 Bonsai Viewer" (CONTRIBUTING.md).
+CHAPTER = re.compile(r"^([0-9]+(?:\.[0-9]+)?)\.? (.+)$")
 
 
 def _title(docs_dir, path):
@@ -44,7 +45,8 @@ def _sections(nav, docs_dir):
         for page in pages:
             match = CHAPTER.match(_title(docs_dir, page))
             if match:
-                chapters.append((int(match.group(1)), match.group(2), page))
+                key = tuple(int(n) for n in match.group(1).split("."))
+                chapters.append((key, match.group(2), page))
         if chapters:
             parts.append((_title(docs_dir, part_page).replace("Part ", "", 1), part_page, sorted(chapters)))
     return parts, appendices, reference
@@ -58,14 +60,14 @@ def on_page_markdown(markdown, page, config, files):
     parts, appendices, reference = _sections(config["nav"], config["docs_dir"])
     sections = []
     for part, part_page, chapters in parts:
-        numbers = [number for number, _, _ in chapters]
+        numbers = [".".join(map(str, key)) for key, _, _ in chapters if len(key) == 1]
         span = f"chapter {numbers[0]}" if len(numbers) == 1 else f"chapters {numbers[0]}–{numbers[-1]}"
         lines = [f'??? abstract "{part} · {span}"',
                  f"    [About this part]({rel(part_page)})",
                  "",
                  "    | Chapter | Title |",
                  "    | ---: | --- |"]
-        lines += [f"    | {number} | [{title}]({rel(path)}) |" for number, title, path in chapters]
+        lines += [f"    | {'.'.join(map(str, key))} | [{title}]({rel(path)}) |" for key, title, path in chapters]
         sections.append("\n".join(lines))
     if reference:
         sections.append('??? abstract "Reference"\n' + "\n".join(f"    - [{t}]({rel(p)})" for p, t in reference))

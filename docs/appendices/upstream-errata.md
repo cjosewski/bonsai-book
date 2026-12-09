@@ -36,4 +36,4 @@ Other Bonsai guides have circulated online. These points disagree with the softw
 
 - **"Node Wrangler gives one-click parametric windows, doors and stairs."** Node Wrangler is a Blender utility for editing shader node trees. It has nothing to do with BIM elements. Bonsai's own Door, Window and Stair tools create parametric elements (Part 3).
 - **"Always start new projects in IFC4X3."** Bonsai's presets create IFC4 projects, and IFC4 has the widest support among other BIM tools for buildings. IFC4X3 is the right choice for infrastructure ([Chapter 1](../part-1-foundations/01-bim-and-ifc.md#which-ifc-version)).
-- **"Turn on Auto-Save so you never lose work."** Blender's Auto Save writes `.blend` files, which don't contain IFC data ([Chapter 2](../part-1-foundations/02-installation.md#recommended-preferences)).
+- **"Turn on Auto-Save so you never lose work."** Blender's Auto Save writes `.blend` files, which don't contain IFC data ([Chapter 2](../part-1-foundations/02-installation/index.md#recommended-preferences)).

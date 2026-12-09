@@ -4,6 +4,8 @@ Work with models from other people and other software: link them, merge and patc
 
 Chapters 37 to 40 follow one coordination round with a mechanical consultant. Chapters 41 and 42 stand alone.
 
+Alongside Studio, coordination has its own Bonsai application: **Bonsai Viewer** ([Chapter 2.1](../part-1-foundations/02-installation/1-bonsai-viewer.md)), a fast desktop viewer for opening every consultant's models together. Chapter 37 ends with a review of the federated set in it. In Bonsai 0.9.0post1, clash checks and BCF issues are still run in Studio, as Chapters 39 and 40 show, until the Viewer's own Clash and Issues panels arrive.
+
 ## Chapters
 
 - [37. Federating models](37-federation.md)

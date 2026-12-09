@@ -88,7 +88,7 @@ The line above the class drop-down reads **Default: Ground Floor**. New elements
 
 To change it, highlight a storey in the list and click **Set Default**. Get into the habit of checking this line before you model: elements on the wrong storey are one of the most common errors in IFC models.
 
-Two buttons sit at the right of the **Set Default** row, and both act on the highlighted container: the object icon (**Select Container**) selects the storey itself in the Viewport, and the **X** (**Delete Container**) deletes it. [Chapter 5](../part-1-foundations/05-exploring-a-model.md#the-spatial-structure) describes every other control in this panel. If you turn on **Container hide/show/isolate** in Bonsai's preferences ([Chapter 2](../part-1-foundations/02-installation.md#extras)), three more buttons appear on this row to isolate, show or hide the whole storey.
+Two buttons sit at the right of the **Set Default** row, and both act on the highlighted container: the object icon (**Select Container**) selects the storey itself in the Viewport, and the **X** (**Delete Container**) deletes it. [Chapter 5](../part-1-foundations/05-exploring-a-model.md#the-spatial-structure) describes every other control in this panel. If you turn on **Container hide/show/isolate** in Bonsai's preferences ([Chapter 2](../part-1-foundations/02-installation/index.md#extras)), three more buttons appear on this row to isolate, show or hide the whole storey.
 
 ## Several buildings on one site
 

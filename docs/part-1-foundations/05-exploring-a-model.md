@@ -112,7 +112,7 @@ The panel's header has two buttons of its own: an **eye**, which shows or hides 
 | Object icon (**Select Container**) | Selects the container itself in the Viewport. ++shift++-click adds it to the selection, ++alt++-click removes it |
 | **X** (**Delete Container**) | Deletes the active container. You can't delete the project |
 
-If **Container hide/show/isolate** is turned on in Bonsai's preferences ([Chapter 2](02-installation.md#extras)), three more buttons appear here to isolate, show or hide whole containers.
+If **Container hide/show/isolate** is turned on in Bonsai's preferences ([Chapter 2](02-installation/index.md#extras)), three more buttons appear here to isolate, show or hide whole containers.
 
 ### The element list and its tools
 
@@ -198,7 +198,7 @@ The **Type** panel, just below Object Attributes, shows the element's constructi
 | **Enable Editing Type** (pencil) | Assigns a different type. Pick a class and a type, then the tick |
 | **Unassign Type** (X) | Removes the type from the selected elements. Their own data and shape stay |
 
-If the element has no type, the panel says *No Relating Type*, with just the pencil to assign one. When the selected object is itself a type, the panel shows how many occurrences it has, with buttons to select them all, duplicate the type, and rename every occurrence by the [occurrence naming rule](02-installation.md#model).
+If the element has no type, the panel says *No Relating Type*, with just the pencil to assign one. When the selected object is itself a type, the panel shows how many occurrences it has, with buttons to select them all, duplicate the type, and rename every occurrence by the [occurrence naming rule](02-installation/index.md#model).
 
 Types are kept in a collection called **`IfcTypeProduct`** in the Outliner, which is hidden in the Viewport by default. To look at a type on its own:
 
@@ -254,7 +254,7 @@ As with attributes, each value is a button that **selects every element with the
 Above the sets, a drop-down and **+** add a new property set. The drop-down offers the standard sets that apply to this class, any templates in the project, and **bSDD** entries for adding properties from the buildingSMART Data Dictionary ([Chapter 23](../part-4-data/23-classification-and-bsdd.md)). The magnifying glass in the panel header filters the shown properties by name or value.
 
 !!! note "Some properties are hidden"
-    By default, properties with no value aren't shown. To see them, turn off **Hide Empty Properties** in Bonsai's preferences ([Chapter 2](02-installation.md#interface)).
+    By default, properties with no value aren't shown. To see them, turn off **Hide Empty Properties** in Bonsai's preferences ([Chapter 2](02-installation/index.md#interface)).
 
 ### Quantities
 

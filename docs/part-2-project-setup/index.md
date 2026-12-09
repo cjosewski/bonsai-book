@@ -41,6 +41,6 @@ Each chapter in this part ends by saving a checkpoint. If you want to skip a cha
 
 ## What you need
 
-- Bonsai installed and working ([Chapter 2](../part-1-foundations/02-installation.md)).
+- Bonsai installed and working ([Chapter 2](../part-1-foundations/02-installation/index.md)).
 - Comfort with the Properties editor and the Project Overview tab ([Chapter 3](../part-1-foundations/03-interface.md)).
 - About two hours for the whole part.

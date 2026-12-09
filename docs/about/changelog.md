@@ -7,6 +7,15 @@ hide:
 
 What changed in each update of this edition, newest first.
 
+## 2026-12-09: Bonsai Viewer and Bonsai Web
+
+- Bonsai is three applications: **Studio** (the Blender add-on), **Viewer** and **Web**. The home page and Chapters 1 and 2 now say so, and "Bonsai" on its own means Studio.
+- New sub-chapter 2.1, *Bonsai Viewer*: installing it, projects and federation (`.ifcfed`), the Add Model dialog and caches, Model Settings, navigation, fly mode, selection, hiding, section planes, measuring, the Spatial and Properties panels, every setting, large models and the Autodesk cloud connector. Written from the Viewer 0.9.0post1 source; its two screenshots are still to come.
+- New sub-chapter 2.2, *Bonsai Web*: a short preview of the browser viewer, which is announced but not released.
+- Chapter 2 is now a folder with these sub-pages; its address doesn't change. Chapter numbers stay as they are.
+- Chapter 6 checks the first project in Bonsai Viewer; Chapter 37 ends with a review of the federated models in the Viewer; Part 7 and Chapter 42 point to it. The hotkeys appendix lists the Viewer's keys.
+- Chapter 5: where the **Spatial Container** panel is, and why it isn't there for storeys and spaces.
+
 ## 2026-12-07: Screenshot 02-05, moving stairs, OSArch Wiki
 
 - Screenshot 02-05, Bonsai's **Update** button, captured. 0.9.0post1 is still the newest stable release, so it shows Get Extensions offering the update from an older one (0.8.5), installed in a throwaway profile. Part 1 now has 32 of its 33 screenshots; 06-05 is still to come.

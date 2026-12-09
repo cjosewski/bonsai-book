@@ -88,6 +88,24 @@ The append icon above the attributes copies the queried element into your model,
 !!! note "The georeferencing indicator"
     The icon at the start of the link's row is meant to show whether the linked model's coordinate system matches yours. With **Use Relative Path**, it shows *No Georef* even when both models are georeferenced: Bonsai looks for the cache relative to Blender's working folder rather than your IFC. The model is still placed correctly. Listed as [E-15](../appendices/upstream-errata.md).
 
+## Review the set in Bonsai Viewer
+
+Studio is the right place to link a model you're designing against. For looking at the whole set, in a meeting or on a model too big to edit, use **Bonsai Viewer** ([Chapter 2.1](../part-1-foundations/02-installation/1-bonsai-viewer.md)): it opens every discipline's model as is, without turning each element into a Blender object, and never changes a file.
+
+1. Start Bonsai Viewer and click **New Project**.
+2. Click **Add Model › Add IFC File** and choose `37-federated.ifc` and `disciplines/kmu-mep.ifc` together.
+3. Both models land in the same place without any adjustment, because both carry the same map conversion. Open **Model Settings** (the gear on the Models panel) and, on the **Model** tab, select each model in turn: both show the same **Easting** and **Northing**. If a consultant's model ever arrives somewhere else, this is where you see why.
+4. On the **Federation** tab, look at **Federated False Origin**. The Viewer filled it in when the first model loaded, with a point of that model in map coordinates and the rotation of grid north, so the view stays precise. Change it to the agreed origin, X `456500` and Y `5428500` (metres), so measurements and the view are relative to a round point everyone knows.
+5. In the Models panel, right-click empty space, **Add Group**, and make two groups, *Architecture* and *Services*. Drag each model into its group.
+6. Click the SA-02 branch and press ++f++ to frame it: it runs straight through the beam on grid line B, the clash [Chapter 39](39-clash-detection.md) finds.
+7. Press ++l++ and click once on the top of the SA-02 main run: the laser measure shows the gap to the slab above, 80 mm, which Chapter 39's clearance check flags.
+8. Frame a view that shows both duct runs, click **Set Home**, then **Save Project** › **Save Local** as `kmu-coordination.ifcfed` in the project folder.
+
+The project file holds the two model paths, the groups, the false origin and the home view, so anyone with the same folder opens the same review. Next round, replace the models and open the project again.
+
+!!! note "Clashes and BCF in the Viewer"
+    The Viewer's **Clash** and **Issues** panels are placeholders in 0.9.0post1. Until they arrive, run the clash check ([Chapter 39](39-clash-detection.md)) and the BCF round trip ([Chapter 40](40-bcf.md)) in Studio.
+
 ## The Links panel in full
 
 **Link IFC** opens a file browser with these options in its sidebar:

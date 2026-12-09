@@ -84,7 +84,9 @@ nav:
   - "1 · Foundations":
       - part-1-foundations/index.md
       - part-1-foundations/01-bim-and-ifc.md
-      - part-1-foundations/02-installation.md
+      - part-1-foundations/02-installation/index.md
+      - part-1-foundations/02-installation/1-bonsai-viewer.md
+      - part-1-foundations/02-installation/2-bonsai-web.md
       - part-1-foundations/03-interface.md
       - part-1-foundations/04-blender-for-cad-users.md
       - part-1-foundations/05-exploring-a-model.md

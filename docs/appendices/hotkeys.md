@@ -51,3 +51,21 @@ Individual tools, such as the Wall tool and the Annotation tool, have more hotke
 | ++g++ / ++r++ / ++s++ | Move / rotate / scale, then ++x++ ++y++ ++z++ to constrain and type a value |
 | ++shift+tab++ | Snapping on/off |
 | ++t++ / ++n++ | Toolbar / sidebar on/off |
+
+## Bonsai Viewer
+
+The Viewer's keys ([Chapter 2.1](../part-1-foundations/02-installation/1-bonsai-viewer.md)). They're fixed in 0.9.0post1. Most work when the viewport has focus; the ++ctrl+shift++ measuring keys work anywhere in the window.
+
+| Key | Does |
+| --- | --- |
+| ++f++ / ++home++ | Frame the selection / frame everything |
+| ++p++ | Perspective / orthographic |
+| ++z++ ++x++ ++y++ | Top, front and right views; with ++shift++, bottom, back and left |
+| ++shift+f++ | Fly mode: ++w++ ++a++ ++s++ ++d++ to move, ++e++ / ++q++ up and down, hold ++shift++ for speed, scroll wheel to change speed, ++esc++ to leave |
+| ++h++ / ++shift+h++ / ++alt+h++ | Hide selected / isolate selected / show all |
+| ++alt+x++ | X-ray |
+| ++k++ / ++shift+k++ | Section tool on/off / remove all section planes. In the tool, ++delete++ removes a plane |
+| ++l++ or ++ctrl+shift+l++ | Distance, angle and area by points. ++backspace++ removes the last point |
+| ++a++ or ++ctrl+shift+a++ | Surface area by faces. ++alt++-click adds one triangle |
+| ++v++ or ++ctrl+shift+v++ | Volume of the selection |
+| ++esc++ | Leave the active tool |

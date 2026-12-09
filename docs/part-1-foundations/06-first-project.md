@@ -126,15 +126,16 @@ The undo history is also lost when you close Blender. If you want to be able to 
 The point of IFC is that anyone can read it. Check your file:
 
 1. Open one of these free IFC viewers:
+    - **Bonsai Viewer** ([Chapter 2.1](02-installation/1-bonsai-viewer.md)), on Windows, macOS or Linux: click **New Project**, then **Add Model › Add IFC File**. It reads the file on your own computer.
     - [IfcOpenShell viewer](https://view.ifcopenshell.org): drop the file on the page and click **Submit**. It uploads the file to the viewer's server, so don't use it for a client's model.
     - [FZKViewer](https://www.iai.kit.edu/english/1266_2990.php), a free desktop viewer for Windows from the Karlsruhe Institute of Technology. It reads the file on your own computer.
 2. Load `first-project.ifc`.
-3. Find the cube in the viewer's model tree. It should be listed as `C-01` under *My Storey*, inside *My Building* and *My Site*. The IfcOpenShell viewer marks it with a column icon; FZKViewer's property list names its class, `IfcColumn`.
+3. Find the cube. It should be `C-01`, an `IfcColumn`, in *My Storey*, inside *My Building* and *My Site*. In Bonsai Viewer, the **Spatial** panel shows *My Site › My Building › My Storey*; click the cube and the **Properties** panel shows `IfcColumn` at the top, `C-01` under **Attributes** and *My Storey* as its **Container** under **Relationships**. The IfcOpenShell viewer lists the cube under *My Storey* with a column icon; FZKViewer's property list names its class, `IfcColumn`.
 
 !!! screenshot "Screenshot 06-05 · The column in another viewer"
     **File:** `images/06-05-the-column-in-another-viewer.png`  
-    **Setup:** first-project.ifc loaded in the IfcOpenShell web viewer or FZKViewer, cube selected.  
-    **Frame:** The viewer's model tree with C-01 under My Storey, and the cube selected. (The IfcOpenShell viewer's window is fine at 1400 × 900; capture at full resolution for print.)
+    **Setup:** first-project.ifc loaded in Bonsai Viewer 0.9.0post1, cube selected.  
+    **Frame:** The Viewer window with the Spatial panel showing My Site › My Building › My Storey, the cube selected, and the Properties panel showing IfcColumn, C-01 and its container.
 
 If it shows up correctly, your data has survived the trip into another program unchanged. That's what native IFC means.
 

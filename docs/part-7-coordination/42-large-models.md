@@ -74,6 +74,10 @@ Filtered-out elements are still in the IFC file. Bonsai doesn't show or edit the
 | **Distance Limit**, **False Origin Mode** | When and how a false origin is applied to geometry far from the origin: *Automatic* by default ([Chapter 10](../part-2-project-setup/10-georeferencing.md)) |
 | **Element limit** | *Load Everything*, or *Load Subset of Elements* with an **Element Range**: an offset and a count (30,000). A red *Large Model* warning appears above it for files of more than 30,000 elements |
 
+### Just looking? Use Bonsai Viewer
+
+Everything above is about working on a large model in Studio, which loads each element as a Blender object. When you only need to look at a large model, or at several together, open it in **Bonsai Viewer** ([Chapter 2.1](../part-1-foundations/02-installation/1-bonsai-viewer.md#large-models)) instead. It keeps its own cache beside each IFC file, streams geometry from the graphics card as you move, draws small elements simplified, and has a status-bar warning and an **Unload Model** command for when graphics memory runs out. The second time you open a model, it comes from that cache, much faster than the first.
+
 ## When to split a model
 
 Filtered loading helps you work with a big file. It doesn't fix a file that's too big for the team. Split when:

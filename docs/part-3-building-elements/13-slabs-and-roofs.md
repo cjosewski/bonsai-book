@@ -181,7 +181,7 @@ The settings:
 
 By default every edge of the footprint slopes, which gives a hipped roof. To make an edge a gable, edit the footprint with **Edit Roof**, select the edge, and with the **CAD** tool active press ++shift+r++. Its setting, **Gable Roof Edge Angle**, sets that edge's slope: 90° makes it a vertical gable end. Save with the tick.
 
-When parametric handles are on ([Chapter 2](../part-1-foundations/02-installation.md#interface)), you can also change a roof's dimensions by dragging them in the Viewport.
+When parametric handles are on ([Chapter 2](../part-1-foundations/02-installation/index.md#interface)), you can also change a roof's dimensions by dragging them in the Viewport.
 
 ## Common problems
 

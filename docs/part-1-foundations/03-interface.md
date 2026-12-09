@@ -404,7 +404,7 @@ Bonsai shows a red box at the top of the Properties panel, under the tab bar, wh
 
 | Warning | What it means | What to do |
 | --- | --- | --- |
-| **Bonsai experienced an error :(** | A Bonsai command failed. | **Copy Error Message To Clipboard** for a bug report, **How Can I Fix This?** for the troubleshooting guide, and on Windows **View the console for full logs**. The **X** closes the box. [Chapter 2](02-installation.md) covers reporting bugs |
+| **Bonsai experienced an error :(** | A Bonsai command failed. | **Copy Error Message To Clipboard** for a bug report, **How Can I Fix This?** for the troubleshooting guide, and on Windows **View the console for full logs**. The **X** closes the box. [Chapter 2](02-installation/index.md) covers reporting bugs |
 | **Bonsai requires Blender to restart** | Bonsai was reinstalled or updated while Blender was running. | Save your work, then click **Restart Blender** |
 | **Your model may be outdated** | You opened a saved `.blend` file with an IFC project in it. The `.blend` keeps its own copy of the model, which may not match the `.ifc` on disk. | The **?** explains. Reload the `.ifc` if in doubt. **X** dismisses it |
 | **Geometry changes will be lost** | You entered or left Edit Mode with Blender's own controls rather than Bonsai's IFC mode, so Blender and the IFC disagree. | Switch modes with ++tab++ or the IFC mode drop-down |
@@ -416,7 +416,7 @@ Bonsai shows a red box at the top of the Properties panel, under the tab bar, wh
 
 Bonsai has far more panels than most projects need. You can hide the ones you don't use, and bookmark the ones you use most so they gather on the **Bookmark** tab.
 
-The controls are in Bonsai's preferences: **Edit › Preferences › Add-ons › Bonsai** ([Chapter 2](02-installation.md#extras) lists the rest). Bonsai 0.9.0post1 only shows them after you've ticked **Save non ifc data to metadata blend File** in the *Extras* section:
+The controls are in Bonsai's preferences: **Edit › Preferences › Add-ons › Bonsai** ([Chapter 2](02-installation/index.md#extras) lists the rest). Bonsai 0.9.0post1 only shows them after you've ticked **Save non ifc data to metadata blend File** in the *Extras* section:
 
 - The left list has one row per tab, with an eye icon to hide or show the whole tab.
 - The right list has one row per panel in the selected tab, with an eye icon to hide or show it, and a star to bookmark it.

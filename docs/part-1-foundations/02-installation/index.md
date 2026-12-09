@@ -1,8 +1,14 @@
 # 2. Installing and maintaining Bonsai
 
---8<-- "tested-on.md"
+<!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->
+<div class="tested-on" markdown>
+**Tested on** Bonsai 0.9.0post1 · Blender 5.2 · Windows, macOS and Linux · checked 2026-12-04.
+Using a newer release? Steps may differ; see [This edition](../../about/edition.md).
+</div>
 
-In this chapter you'll install Blender and Bonsai, check that they work, set a few preferences, and learn how to update and what to do when installation fails.
+In this chapter you'll install Blender and Bonsai Studio, check that they work, set a few preferences, and learn how to update and what to do when installation fails.
+
+Studio is the Bonsai application that runs inside Blender, so it's the one this chapter installs; "Bonsai" on its own means Studio. The other two applications have their own sub-chapters: [2.1 Bonsai Viewer](1-bonsai-viewer.md), a separate download, and [2.2 Bonsai Web](2-bonsai-web.md).
 
 ## Install Blender
 
@@ -26,11 +32,11 @@ Bonsai is distributed through Blender's official extensions platform, so install
 5. Click **Install** next to Bonsai. The download is large (over 100 MB), so give it a minute.
 6. When it finishes, Bonsai appears in your list of installed add-ons with its checkbox ticked.
 
-![Screenshot 02-01 · Get Extensions with Bonsai searched and installed, and the Allow Online Access prompt](images/02-01-bonsai-in-get-extensions.png)
+![Screenshot 02-01 · Get Extensions with Bonsai searched and installed, and the Allow Online Access prompt](../images/02-01-bonsai-in-get-extensions.png)
 
 Close Preferences. Open the **File** menu: you should see new items such as **New IFC Project** and **Open IFC Project**. If they're there, Bonsai is installed.
 
-![Screenshot 02-02 · The File menu with Bonsai's IFC items and the New IFC Project submenu](images/02-02-file-menu-with-bonsai-s-ifc-items.png){ width="550" }
+![Screenshot 02-02 · The File menu with Bonsai's IFC items and the New IFC Project submenu](../images/02-02-file-menu-with-bonsai-s-ifc-items.png){ width="550" }
 
 ### Installing without internet access in Blender
 
@@ -41,7 +47,7 @@ Some company networks block Blender from going online. You can install from a do
 3. In Blender, open **Edit › Preferences › Get Extensions**, click the drop-down arrow at the top right, and choose **Install from Disk…**.
 4. Select the `.zip` file.
 
-![Screenshot 02-03 · The menu under the top-right arrow, with Install from Disk](images/02-03-install-from-disk.png){ width="535" }
+![Screenshot 02-03 · The menu under the top-right arrow, with Install from Disk](../images/02-03-install-from-disk.png){ width="535" }
 
 You can also drag the `.zip` straight onto the Blender window.
 
@@ -52,7 +58,7 @@ Before you report a problem or follow a version-specific step, check what you're
 - **Blender version:** shown at the right-hand end of the status bar at the bottom of the window. If it's missing, right-click the status bar and enable it.
 - **Bonsai version:** shown in the same place, just right of the Blender version, once Bonsai is installed. You can also find it in **Edit › Preferences › Add-ons** by expanding **Bonsai**.
 
-![Screenshot 02-04 · The Status Bar showing Blender 5.2.5 and Bonsai v0.9.0-post1](images/02-04-where-to-read-the-versions.png){ width="1140" }
+![Screenshot 02-04 · The Status Bar showing Blender 5.2.5 and Bonsai v0.9.0-post1](../images/02-04-where-to-read-the-versions.png){ width="1140" }
 
 This edition of the book is tested on Bonsai 0.9.0post1 and Blender 5.2.
 
@@ -70,9 +76,9 @@ These settings make day-to-day work safer. Find them in **Edit › Preferences**
 | Resolution scale | Interface › Display | Adjust until text is comfortable | Bonsai's panels are dense, and a slightly larger scale is easier on the eyes. |
 
 !!! warning "Auto Save doesn't protect your IFC"
-    Blender's **Save & Load › Auto Save** writes `.blend` files to a temporary folder. Your model lives in the `.ifc` file, and the `.blend` doesn't contain your IFC data (see [Chapter 6](06-first-project.md#saving-ifc-vs-blend)). Leave Auto Save on if you like, but don't rely on it. Save your IFC often with ++ctrl+s++, turn on Bonsai's own [IFC autosave timer](#other), and once you work with others, keep it in Git ([Chapter 45](../part-8-extending/45-git-and-revisions.md)).
+    Blender's **Save & Load › Auto Save** writes `.blend` files to a temporary folder. Your model lives in the `.ifc` file, and the `.blend` doesn't contain your IFC data (see [Chapter 6](../06-first-project.md#saving-ifc-vs-blend)). Leave Auto Save on if you like, but don't rely on it. Save your IFC often with ++ctrl+s++, turn on Bonsai's own [IFC autosave timer](#other), and once you work with others, keep it in Git ([Chapter 45](../../part-8-extending/45-git-and-revisions.md)).
 
-GPU settings, such as enabling OptiX or CUDA under **System › Cycles Render Devices**, only affect rendering. They make no difference to modelling or IFC data, so they're covered in [Visualisation in Cycles](../part-8-extending/46-visualization-in-cycles.md), not here.
+GPU settings, such as enabling OptiX or CUDA under **System › Cycles Render Devices**, only affect rendering. They make no difference to modelling or IFC data, so they're covered in [Visualisation in Cycles](../../part-8-extending/46-visualization-in-cycles.md), not here.
 
 ## Bonsai's own preferences
 
@@ -97,7 +103,7 @@ The rest of the settings are grouped into collapsible sections.
 | Setting | Default | What it does |
 | --- | --- | --- |
 | **Hide Empty Properties** | On | When you view a property set, leaves out properties that have no value. Turn it off to see every property the set could have |
-| **Setup Workspace Layout for BIM** | On | Adds the **BIM** workspace described in [Chapter 3](03-interface.md#workspaces). Leave it on |
+| **Setup Workspace Layout for BIM** | On | Adds the **BIM** workspace described in [Chapter 3](../03-interface.md#workspaces). Leave it on |
 | **Activate BIM Workspace on Startup** | On | Switches to the BIM workspace when you open a project. Leave it on |
 | **Always Show Toolbar In 3D Viewport** | On | Shows Bonsai's tools in the toolbar even when no IFC is open. Off, they only load once a model is open |
 | **Enable Snapping on Startup** | On | Turns snapping on in each new session. Leave it on |
@@ -107,7 +113,7 @@ The rest of the settings are grouped into collapsible sections.
 
 ### Command Paths
 
-These tell Bonsai which programs to run when it produces drawings and spreadsheets. Leave them blank and Bonsai uses your system's default program for each file type. [Part 5](../part-5-documentation/index.md) explains when you'd fill them in.
+These tell Bonsai which programs to run when it produces drawings and spreadsheets. Leave them blank and Bonsai uses your system's default program for each file type. [Part 5](../../part-5-documentation/index.md) explains when you'd fill them in.
 
 | Setting | Used for |
 | --- | --- |
@@ -151,7 +157,7 @@ The colours of Bonsai's drawing aids in the Viewport:
 
 ### Drawing
 
-Defaults for drawings and sheets. Folder paths here are relative to the folder your `.ifc` is saved in, and a project can override them for itself. [Part 5](../part-5-documentation/index.md) covers them.
+Defaults for drawings and sheets. Folder paths here are relative to the folder your `.ifc` is saved in, and a project can override them for itself. [Part 5](../../part-5-documentation/index.md) covers them.
 
 | Setting | Default | What it's for |
 | --- | --- | --- |
@@ -180,7 +186,7 @@ Defaults for drawings and sheets. Folder paths here are relative to the folder y
 | **Autosave Interval (Minutes)** | 10 | How often the timer runs. It restarts whenever you open or save |
 | **Autosave Mode** | Prompt to Save | **Prompt to Save** asks whether to save. **Automatic Backup** saves a copy called `<name>_autosaved.ifc` beside your file without asking |
 | **Stream Data From IFC-SPF** | Off | For advanced users only: opens files in streaming mode, an experimental way of reading them |
-| **Load Preview Dictionaries**, **Load Inactive Dictionaries**, **Load Test Dictionaries** | Off | Which extra classification dictionaries to offer from the buildingSMART Data Dictionary ([Chapter 23](../part-4-data/23-classification-and-bsdd.md)) |
+| **Load Preview Dictionaries**, **Load Inactive Dictionaries**, **Load Test Dictionaries** | Off | Which extra classification dictionaries to offer from the buildingSMART Data Dictionary ([Chapter 23](../../part-4-data/23-classification-and-bsdd.md)) |
 | **bSDD API Base URL** | buildingSMART's | Where the Data Dictionary is fetched from. Leave it alone |
 
 !!! tip "Turn on the IFC autosave timer"
@@ -192,7 +198,7 @@ Defaults for drawings and sheets. Folder paths here are relative to the folder y
 | --- | --- | --- |
 | **Container hide/show/isolate** | Off | Adds buttons to hide, show and isolate a storey or space in *Spatial Decomposition* |
 | **NEW Filter mode: Enable chained filters with set operations** | Off | Lets you combine searches by adding, subtracting or intersecting their results. The **?** links to the forum thread that explains it |
-| **Save non ifc data to metadata blend File** | Off | Saves your window layout and session settings in a `.blend` file beside the `.ifc`, and loads it again when you open the project. While it's on, **Metadata File Suffix** sets the file's ending (`.ifc.metadata.blend` by default), and the panel visibility lists from [Chapter 3](03-interface.md#choosing-which-panels-you-see) appear |
+| **Save non ifc data to metadata blend File** | Off | Saves your window layout and session settings in a `.blend` file beside the `.ifc`, and loads it again when you open the project. While it's on, **Metadata File Suffix** sets the file's ending (`.ifc.metadata.blend` by default), and the panel visibility lists from [Chapter 3](../03-interface.md#choosing-which-panels-you-see) appear |
 | **Decorator Font Scale** | 1.0 | The size of text Bonsai draws in the Viewport, such as dimensions |
 
 ## Updating
@@ -203,7 +209,7 @@ Bonsai ships a new stable release roughly every two months. To update:
 2. If an update is available, an **Update** button appears next to Bonsai. Click it.
 3. Restart Blender.
 
-![Screenshot 02-05 · Get Extensions offering an update for Bonsai](images/02-05-update-button-for-bonsai.png){ width="760" }
+![Screenshot 02-05 · Get Extensions offering an update for Bonsai](../images/02-05-update-button-for-bonsai.png){ width="760" }
 
 !!! tip
     Read the release notes on the [OSArch forum](https://community.osarch.org/) before updating in the middle of a project, and save a copy of your IFC first. Bonsai is still pre-1.0 software, and behavior does change between releases.
@@ -228,8 +234,8 @@ Bonsai is still alpha-quality software, and sometimes an operation fails. When i
 2. Save your work under a *new* file name if you can, so you don't overwrite a good file with a damaged one.
 3. Report the bug at [github.com/IfcOpenShell/IfcOpenShell/issues](https://github.com/IfcOpenShell/IfcOpenShell/issues/new). Paste the error, say what you were doing, and attach the IFC or screenshots if you can share them.
 
-![Screenshot 02-06 · Bonsai's error panel](images/02-06-bonsai-error-dialog.png){ width="607" }
+![Screenshot 02-06 · Bonsai's error panel](../images/02-06-bonsai-error-dialog.png){ width="607" }
 
 Reporting bugs is how Bonsai gets better. The developers are responsive, and a clear report with a sample file usually gets fixed quickly.
 
-Next: [The Bonsai interface](03-interface.md).
+Next: [Bonsai Viewer](1-bonsai-viewer.md), Bonsai's second application, or straight on to [The Bonsai interface](../03-interface.md).

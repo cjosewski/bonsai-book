@@ -148,6 +148,18 @@ Three versions of the IFC schema are in common use:
 
 **This book uses IFC4.** If you've read elsewhere that you should always choose IFC4X3 because it's newest, that's reasonable for infrastructure. For a building model you'll exchange with other tools, IFC4 is the safer choice today and is what Bonsai itself defaults to. [Chapter 7](../part-2-project-setup/07-schemas-units-templates.md) covers the trade-offs in depth. A further version, IFC5, is in development at buildingSMART, but it isn't a published standard yet.
 
+## Bonsai is three applications
+
+"Bonsai" is the name of a family of free, open-source applications from the IfcOpenShell project, all reading and writing IFC with the same engine:
+
+| Application | What it does | Covered in |
+| --- | --- | --- |
+| **Bonsai Studio** | Authors native IFC models inside Blender: modelling, data, drawings, schedules and handover | Almost every chapter of this book |
+| **Bonsai Viewer** | A fast desktop viewer for opening, federating and reviewing large models, without Blender | [Chapter 2.1](02-installation/1-bonsai-viewer.md), and Part 7 on coordination |
+| **Bonsai Web** | A viewer in the browser, for sharing models by link. Announced, not yet released | [Chapter 2.2](02-installation/2-bonsai-web.md) |
+
+Studio is where models are made and changed. The Viewer exists for the other half of BIM work: coordination, where you open everyone's models together, check them against each other and raise issues, often on models far too big to edit. When this book says "Bonsai" on its own, it means Studio.
+
 ## Summary
 
 - BIM is structured data about a built asset. Geometry is optional.
@@ -156,5 +168,6 @@ Three versions of the IFC schema are in common use:
 - Every element has a **class**, optionally a **predefined type**, fixed **attributes**, and **property** and **quantity sets**.
 - Elements are **occurrences** of **types**, and live in a **spatial structure** from project down to space.
 - Use IFC4 for buildings unless you have a reason not to.
+- Bonsai is three applications: **Studio** to author, **Viewer** to review and coordinate, **Web** (coming) to share in a browser.
 
-Next: [Installing and maintaining Bonsai](02-installation.md).
+Next: [Installing and maintaining Bonsai](02-installation/index.md).
