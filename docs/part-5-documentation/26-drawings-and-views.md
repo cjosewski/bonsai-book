@@ -136,9 +136,72 @@ The SVGs are overwritten each time, so don't edit them by hand: anything you cha
 !!! tip "Keep the drawings folder with the model"
     The `drawings` folder belongs with the IFC file. If you move the IFC file, move `drawings` too, or Bonsai will copy fresh default assets and lose your customisations from Chapter 28.
 
+## The drawing panels in full
+
+### Drawings
+
+*Drawings and Documents › Drawings* starts collapsed as *N Drawings Found* with an **import** icon (**Load Drawings**). Once loaded:
+
+**The add row.** The first drop-down is the target view: **Plan**, **Elevation**, **Section**, **RCP** or **Model** (a 3D view). The second depends on it: for plans and RCPs, **Origin** or a storey; for elevations and sections, **North**, **South**, **East** or **West**; for model views, **Orthographic** or **Perspective**. **+** adds the drawing and the cross closes the list.
+
+**The tool row**, for the highlighted drawing:
+
+| Button | What it does |
+| --- | --- |
+| **X** (**Remove Drawing**) | Deletes the drawing. ++shift++-click deletes every ticked drawing |
+| **Duplicate Drawing** | Copies the drawing with its settings |
+| 3D Viewport (**Activate Model**) | Leaves the drawing: shows the model again and hides annotations |
+| Paste (**Copy Annotation To Drawing**) | Copies the selected annotations into another drawing, which you pick from a list. The originals stay where they are |
+| Tick box (**Select All Drawings**) | Ticks every drawing. ++shift++-click unticks them |
+| Printer (**Create Drawing**) | Generates the SVG and opens it. ++shift++-click creates every ticked drawing without opening them; add ++ctrl++ to open them too |
+| **Convert SVG to DXF** | Writes the SVG's linework as a `.dxf` beside it, for CAD users. Create the drawing first. ++shift++-click converts every ticked drawing |
+| Eye (**Open Drawing**) | Opens the existing SVG without regenerating it. ++shift++-click opens every ticked drawing |
+
+**The list.** Drawings are grouped under a header per target view. A header's triangle folds the group, and its tick box ticks the whole group. Each drawing row has a tick box, its name (double-click to rename) and a **camera** icon (**Activate Drawing**). The camera icon also takes modifier keys:
+
+- ++alt++-click keeps your current Viewport position instead of jumping to the camera.
+- ++shift++-click loads a quick preview of the view.
+- ++shift+ctrl++-click loads the annotations of every ticked drawing without switching views, and selects their cameras. Add ++alt++ to select the annotations too.
+
+**Show Only Drawings on Sheets** hides drawings not yet placed on a sheet ([Chapter 29](29-sheets-and-titleblocks.md)).
+
+### Active Drawing
+
+*Active Drawing* shows the drawing whose camera is active. With none, it reads **No Active Drawing**.
+
+| Setting | What it does |
+| --- | --- |
+| **Underlay**, **Linework**, **Annotation** | Turn the drawing's three layers on and off. The refresh icon beside each reuses the last result instead of recomputing it, for all drawings. Leave them off unless a drawing is slow and you know that layer hasn't changed |
+| **Draw Linked Projects** | Includes linked IFC models ([Chapter 37](../part-7-coordination/37-federation.md)) in every drawing. When on, a *Linked Projects to Draw* list lets you leave individual links out |
+| **Target View** | Changes the kind of view after the drawing exists |
+| **Camera Type** | Model views only: **Orthographic** or **Perspective**. A perspective view also has **Camera Shift X/Y**, and supports only Freestyle linework and the underlay |
+| **Linework Mode** | **OpenCASCADE** (default: slower, more accurate, supports fills) or **Freestyle** (faster, no fills) |
+| **Generate Material Layers** | Draws each layer of a cut wall or slab |
+| **Fill Mode** | OpenCASCADE only. Fills areas seen in projection: **None** (default), **Shapely** (recommended) or **SVGFill** (experimental) |
+| **Cut Mode** | OpenCASCADE only. **Bisect** (default: faster, forgives bad geometry) or **OpenCASCADE** (more exact) |
+| **Use Edge Classification** | Sorts projection lines into kinds, so the stylesheet can draw them differently. When on: **Render Creases** with **Valley Angle Minimum** (12°), **Render Sharp** with **Ridge Angle Minimum** (45°), and **Render Flush**, off by default |
+| **Width**, **Height**, **Depth** | The area and how far the camera sees past the cut |
+| **Scale** | The scale, or **Custom** with a numerator and denominator. The icon beside it marks the drawing *not to scale* (NTS): its labels then say NTS instead of a scale |
+| **DPI** | Underlay only: the resolution of the rendered image (75 by default) |
+
+With the underlay on, a warning appears if the render would be over 50 megapixels, which can run out of graphics memory.
+
+### Element Filters
+
+*Active Drawing › Element Filters* decides which elements the drawing shows. It has two rows:
+
+- **Include Filter** (or *No Include Filter Found*): only matching elements are drawn.
+- **Exclude Filter** (or *No Exclude Filter Found*): matching elements are left out.
+
+The **+** or **pencil** on a row opens the same search editor as *Search* ([Chapter 24](../part-4-data/24-bulk-editing.md#search)), with **Save Include Filter** or **Save Exclude Filter** to keep it. The minus on the exclude row (**Exclude Annotation**) removes the selected automatic annotations, such as a grid line or a section mark, from this drawing only.
+
+### Drawing Underlay
+
+*Active Drawing › Drawing Underlay* sets how the underlay image is rendered. Its top row shows **Current Shading Style** (or *Current style is not set.*), with **+** to add a style, **X** to remove the highlighted one, and a refresh icon to reload the styles. Each style has a **Name** and a **Render Type**: **Viewport**, which uses the Viewport's *Rendered* shading, or **Default**, Blender's normal render. **Save Drawing Style** stores the current render settings in the style; **Activate Drawing Style** applies it.
+
 ## Common problems
 
-**The Drawings panel says the project must be saved.**
+**The Drawings panel says *Project Not Yet Saved*.**
 : Save the IFC file first. Drawings are written next to it.
 
 **The plan is empty, or shows the wrong storey.**

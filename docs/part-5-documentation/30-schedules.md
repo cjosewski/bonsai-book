@@ -49,8 +49,8 @@ If you're starting here, open [`29-sheets.ifc`](https://github.com/cjosewski/bon
 
     Sort, grouping, summary and formatting are behind the **Show Sorting**, **Show Grouping**, **Show Summary** and **Show Formatting** toggles.
 
-4. In the settings, set the format to **ODS**, untick **Include GlobalId**, and tick **Generate SVG**.
-5. Click **Export IFC** and save as `schedules/door-and-window-schedule.ods`, in a `schedules` folder next to your IFC file.
+4. Click the **gear** icon to show the settings. Set **Output format** to *ods*, untick **Include GlobalId**, and tick **Generate SVG**.
+5. Click **Export IFC to ODS** and save as `schedules/door-and-window-schedule.ods`, in a `schedules` folder next to your IFC file.
 
 Without the formatting, widths come out as `1.7999999523162842`: the model stores lengths as floating-point numbers. `round({{value}}, 0.01)` rounds to the centimetre.
 
@@ -110,6 +110,47 @@ A schedule is a snapshot of the model at export time. After the model changes:
 3. **Create Sheets**.
 
 Run **Perform Quantity Take-off** first if any spaces changed, so their areas are current.
+
+## The schedule panels in full
+
+### Spreadsheet Import/Export
+
+*Quality and Coordination › Collaboration › Spreadsheet Import/Export* has, from the top:
+
+**The first row.** **Load from Memory** (off by default), the **import** and **export** icons (**Load CSV Settings** and **Save CSV Settings**, for the JSON column setup) and the **gear**, which shows the settings. With **Load from Memory** off, an **IFC File** row and a folder button pick the file to read instead.
+
+**The settings:**
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| **Output format** | *web* | *csv*, *xlsx*, *ods*, or *web*, which shows the table in your browser instead of writing a file |
+| **IFC CSV Delimiter** | `,` | For CSV: `;`, `,`, `.` or a custom character |
+| **Generate SVG** | Off | Also writes an SVG of the table |
+| **Preserve Existing** | Off | Updates the values in an existing spreadsheet, keeping its formatting |
+| **Include GlobalId** | On | Adds a GlobalId column. Needed to import edits back |
+| **Null Value** | `N/A` | Shown when a value doesn't exist |
+| **Empty String Value** | `-` | Shown for an empty text value |
+| **True Value**, **False Value** | `YES`, `NO` | Shown for booleans |
+| **Concat Value** | `, ` | Placed between values when several are joined |
+
+**The search.** The same search groups as *Search* ([Chapter 24](../part-4-data/24-bulk-editing.md#search)), with **Select** to select what they find.
+
+**The columns.** **Add CSV Attribute** adds a row with a query and a header. Four toggles beside it show more boxes on every row:
+
+| Toggle | Options |
+| --- | --- |
+| **Show Sorting** | *None*, *Ascending*, *Descending* |
+| **Show Grouping** | *Group* merges rows where this value is the same. The other columns then say how to combine: *Concatenation*, *Varies* (shows a text of your choice, *Varies* by default), *Sum*, *Average*, *Min* or *Max* |
+| **Show Summary** | A total row: *Sum*, *Average*, *Min* or *Max* |
+| **Show Formatting** | An expression around `{{value}}`, such as `round({{value}}, 0.01)` |
+
+Each row has arrows to reorder it and an **X**.
+
+**The buttons.** **Export IFC to ODS** (the label follows the format; *Open Web UI* for *web*) and **Import to IFC**, which reads a spreadsheet back and writes changed values into the model. Import needs the GlobalId column, so leave **Include GlobalId** on for a sheet you'll send out for filling in.
+
+### Schedules
+
+*Drawings and Documents › Schedules* starts collapsed as *N Schedules Found*, with the **import** icon to load the list. **Add Schedule** takes `.ods`, `.xls` or `.xlsx` files. For the highlighted schedule: the **globe** (**Open Schedule**) opens the spreadsheet, **Build Schedule** writes and opens the SVG, and **X** removes it from the project.
 
 ## Common problems
 

@@ -108,13 +108,36 @@ When you issue a new revision, change **Revision**, update the drawings and crea
 The sheet SVGs are the master copies. To get a PDF:
 
 - **From a web browser.** Open the sheet SVG in Chrome, Edge or Firefox, print it, and choose *Save as PDF*. Set the paper size to the sheet's (A3 or A2, landscape) and margins to *None*. This was tested with Chrome: the PDF comes out at exactly 420 × 297 mm, one page.
-- **From Bonsai, with Inkscape installed.** Bonsai's add-on preferences have an **svg2pdf command** setting. With a command such as `[["C:/Program Files/Inkscape/bin/inkscape.exe", "svg", "-o", "pdf"]]`, **Create Sheets** also writes a PDF next to each sheet. This route wasn't tested for this edition, because the test machine has no Inkscape.
+- **From Bonsai, with Inkscape installed.** Bonsai's add-on preferences have an **SVG to PDF Command** setting, under *Command Paths*. With a command such as `[["C:/Program Files/Inkscape/bin/inkscape.exe", "svg", "-o", "pdf"]]`, **Create Sheets** also writes a PDF next to each sheet. This route wasn't tested for this edition, because the test machine has no Inkscape.
 
 ### DXF
 
 For consultants who need CAD files, select a drawing in the Drawings list and click **Convert SVG to DXF**. Bonsai writes a `.dxf` next to the drawing's SVG; ++shift++-click converts all ticked drawings.
 
 Know what you're sending: the DXF of the reference ground floor plan contains only the linework, as 212 lines and polylines on layer `0`. Grids, dimensions, text and hatches aren't included. That's enough for a consultant to trace over, but it isn't a CAD drawing set.
+
+## The Sheets panel in full
+
+*Drawings and Documents › Sheets* starts collapsed as *N Sheets Found* with an **import** icon (**Load Sheets**). Once loaded, the add row has the **title block** drop-down (every SVG in `layouts/titleblocks/`), **+** to add a sheet with it, and the cross to close the list.
+
+**The tool row**, for the highlighted row of the list:
+
+| Button | What it does |
+| --- | --- |
+| **X** | On a sheet, **Remove Sheet**. On a drawing or schedule row, **Remove Drawing From Sheet**: it takes it off this sheet only |
+| **Duplicate Sheet** | Copies the sheet and what's on it |
+| Globe (**Open Documentation Web UI**) | Starts Bonsai's local web server and opens its drawings page in your browser |
+| Camera (**Activate Drawing**) | On a drawing row, activates that drawing. ++alt++-click keeps the Viewport position; ++shift++-click loads a quick preview |
+| Pencil (**Edit Sheet / Drawing**) | On a sheet: its **Identification** and **Name**. On a title block row: which title block. On a drawing or schedule row: its **Identification**, the number shown in marks and view titles |
+| Picture (**Add Selected Drawing To Sheet**) | Adds the drawing highlighted in *Drawings* |
+| **Add Schedule To Sheet** | Adds the schedule highlighted in *Schedules* ([Chapter 30](30-schedules.md)) |
+| **Add Reference To Sheet** | Adds the reference highlighted in the *References* panel. There, **Add Reference** imports an SVG made elsewhere, such as a site plan from another program; the globe opens it and **X** removes it |
+| **Open Sheet Layout** | Opens the layout SVG for editing |
+| Tick box (**Select All Sheets**) | Ticks every sheet. ++shift++-click unticks them |
+| Printer (**Create Sheets**) | Builds the highlighted sheet and opens it. With **SVG to PDF Command** or **SVG to DXF Command** set in the preferences, also writes a PDF or DXF. ++shift++-click builds every ticked sheet without opening them |
+| Eye (**Open Sheet**) | Opens the last built sheet: as a PDF when **SVG to PDF Command** is set, otherwise as SVG. ++shift++-click opens every ticked sheet |
+
+**The list.** Each sheet has a triangle, a tick box and *number - name*. Expanded, it lists what's on it, with an icon for each kind: the title block, drawings, schedules, references and revisions. At the bottom of the list, a filter box finds sheets by name, and the arrows beside it invert the filter.
 
 ## Common problems
 

@@ -118,6 +118,56 @@ The level marks now show their names and levels, such as *Level 1 RL +4.000*. Th
 !!! tip "Annotations survive regeneration"
     Creating a drawing again doesn't reset annotations you've moved or edited. Only the linework is regenerated. That's why you can tidy once and keep the result.
 
+## The annotation controls in full
+
+### The Annotation tool header
+
+With no drawing active, the header reads **No Active Drawing**. Otherwise:
+
+| Control | What it does |
+| --- | --- |
+| Annotation type drop-down | One of the 18 kinds in the table at the top of this chapter |
+| Type drop-down | An annotation type for it, or *Untyped* |
+| Type manager icon | Opens the annotation type manager (below) |
+| **Add** (++shift+a++) | Adds one annotation to the active drawing. With a stair flight selected, a stair arrow uses it as its reference |
+| Rotation drop-down | For Text, Stair Arrow, Fill Area and Revision Cloud: how bulk tags are turned. **No Rotation**, **Local X Axis**, **Local Y Axis**, **Local Z Axis** (follow the tagged element), **Camera Horizontal** or **Camera Vertical** |
+| **Bulk Tag** (++shift+t++) | One annotation per selected element, assigned to it and placed on it |
+| **Readjust** (++shift+g++) | Moves the selected tags back to the elements they're assigned to, after those elements have moved |
+| **Filter by Camera** | Deselects everything the active drawing's camera doesn't see. Do this before **Bulk Tag**, so you don't tag elements on other storeys |
+| **Edit Text** (++shift+e++) | Shown when a text is selected. Opens its text settings in a pop-up |
+| **Copy To Drawing** | Shown when annotations are selected. Copies them to another drawing |
+| **Viewport Annotations** | Shows annotation text, dimensions and symbols in the Viewport. Untick it if the Viewport gets slow |
+
+**Annotation types.** The type manager lists the annotation types in the project, each with **Select** (its occurrences), a **pencil** to rename it, **Duplicate** and **X**. **Create New Type** asks for a **Name** and whether it's a **Geometric Type**: a type with its own shape, which every occurrence shares, such as a standard north arrow drawn once. **Save New Type** creates it, for the annotation kind chosen in the header.
+
+### Text
+
+*Object Information › Text* appears when a text or leader is selected. While you're not editing, it lists **FontSize**, **Newline_At** and each literal's values. Click a value to select every text with the same value.
+
+The **pencil** (**Enable Editing Text**) opens the settings. **Edit Text** saves them and the cross discards them. Most rows have a **copy** icon that copies that setting to every selected text.
+
+| Setting | What it does |
+| --- | --- |
+| **Font Size** | Size on paper in mm: *1.8 – Small*, *2.5 – Regular* (default), *3.5 – Large*, *5.0 – Header* or *7.0 – Title* |
+| **Alignment** | Three horizontal and three vertical buttons for the whole text |
+| **Newline At** | Wraps the text onto a new line after about that many characters, between words. *0* means no wrapping |
+| **Symbol** | Draws a symbol around or beside the text: *NO SYMBOL*, a tag (*rectangle-tag*, *circle-tag*, *door-tag*, *window-tag*, *space-tag* and others) or *CUSTOM SYMBOL*, which asks for the name of a symbol in your `symbols.svg` |
+| **Literals** | The lines of text. **+** adds one |
+
+Each literal is a box with:
+
+- the text, with a **magnifying glass** that suggests placeholders,
+- arrows to move it up or down, and an **X** to remove it,
+- **CurrentValue**, what it prints now,
+- **Path**, the text's direction (*RIGHT* for normal text),
+- its own **Alignment**, for that line only.
+
+The arrow at the end of the text row opens **Element Values**, a placeholder builder. It reads from the assigned product, or from another object you pick with the **eyedropper**. Choose a category (attributes, property sets, quantity sets, type, spatial, material, classification and more), click **Add Element**, and pick a key with the **magnifying glass**. Each row has a separator box, and a **format** button that wraps the value in a function such as `round`. **Apply to Literal** writes the result into the literal. **Instructions** explains the syntax.
+
+### Product Assignments
+
+*Object Information › Product Assignments* appears for any annotation. It names the element the annotation reads from (or **No Relating Product**), with an **arrow** to select that element. The **pencil** opens a drop-down to pick another; the **object** icon (**Assign Selected Object As Product**) uses the selected object instead, and the tick saves.
+
 ## Common problems
 
 **A label shows `None`.**

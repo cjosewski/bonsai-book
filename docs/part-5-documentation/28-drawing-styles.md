@@ -120,6 +120,34 @@ Because the SVG carries a copy of the stylesheet, you can experiment without Ble
 - **Keep the default intact.** Add your rules at the end of a copy, as `kmu.css` does, rather than editing `default.css`. Bonsai restores the default file whenever it's missing, and updates may change it.
 - **Keep the assets with the project.** The `drawings/assets` folder is part of the project, like the IFC file. Put it under version control too.
 
+## EPset_Drawing in full
+
+Every drawing's settings live in its `EPset_Drawing`. Most are set by the *Active Drawing* panel ([Chapter 26](26-drawings-and-views.md#active-drawing)), but you can edit any of them on the camera's property set:
+
+| Property | Set by | What it holds |
+| --- | --- | --- |
+| **TargetView** | Target View | `PLAN_VIEW`, `ELEVATION_VIEW`, `SECTION_VIEW`, `REFLECTED_PLAN_VIEW` or `MODEL_VIEW` |
+| **Scale**, **HumanScale** | Scale | The ratio as a fraction (`1/100`) and as printed (`1:100`). Imperial projects start at `1/96`, printed `1/8"=1'-0"` |
+| **IsNTS** | The NTS icon | Not to scale |
+| **HasUnderlay**, **HasLinework**, **HasAnnotation** | The three layer toggles | Which layers to generate |
+| **LineworkMode**, **FillMode**, **CutMode**, **DPI** | Active Drawing | As in Chapter 26 |
+| **UseEdgeClassification**, **RenderCreases**, **RenderSharp**, **RenderFlush**, **ValleyAngleMinDegrees**, **RidgeAngleMinDegrees** | Edge classification | As in Chapter 26 |
+| **Include**, **Exclude** | Element Filters | The filters, as selector queries |
+| **GlobalReferencing** | — | For sections and elevations: whether their marks appear on the other drawings. On by default; turn it off for a detail section you don't want marked everywhere |
+| **Stylesheet**, **Markers**, **Symbols**, **Patterns** | — | The CSS file and the three SVG libraries, relative to the IFC file |
+| **ShadingStyles**, **CurrentShadingStyle** | Drawing Underlay | The JSON file of underlay styles and the one in use |
+| **DecimalPlaces**, **MetricPrecision**, **ImperialPrecision** | — | Not there by default. Add them for dimension formatting ([Chapter 27](27-annotation.md#dimension-the-plan)) |
+
+## Drawing preferences
+
+New drawings take their file paths from Bonsai's add-on preferences (*Edit › Preferences › Add-ons › Bonsai*):
+
+- **Drawing**: **Default Sheets Directory** (`sheets/`), **Default Layouts Directory** (`layouts/`), **Default Titleblocks Directory** (`layouts/titleblocks/`), **Default Drawings Directory** (`drawings/`), **Default Stylesheet** (`drawings/assets/default.css`), **Default Stylesheet for Schedules** (`drawings/assets/schedule.css`), **Default Markers**, **Default Symbols**, **Default Patterns**, **Default Shading Styles** and **Default Shading Style**, the **Drawing Font** (*OpenGost Type B TT*), **Imperial Precision** (`1/32`), **Classes to Wireframe** and **Classes that are not cut**.
+- **Command Paths**: programs to use instead of your system's defaults: **SVG Command** (to open drawings and sheets), **Layout SVG Command**, **PDF Command**, **Spreadsheet Command**, and **SVG to PDF Command** for printing sheets to PDF ([Chapter 29](29-sheets-and-titleblocks.md)).
+
+!!! tip "Per-project defaults"
+    The preferences apply to every project on your computer. To fix the paths for one project instead, add a custom property set named `BBIM_Documentation` to the project (select the project in the Outliner, then *Property Sets › Custom Pset*). Bonsai reads `StylesheetPath`, `MarkersPath`, `SymbolsPath`, `PatternsPath`, `ShadingStylesPath`, `DrawingsDir`, `SheetsDir`, `LayoutsDir` and `TitleblocksDir` from it before falling back to the preferences. Because it's in the IFC file, the setting travels with the model.
+
 ## Common problems
 
 **The drawing didn't change.**
