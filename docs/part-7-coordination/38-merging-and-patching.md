@@ -15,7 +15,8 @@ A recipe takes an input IFC and some arguments, and writes an output IFC. It's a
 | **SplitByBuildingStorey** | One file per storey | Very large buildings |
 | **Optimise** | Removes duplicate geometry, styles and other repeated data | Files that have grown through editing |
 | **OffsetObjectPlacements**, **SetFalseOrigin**, **ResetAbsoluteCoordinates** | Move a model's coordinates | Models delivered in the wrong place, or with huge coordinates |
-| **MergeDuplicateTypes**, **PurgeData** | Clean up types and unused data | Models from other software |
+| **MergeDuplicateTypes**, **MergeStyles** | Clean up duplicated types and styles | Models from other software |
+| **PurgeData** | Strips everything but geometry: properties, materials, types, classifications, owner data | Sharing geometry without the data, for confidentiality |
 | **Migrate** | Convert between IFC versions | Delivering IFC2X3 ([Chapter 41](41-interoperability.md)) |
 | **Fix…** recipes | Repair known faults from specific software | Revit and Archicad exports |
 
@@ -42,6 +43,40 @@ Both are easy to fix inside Bonsai:
 3. Validate again: *No validation issues found*.
 
 Save as `38-validated.ifc`. Patching starts from here.
+
+## The Debug panel in full
+
+*Quality and Coordination › Debug* collects tools for checking files and finding faults. Most are for troubleshooting, but a few are useful every day.
+
+**Files and validation**
+
+| Control | What it does |
+| --- | --- |
+| File path, tick and folder | **Validate IFC File**: checks the open model, or the file in the box, against the schema and its rules. Results go to the system console |
+| EXPRESS path, import and folder | **Parse Express**: loads a custom IFC schema from an EXPRESS file. For schema developers |
+| Package name and **Pip Install** | Installs a Python package from PyPI into Blender, such as `scikit-learn` for Smart Clash Manager |
+| **Validate IFC Assets** | Checks Bonsai's own conventions: profiles, materials and styles should have unique names |
+| **Incrementally Reload Changes** | Asks for an updated version of the open IFC file, compares the two, and reloads only the elements that were deleted, added or whose geometry changed |
+| **Print IFC File** | Prints the whole file to the system console |
+| **Copy Debug Information** | Copies Blender, Bonsai and system versions to the clipboard, for bug reports |
+
+**Geometry**
+
+| Control | What it does |
+| --- | --- |
+| **Manually Save Representation** | Writes the selected objects' Blender meshes back to IFC. ++alt++-click also cuts the openings into the mesh |
+| **Convert To Blender File** | Removes all IFC data, leaving plain Blender objects. Can't be undone |
+| Geometry library and **Test All Shapes** | Tries to create every shape in the file with the chosen geometry library, and lists failures in the console |
+| **Profile Import IFC** | Reloads the project while timing it, and saves the statistics to a file |
+| **Search Active Drawing For Failing Elements** | Narrows down which visible element makes a drawing fail to generate |
+| **Create Shape From STEP ID** | Recreates the mesh of one entity, by its STEP ID (the `#123` number in the file) |
+| **Select High Polygon Meshes** | Selects objects with more than the given number of polygons |
+| **Select Highest Polygon Meshes** | Selects the objects above the given percentile of polygon count (90 by default) |
+| Display type and **Override Display Type** | Sets the selected objects to display as *Bounds*, *Wire*, *Solid* or *Textured*, for speed |
+
+**Logging**: **Toggle Detailed IfcOpenShell Logs** (++alt++-click to turn off), a log level and **Change Log Level**, and **Restart Blender**, which restarts immediately: save first.
+
+**Inspector**: type a STEP ID and click **Inspect From STEP ID**, or select an object and click **Inspect From Object**. The panel lists the entity's **Direct attributes**, **Inverse attributes** and **Inverse references**. Each reference has a button to inspect it in turn, GlobalIds have a select button, and placements a button to print them. The back arrow (**Rewind Inspector**) returns to the previous entity. It's the quickest way to see exactly what's in the file behind an element.
 
 ## The Patch panel
 

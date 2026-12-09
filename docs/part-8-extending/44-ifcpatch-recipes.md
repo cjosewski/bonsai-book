@@ -12,18 +12,84 @@ That small contract is the point. A recipe runs the same way from Bonsai's Patch
 
 ## The built-in recipes
 
-Bonsai 0.9.0post1 ships 38 recipes. Grouped by what they're for:
+Bonsai 0.9.0post1 ships 38 recipes. Here is every one, grouped by what it's for, with the settings the Patch panel asks for.
 
-| Purpose | Recipes |
-| --- | --- |
-| Take a model apart or combine models | ExtractElements, SplitByBuildingStorey, MergeProjects |
-| Make a model smaller | Optimise, RecycleNonRootedElements, MergeStyles, MergeDuplicateTypes, PurgeData |
-| Coordinates and placement | SetFalseOrigin, ResetAbsoluteCoordinates, SetWorldCoordinateSystem, SetRefElevation, OffsetObjectPlacements, OffsetStoreyElevations, ResetSpatialElementLocations, RemoveSiteRepresentation |
-| Fix another tool's export | FixRevitClassificationCodeTypes, RemoveRevitUniformatClassification, FixRevitTINs, FixRevit2025TINs, FixArchiCADToRevitDoorSwings, FixArchiCADToRevitSpaces, ConvertNestToAggregate, RegenerateGlobalIds |
-| Help a weak viewer | DowngradeIndexedPolyCurve, TessellateElements |
-| Data | ConvertPropertiesToQuantities, UnsharePsets, AssignConstituentFractions, ExtractPropertiesToSQLite, Ifc2Sql |
-| Schema and units | Migrate, ConvertLengthUnit |
-| Infrastructure | AGS2IFC, AddGeometricRepresentationToAlignment, AddLinearPlacementFallbackPosition, AddZeroLengthSegmentToAlignment, PatchStationReferentPosition |
+**Take a model apart or combine models**
+
+| Recipe | What it does | Settings |
+| --- | --- | --- |
+| ExtractElements | Copies the elements a query finds, with everything they depend on, into a new file | **Query**; **Assume Asset Uniqueness By Name** speeds it up by treating same-named profiles, materials and styles as one |
+| SplitByBuildingStorey | Writes one file per storey | **Output Dir** |
+| MergeProjects | Combines several models into one project | **Filepaths**: the other files to merge in |
+
+**Make a model smaller**
+
+| Recipe | What it does | Settings |
+| --- | --- | --- |
+| Optimise | Removes duplicated geometry and other repeated data. Lossy: only for read-only copies | — |
+| RecycleNonRootedElements | Reuses identical non-rooted entities (points, directions and the like) instead of repeating them. Also only for read-only copies | — |
+| MergeStyles | Merges identical styles and colours | — |
+| MergeDuplicateTypes | Merges element types that share a **Tag** (Revit's element ID) or another attribute | **Attribute**; **Should Merge Null** |
+
+**Coordinates and placement**
+
+| Recipe | What it does | Settings |
+| --- | --- | --- |
+| SetFalseOrigin | Moves the model so a chosen local point becomes the origin, and records the map coordinates it corresponds to | **Name**, **X**, **Y**, **Z** (local), **E**, **N**, **H** (map), **Gn Angle** (grid north), **Rotate Angle**, **Reset Spatial Elements** |
+| ResetAbsoluteCoordinates | Brings large coordinates in the geometry itself back near the origin | **Mode**, **Automatic Offset Point**, **Threshold**, **X**, **Y**, **Z** |
+| OffsetObjectPlacements | Moves and rotates every placement | **X**, **Y**, **Z**, **Should Rotate First**, **Ax**, **Ay**, **Az** |
+| OffsetStoreyElevations | Shifts every storey by a height | **Z** |
+| SetWorldCoordinateSystem | Sets the origin and rotation of the geometric context | **X**, **Y**, **Z**, **Ax**, **Ay**, **Az** |
+| SetRefElevation | Sets every site's reference elevation | **Elevation** |
+| ResetSpatialElementLocations | Moves sites, buildings or storeys back to 0,0,0 | **Ifc Class**; **Only Xy** keeps their heights |
+| RemoveSiteRepresentation | Deletes sites' 3D geometry | — |
+
+**Fix another tool's export**
+
+| Recipe | What it does | Settings |
+| --- | --- | --- |
+| FixRevitClassificationCodeTypes | Moves classifications Revit put on occurrences to their types | — |
+| RemoveRevitUniformatClassification | Removes Revit's built-in Uniformat classification | — |
+| FixRevitTINs, FixRevit2025TINs | Cleans terrain meshes from 12d or Civil 3D so Revit's spot tools work on them | **Filepath**, **Is Solid**; for 2025, **Should Create Edges** |
+| FixArchiCADToRevitDoorSwings | Converts Archicad's 2D door swings into a form Revit can show | — |
+| FixArchiCADToRevitSpaces | Rebuilds Archicad spaces so Revit opens them as rooms | — |
+| ConvertNestToAggregate | Turns nesting into aggregation, which Revit loads | — |
+| RegenerateGlobalIds | Gives elements new GlobalIds | **Only Duplicates**: just fix duplicated ones (safe), or renew all |
+
+**Help a weak viewer**
+
+| Recipe | What it does | Settings |
+| --- | --- | --- |
+| DowngradeIndexedPolyCurve | Replaces IFC4 indexed polycurves with plain polylines, approximating arcs | — |
+| TessellateElements | Converts the matching elements' bodies to meshes (faceted breps in IFC2X3). Styles aren't kept | **Query** (`IfcBeam` by default), **Force Faceted Brep** |
+
+**Data**
+
+| Recipe | What it does | Settings |
+| --- | --- | --- |
+| ConvertPropertiesToQuantities | Copies a property into a standard quantity. The property stays | **Property Name**, **Quantity Name** |
+| UnsharePsets | Gives every element its own copy of shared property sets | **Query** |
+| AssignConstituentFractions | Sets each material constituent's fraction from its width | — |
+| ExtractPropertiesToSQLite | Writes properties and relationships to an SQLite database, as simple key–value pairs | — |
+| Ifc2Sql | Converts the whole model to SQLite or MySQL | **Sql Type**, server details for MySQL, and options for the full schema, inverses, property sets and geometry |
+| PurgeData | Strips the model to bare geometry: properties, quantities, materials, styles, types, classifications, documents, groups, systems, owner data and header metadata all go. For confidentiality or resets, not for tidying | — |
+
+**Schema and units**
+
+| Recipe | What it does | Settings |
+| --- | --- | --- |
+| Migrate | Converts the model to another IFC version | **Schema** |
+| ConvertLengthUnit | Converts every length to another unit | **Unit** |
+
+**Infrastructure**
+
+| Recipe | What it does | Settings |
+| --- | --- | --- |
+| AGS2IFC | Builds a new IFC4X3 model of boreholes and strata from an AGS 3 geotechnical file | **Ags File**, **Docs Dir** |
+| AddGeometricRepresentationToAlignment | Adds geometry to alignment layouts that have none | — |
+| AddLinearPlacementFallbackPosition | Adds a plain coordinate fallback to every linear placement | — |
+| AddZeroLengthSegmentToAlignment | Adds the zero-length end segment alignment layouts need | — |
+| PatchStationReferentPosition | Places unplaced alignment referents by their station values | — |
 
 Each recipe's description, with its arguments, is the tooltip on the **Recipes** list in the Patch panel, and in the [IfcPatch documentation](https://docs.ifcopenshell.org/ifcpatch.html).
 

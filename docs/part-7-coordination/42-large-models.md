@@ -61,12 +61,18 @@ Filtered-out elements are still in the IFC file. Bonsai doesn't show or edit the
 | --- | --- |
 | **Whitelist / Blacklist** filter | A selector query, as in [Chapter 24](../part-4-data/24-bulk-editing.md), for what to load or skip |
 | **Filter Spatial Elements** | Shown once a filter is set. Also skip the storeys and spaces that hold nothing you've loaded; off by default, so every storey loads |
+| Filter list | For **Decomposition**, **IFC Class** and **IFC Type**: *Total* elements, tick-all and untick-all buttons, and a tick box per storey, class or type |
 | **CPU Multiprocessing** | Process geometry on several cores. On by default; leave it on |
+| **Clean Meshes** | Converts triangles to quads where possible. Off by default |
+| **Load Geometry** | Off creates the objects without shapes, as in the table above |
+| **Merge Materials by Colour** | Makes one Blender material per colour instead of per style, for models with thousands of styles |
+| **Load Indexed Maps** | Loads UV and colour maps. Slow; off by default |
 | **Geometry Library** | The geometry engine: *Hybrid CGAL-OCC* by default (CGAL first, OpenCASCADE as a fallback); *OpenCASCADE* alone for accuracy when geometry comes out wrong; *CGAL Simple* skips boolean cuts |
 | **Deflection / Angular Tolerance** | How finely curves are tessellated. Raise them for lighter meshes of round things |
 | **Void Limit** | Openings an element can have before it's loaded without them (30) |
 | **Style Limit** | Styles before they're merged automatically (300) |
 | **Distance Limit**, **False Origin Mode** | When and how a false origin is applied to geometry far from the origin: *Automatic* by default ([Chapter 10](../part-2-project-setup/10-georeferencing.md)) |
+| **Element limit** | *Load Everything*, or *Load Subset of Elements* with an **Element Range**: an offset and a count (30,000). A red *Large Model* warning appears above it for files of more than 30,000 elements |
 
 ## When to split a model
 

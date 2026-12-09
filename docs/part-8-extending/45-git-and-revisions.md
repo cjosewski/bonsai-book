@@ -120,6 +120,42 @@ To share with colleagues, create an empty repository on a Git server, paste its 
 
 GitHub refuses single files over 100 MB. Git LFS gets around that, but stores files whole, so you lose line-by-line history and IfcMerge. Split big projects into linked models instead ([Chapter 37](../part-7-coordination/37-federation.md)), each in its own repository.
 
+## The Git and Diff panels in full
+
+### Git
+
+*Project Overview › Project Info › Git*, from the top:
+
+- *Git is not installed*, with **Install Git** on Windows; or the repository folder and file, with **Create '<folder>' repository** and **Add '<file>' to repository** when they aren't tracked yet. With no saved IFC file: *No Git repository found* and *No IFC project saved*, and **Clone repository** with a **Remote URL** and **Local folder**.
+- When the saved file differs from the last commit: *Saved changes have not been committed*, **Show uncommitted changes**, **Discard uncommitted changes**, the **Commit message** box, **Optionally create a branch** (or *HEAD is detached, commit will create a branch* when you're on an old revision) and **Commit changes**.
+- **Working branch**, with a pencil (**Rename Branch**).
+- **Browse branch** and **Filter revisions**: *All*, *Tagged* or *Relevant* (only revisions of this project).
+- The revision list: each commit's message (*[HEAD]* marks the one you're on) and date. At the bottom, a name filter and buttons to invert and reverse the list.
+- **Refresh**, and for the selected revision **Colourise Revision**, **Switch Revision** and **Merge this branch**.
+- If a merge fails, a red box lists each conflict: the entity, what clashed, and for attribute conflicts the **Base**, **Local** and **Remote** values, with an arrow to select the entity. *Revision unrelated to current IFC project* warns that a commit belongs to a different file.
+- The selected commit's hash, author, message and tags. Each tag has an **X** (**Delete tag**); **Tag name**, **Tag message** and **Tag selected revision** add one.
+- Remotes: **Select remote** with its URL and **X**, **Push working branch** and **Fetch from remote**. **Remote name**, **Remote URL** and **Add Remote** add one.
+
+### Git History
+
+**Selected Object History** lists the commits that changed the selected element. **Git Diff** runs `git diff` on the IFC file and prints the text differences to the system console; ++alt++-click saves them to a file instead.
+
+### Diff
+
+*Quality and Coordination › Quality Control › Diff*:
+
+| Control | What it does |
+| --- | --- |
+| **Active File** | Whether the open model is the *Old* or *New* file, or *N/A* to compare two other files. The other file goes in **Old IFC File** or **New IFC File** |
+| **Load Changed Elements** | When the open model is one of the two, also loads the other file's versions of the changed and deleted (or added) elements, into collections such as *IfcDiff Changed Elements*, so you can see both side by side |
+| **Relationships** | **+** adds a kind of relationship to compare as well: *Type*, *Property*, *Container*, *Aggregate* or *Classification* |
+| Search groups | Limit the comparison to the elements a query finds |
+| **Execute IFC Diff** | Compares and saves a JSON report |
+| **JSON Output** and eye (**Visualise Diff**) | The report to show; the eye colours the changes in the Viewport |
+| **Select N Added**, **Select N Deleted**, **Select N Changed** | Select those elements |
+
+*Active Object Changes* lists what changed on the selected element.
+
 ## Common problems
 
 **The panel says Git is not installed.**
