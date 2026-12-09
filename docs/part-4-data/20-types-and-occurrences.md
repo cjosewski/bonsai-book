@@ -34,7 +34,7 @@ Select any wall and open *Properties › Object Information*. The **Type** sub-p
 | **Edit** (pencil) | Changes the occurrence to a different type |
 | **Unassign** (×) | Removes the type, leaving an untyped element |
 
-Below it, **Type Attributes** shows the type's own attributes. Click **Edit** there to change them without selecting the type. That's how to fix the door type's `OperationType` from [Chapter 15](../part-3-building-elements/15-openings-doors-windows.md#common-problems).
+Below it, **Type Attributes** shows the type's own attributes, with the same controls as **Object Attributes** ([Chapter 5](../part-1-foundations/05-exploring-a-model.md#attributes)). Click **Edit** there to change them without selecting the type. That's how to fix the door type's `OperationType` from [Chapter 15](../part-3-building-elements/15-openings-doors-windows.md#common-problems).
 
 ![Screenshot 20-01 · The Type sub-panel of a wall](images/20-01-type-panel.png){ width="612" }
 
@@ -70,6 +70,20 @@ Bonsai reports *6 unused types were purged*.
 
 The same operator purges other unused data. Bonsai offers **profiles**, **styles**, **materials**, and **organizations, applications and people** (from the file header). On this model, purging materials removed the demo library's placeholder *Unknown* material and the material sets of the purged types.
 
+### The Purge Data panel
+
+The Type Manager's gear only purges types. *Quality and Coordination › Quality Control › Purge Data* has the full set:
+
+| Button | What it does |
+| --- | --- |
+| **Purge Unused Profiles** | Deletes named profiles nothing uses |
+| **Purge Unused Types** | The same as the Type Manager's gear |
+| **Purge Unused Openings in Selected Objects** | Deletes openings that no longer cut the selected element, for example after the element moved away from them |
+| **Purge Unused** and **Merge Identical**, for Material, Style, Organization, Application, Person, and Person and organization | **Purge Unused** deletes ones nothing uses. **Merge Identical** combines ones whose attributes all match. ++shift++-click merges by name only, including copies called *name.001*, *name.002* and so on |
+| **Purge Unused Representations** | Deletes shapes no element uses |
+| Class field, **Purge Orphaned** | Deletes elements of that class that nothing refers to. With the field empty, it purges a safe list of classes. ++alt++-click also saves what was removed to a file first. Use it very carefully |
+| Info icon (**Print Unused Elements Stats**) | Lists every unused element in the system console, without deleting anything. Run it before **Purge Orphaned** |
+
 !!! warning "Purging is not undoable across saves"
     Purged types are deleted from the file. If another project or a library depends on one, append it again from the library. Purge before you share a model, not in the middle of designing.
 
@@ -96,7 +110,7 @@ Layered and profiled elements get their material set from the new type. Check th
 
 ## Checkpoint
 
-[`20-types.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/20-types.ifc): everything from Chapter 19, with occurrences named after their types, and the unused types, materials and styles purged.
+[`20-types.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/20-types.ifc): everything from Chapter 20, with occurrences named after their types, and the unused types, materials and styles purged.
 
 ## Next
 

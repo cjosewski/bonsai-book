@@ -123,6 +123,7 @@ Typing property names by hand on every element invites `Warranty`, `warranty` an
 3. The new file holds one template, `New_Pset`, already open for editing. Set:
     - **Name**: `KMU_Handover`
     - **Description**: Handover data required by the KMU office
+    - **Template Type**: leave it at *Pset - IfcTypeObject - Override*
     - **Applicable Entity**: `IfcElement`
 4. Under **Property Templates** there's one property, `NewProperty`. Click its **pencil**, set its name, description and measure type, and click its **tick**. Click **+** for each further property:
 
@@ -134,7 +135,7 @@ Typing property names by hand on every element invites `Warranty`, `warranty` an
 
 5. Click the **tick** next to the template's name to save it.
 
-**Applicable Entity** decides where the set is offered. `IfcElement` covers walls, slabs, doors and every other physical element, but not spaces or types.
+**Template Type** records where the set is meant to go: only on types (*Pset - IfcTypeObject*), on types but overridable on occurrences (*… - Override*, the default), only on occurrences (*Pset - IfcObject*), on performance history, or the matching *Qto* choices for a quantity set. **Applicable Entity** decides where the set is offered. `IfcElement` covers walls, slabs, doors and every other physical element, but not spaces or types.
 
 The reference template is in the repository as [`project/templates/kmu-psets.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/templates/kmu-psets.ifc). Copy it into the folder the **folder** icon opens to skip the steps above.
 
@@ -151,6 +152,82 @@ Now fix the first wall. Select `EW-340.003`, remove its hand-built `KMU_Handover
 !!! tip "Save an existing set as a template"
     A set with no template shows a **Save Pset As Template** icon in its header. Once a template file exists, that's a quicker way to start: it copies the set's properties into the file, and you only have to correct the data types.
 
+### The Property Set Templates panel in full
+
+*Project Overview › Project Setup › Property Set Templates* edits template files, not the open project. Its rows are:
+
+| Control | What it does |
+| --- | --- |
+| File drop-down | Chooses the template file. Reads **No Pset Template Files** until you make one |
+| **+** / **X** | Creates a new template file, or removes the chosen one |
+| Folder | Opens the folder where your template files are kept |
+| Template drop-down | Chooses a template in the file. Reads **No Pset Templates** when the file is empty |
+| **+** | Adds a template, called `New_Pset`, with one property |
+| Pencil | Edits the template's **Name**, **Description**, **Template Type** and **Applicable Entity** |
+| **X** | Removes the template |
+| Tick and cross (while editing) | Save or discard |
+
+Below, each property template shows its name, description, measure type and kind. **+** beside **Property Templates** adds one; each row has a **pencil** to edit it and an **X** to remove it. While editing, the last drop-down sets the kind of property: *P_SINGLEVALUE* for one value, or *P_ENUMERATEDVALUE* for a choice from a list. A list gets **Add Enum** for each choice. Quantity templates offer the *Q_* kinds, such as *Q_LENGTH* and *Q_AREA*, and have no measure type.
+
+Every change is written straight to the template file.
+
+## The Property Sets panel in full
+
+*Properties › Object Metadata › Property Sets* appears for every IFC object and type. Here is everything on it.
+
+**The header.** The search box in the panel's header filters what's shown. Type part of a property name or value, and only matching properties are listed. *Quantity Sets* has its own box.
+
+**The add row.** The drop-down lists, in this order:
+
+- **Custom Pset**, for a set with no template.
+- Once you've ticked dictionaries in the bSDD panel, **All Data Dictionaries** and one *bSDD:* entry for each ticked dictionary. Choosing one swaps the **+** for a bSDD property search, described in [Chapter 23](23-classification-and-bsdd.md#add-properties-from-the-bsdd).
+- Every standard set and template whose applicable classes include the selected element. Sets the element already has are left out.
+
+**+** (**Add Pset**) opens the chosen set for editing. Nothing is written to the file until you save it.
+
+**The sets.** They're listed under **Occurrence Properties** (or **Type Properties** when a type is selected), then **Inherited Type Properties** with a chain icon. Each set is a box whose header holds:
+
+| Control | What it does |
+| --- | --- |
+| Triangle | Folds or unfolds the set |
+| Set name | The name. While editing, it's a text box, so you can rename the set |
+| Number (shared sets only) | Shows how many elements share this set. Click it (**Unshare Pset**) to give the selected elements their own copies |
+| Pencil | Starts editing the set |
+| Template icon and magnifier | Shown when the set has a template. The magnifier opens that template in *Property Set Templates* |
+| **Save Pset As Template** | Shown instead when the set has no template. Copies the set into the active template file |
+| **X** | Removes the set. Greyed out for inherited sets |
+| Tick and cross (while editing) | Save or discard the changes |
+
+When a set isn't being edited, each row shows a property and its value, with its unit if it has one. Empty properties are hidden; untick **Hide Empty Properties** in Bonsai's add-on preferences to show them. Click a value to select every element with the same value, or ++shift++-click it to remove them from the selection. ++ctrl++-click a number to also show the **Sum** of that property over the selection. A set with nothing to show reads **No Properties**.
+
+While a set is being edited, each property row has:
+
+- the value field: a tick box, number, text box or drop-down, depending on its data type,
+- for a measured value such as a length or a U-value, a small unit drop-down,
+- for a file link (URI), a **folder** button to pick the file,
+- the round **null** button. Filled means the property has a value; empty means it's left out of the file,
+- the **copy** button (**Copy Property To Selection**), which writes this value to every other selected element.
+
+An enumerated property, one whose value comes from a fixed list, shows a grid of tick boxes instead of a field.
+
+For a set without a template, a name box, a value box and **+** (**Add Proposed Prop**) at the bottom add new properties. The data type is guessed from the value: a whole number becomes an integer, a decimal a real number, `true` or `false` a boolean, `null` or nothing an empty property, and anything else text.
+
+`EPset_Parametric` and Bonsai's other parametric sets show a red warning when you edit them. Change those values in the tool that made the element instead, such as the stair or railing settings.
+
+**Property sets elsewhere.** The same set boxes appear wherever IFC allows property sets:
+
+| Panel | Where | For |
+| --- | --- | --- |
+| **Material Property Sets** | Under *Materials*, while a material is being edited | A material ([Chapter 21](21-materials-layers-profiles.md)) |
+| **Material Set Item Property Sets** | Under *Object Materials* | One layer, profile or constituent while it's being edited. Otherwise it reads **No Material Set Item Edited.** |
+| **Profile Property Sets** | Under *Profiles* | A profile |
+| **Group Property Sets** and **Group Quantity Sets** | Under *Groups* | A group |
+| **Zone Property Sets** | Under *Zones* | A zone ([Chapter 18](../part-3-building-elements/18-spaces-and-zones.md)) |
+| **Resource Property Sets** and **Resource Quantity Sets** | Under *Resources* | A construction resource |
+| **Work Schedule Property Sets** and **Task Quantity Sets** | Under *Work Schedules* | A schedule or a task |
+
+The two material panels don't appear in IFC2X3 projects. The quantity panels in that list don't offer standard `Qto_` sets. Type a name for the new set and click **+**.
+
 ## Other ways to fill in properties
 
 - **Copy to selected.** While editing a set, the **copy** icon at the right of a property copies that property's value to every other selected element. Select several walls, make the active one editable, and click it.
@@ -160,6 +237,14 @@ Now fix the first wall. Select `EW-340.003`, remove its hand-built `KMU_Handover
 ## Quantity sets
 
 `Qto_` sets work the same way, but you'll rarely type into them. They hold measured quantities, such as a wall's length, side area and volume, and [Chapter 18](../part-3-building-elements/18-spaces-and-zones.md) showed how **Perform Quantity Take-off** fills them from the geometry. Re-run it after geometry changes, because quantities don't update themselves.
+
+The *Quantity Sets* panel sits just below *Property Sets*. It has the same search box, add row and set boxes, with sets listed under **Occurrence Quantities**, **Type Quantities** and **Inherited Type Quantities**. At its foot are three controls:
+
+- a drop-down for the rule set, such as *IFC4 Base Quantities - Blender* (measured from the Blender mesh) or *IFC4 Base Quantities - IfcOpenShell* (measured from the IFC geometry),
+- a round toggle, **Fallback To Other Calculators**, which tries the other calculator when the chosen one can't measure something,
+- **Perform Quantity Take-off**, which measures the selected elements.
+
+[Chapter 31](../part-6-analysis/31-quantity-takeoff.md) covers these in depth.
 
 ## Common problems
 
@@ -177,7 +262,7 @@ Now fix the first wall. Select `EW-340.003`, remove its hand-built `KMU_Handover
 
 ## Checkpoint
 
-[`22-psets.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/22-psets.ifc): everything from Chapter 21 plus standard property sets on every wall, slab, column, beam, door and window type; the REI 120 override on `EW-340.003`; and and `KMU_Handover`, from the template, on two walls. The template file is [`project/templates/kmu-psets.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/templates/kmu-psets.ifc).
+[`22-psets.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/22-psets.ifc): everything from Chapter 21 plus standard property sets on every wall, slab, column, beam, door and window type; the REI 120 override on `EW-340.003`; and `KMU_Handover`, from the template, on two walls. The template file is [`project/templates/kmu-psets.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/templates/kmu-psets.ifc).
 
 ## Next
 

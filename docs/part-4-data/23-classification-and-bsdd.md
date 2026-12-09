@@ -118,6 +118,49 @@ The first time you add a code, Bonsai also adds the dictionary to the project as
 !!! tip "Search terms are in the dictionary's language"
     The bSDD searches names as published. This dictionary is in German, so `Büro` finds offices and `office` finds nothing. Type the umlaut: `Buero` finds nothing either.
 
+## Add properties from the bSDD
+
+Dictionaries in the bSDD can define properties as well as codes. Bonsai can fetch them into property sets. The reference project doesn't need any, but here is how it works.
+
+1. Select the element. In its **Property Sets** drop-down, choose a *bSDD:* dictionary, or **All Data Dictionaries** to search every ticked one.
+2. A second drop-down appears in place of **+**. Choose how to find properties:
+    - **By Class** lists the dictionary's property groups. If the selected elements already have bSDD classification references, their classes are listed too. The **filter** icon limits the groups to those linked to the element's IFC class, and the **refresh** icon (**Import bSDD Classes**) fetches the list. Click a class to see its properties.
+    - **By Keyword** searches the dictionary's properties by name. Type a word and click the **magnifying glass**.
+3. Each property in the list shows its name, its property set if it has one, a **globe** to open its definition and a tick box. Tick the ones you want. Each ticked property then gets a field below the list, a drop-down if the bSDD gives allowed values. Fill them in.
+4. Click **Add bSDD Properties**. Bonsai adds the values to the property sets the bSDD names, creating each set if the element doesn't have it yet.
+
+## The classification panels in full
+
+### Classifications (project setup)
+
+*Project Overview › Project Setup › Classifications* manages the classification systems in the project. Its **Source** drop-down chooses where a new system comes from, and the rows below it change to match:
+
+| Source | Controls |
+| --- | --- |
+| **IFC File** | A drop-down of the systems in the loaded library file, the **import** icon (**Load Classification Library**) to load a different file, and **+** to add the chosen system to the project. With no library loaded, the row reads **No Active Classification Library** and only the import icon is offered |
+| **Manual Entry** | **Add Classification** opens the empty attributes (in IFC4: **Source**, **Edition**, **EditionDate**, **Name**, **Description**, **Location** and **ReferenceTokens**); **Save** adds the system |
+| **All Active bSDDs**, or one ticked dictionary | **Add Classification From bSDD** adds the dictionary, or every ticked dictionary, as a classification system. A dictionary already in the project is skipped |
+
+The bSDD choices only appear once you've ticked dictionaries in the bSDD panel. Below the source rows, each system in the project has a **pencil** to edit its attributes, with **Save changes** and a cross, and an **X** to remove it.
+
+### Classification References (on an element)
+
+*Object Metadata › Classification References* has the same **Source** drop-down, and each source gives a different way to add a reference:
+
+| Source | Controls |
+| --- | --- |
+| **IFC File** | **Active Classification Library:** and the library's name, with a **pencil** to browse it. While browsing: the **back** icon goes up a level, **+** (**Add Classification Reference**) adds the highlighted code to the selected elements, and the cross closes the browser. In the list, a **triangle** beside a code opens the level below |
+| **Manual Entry** | A drop-down of the project's systems and **Add Reference**, which opens the empty reference attributes (in IFC4: **Location**, **Identification**, **Name**, **Description** and **Sort**); **Save** adds it. Use this for a code from a system you only have on paper |
+| A bSDD choice | A search box, the **filter** icon, the **magnifying glass**, a results list (**No Search Results** until you search) with a **globe** on each result, and **Add Classification Reference** |
+
+Below, each reference on the element is listed with its system, its code (**No Identification** if it has none) and its name. A **globe** opens the reference's **Location**, if it has one. The **pencil** edits it, including which **Classification System Name** it belongs to. The **X** removes it. An element with no references reads **No References**.
+
+The same reference panels appear for other things IFC lets you classify: **Material Classifications** under *Materials* while a material is being edited, **Cost Item Classifications** under *Cost Schedules*, and **Zone Classifications** under *Zones*.
+
+### buildingSMART Data Dictionary
+
+*Project Overview › Project Setup › buildingSMART Data Dictionary* starts with one button, **Load bSDD Dictionaries**. Once loaded, the button gains a refresh icon, and the panel lists every published dictionary as *name (owner) vVersion*. Dictionaries the bSDD no longer marks as active show their status and a warning icon. The tick box at the right of each row makes it active, so Bonsai uses it in the classification and property panels. Click a row to see its **Language** and **Version**, and **Open bSDD In Browser** to read it online.
+
 ## Common problems
 
 **The Classification References panel says *No Active Classification Library*.**

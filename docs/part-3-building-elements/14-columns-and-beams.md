@@ -50,14 +50,14 @@ Where a beam meets a column, or a column meets a slab, the same block of concret
 
 ## Make the profiles
 
-If you're starting here, open [`14-roofs.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/14-roofs.ifc).
+If you're starting here, open [`13-slabs.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/13-slabs.ifc).
 
 1. In *Geometry and Materials › Profiles*, click the **load** icon. The list shows the project's named profiles: *500x600*, which came with the C1 column type.
 2. Click **500x600**, then the **duplicate** icon above the list. A copy called *500x600_copy* appears.
 3. Click the copy, then the **edit** icon (pencil). Set **ProfileName** to `RC 300x300`, **XDim** to `0.3` and **YDim** to `0.3`, and save.
 4. Repeat to make `RC 300x500`: **XDim** `0.3` (the width), **YDim** `0.5` (the depth).
 
-![Screenshot 15-01 · The Profiles panel with the three named profiles](images/15-01-profiles-panel.png){ width="612" }
+![Screenshot 14-01 · The Profiles panel with the three named profiles](images/14-01-profiles-panel.png){ width="612" }
 
 ### The Profiles panel in full
 
@@ -118,7 +118,7 @@ The columns go at grid intersections B/02 and B/03.
 3. Under **Material Profiles**, click the **edit** icon on the single profile. Set **Material** to *Reinforced concrete* and **Profile** to *RC 300x300*, and name it `RC 300x300`.
 4. Click **Save Changes**, then the **tick** at the top of the panel.
 
-![Screenshot 15-02 · Editing CO-300's material profile](images/15-02-column-profile.png){ width="612" }
+![Screenshot 14-02 · Editing CO-300's material profile](images/14-02-column-profile.png){ width="612" }
 
 Both columns become 300 × 300 mm, because they share the type.
 
@@ -142,13 +142,13 @@ Then give BE-300x500 its profile, as you did for the column: name `BE-300x500`, 
 
 Press ++alt+h++ over the Viewport to show the rest of the building.
 
-![Screenshot 15-04 · The shop floor's frame, with the south and west walls hidden](images/15-04-shop-floor-frame.png){ width="650" }
+![Screenshot 14-04 · The shop floor's frame, with the south and west walls hidden](images/14-04-shop-floor-frame.png){ width="650" }
 
 ## Column Edit Tools
 
 With a column selected and the **Column Tool** active, the sidebar shows **Column Edit Tools**:
 
-![Screenshot 15-03 · Column Edit Tools](images/15-03-column-edit-tools.png){ width="365" }
+![Screenshot 14-03 · Column Edit Tools](images/14-03-column-edit-tools.png){ width="365" }
 
 | Tool | Shortcut | What it does |
 | --- | --- | --- |
@@ -186,7 +186,7 @@ The steel libraries that come with Bonsai (*IFC4 EU Steel*, *IFC4 US Steel* and 
 
 ## Checkpoint
 
-[`15-structure.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/15-structure.ifc): everything from Chapter 14 plus named profiles RC 300x300 and RC 300x500, column type CO-300 with columns at B/02 and B/03 (±0.000 to +3.280), and beam type BE-300x500 with one beam along grid B (+3.280 to +3.780).
+[`14-structure.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/14-structure.ifc): everything from Chapter 13 plus named profiles RC 300x300 and RC 300x500, column type CO-300 with columns at B/02 and B/03 (±0.000 to +3.280), and beam type BE-300x500 with one beam along grid B (+3.280 to +3.780).
 
 ## Next
 

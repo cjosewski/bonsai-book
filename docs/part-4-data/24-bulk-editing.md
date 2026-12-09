@@ -105,11 +105,88 @@ Bonsai reports *12 elements changed*. Where a wall already had `KMU_Handover`, t
 !!! warning "Don't bulk-edit type data on occurrences"
     If you use the bulk editor to set `Pset_WallCommon.FireRating` on twelve walls, you create twelve occurrence overrides. They'll silently keep the old value when someone later changes the type. Change type data on the type.
 
-The other two sub-panels work the same way: **Bulk Rename Properties** renames a property in a set across the selection, and **Bulk Remove Psets** removes a whole set from it.
+The other two sub-panels are described [below](#the-bulk-property-editor-in-full).
 
 ## Select Similar
 
 For a quick selection without building a search, select one element and open *Grouping and Filtering › Select Similar*. Choose a key, such as one of its attributes (its **Name**, say) or any property it has, and click the **arrow** to select everything that shares that value.
+
+## The Grouping and Filtering panels in full
+
+The *Grouping and Filtering* tab of *Project Overview* holds four panels for finding elements.
+
+### Search
+
+The top row counts the searches saved in the model (*N Saved Searches*) and has these icons:
+
+| Icon | What it does |
+| --- | --- |
+| First icon (**Select Entity by Guid**) | Selects the element whose GlobalId is on the clipboard |
+| Import (**Load Search**) | Loads a saved search back into the panel. Only shown when there are saved searches |
+| Export (**Save Search**) | Saves the current search as an IFC group. The query goes in the group's description, and the elements it finds are assigned to the group |
+| Minus (**Remove Search**) | Deletes a saved search |
+
+Below that are **Add Search Group** and the **funnel** (**Edit Filter Query**), which shows the whole search as selector text that you can edit.
+
+Each search group is a box. Its drop-down picks the kind of filter that **Add Filter** adds, and its **X** removes the group. The kinds are:
+
+| Filter | Row | Example |
+| --- | --- | --- |
+| **Class** | A class name | `IfcWall` |
+| **Attribute** | An attribute name and a value | `Name`, `EW-340.003` |
+| **Property** | A property set, a property, a comparison and a value | `Pset_WallCommon`, `FireRating`, *equal to*, `REI 120` |
+| **Material** | A material name | `Reinforced concrete` |
+| **Classification** | A classification code or name | `EF_25_10` |
+| **Location** | A spatial element | `Level 1` |
+| **Type** | A type name | `EW-340` |
+| **Group** | An `IfcGroup` name | A saved search's group |
+| **Parent** | The name of a parent element, such as the building or an assembly | The building's name |
+| **Query** | A special query, a comparison and a value | `types.count`, *equal to*, `0` finds types with no occurrences |
+| **GlobalId** | One or more GlobalIds. The **eyedropper** fills in the selected elements' GlobalIds | `2W83_qKWvEGgeo5v66dTxG` |
+
+The comparisons are *equal to*, *not equal to*, *greater than or equal to*, *lesser than or equal to*, *greater than*, *less than*, *contains* and *does not contain*. Every row has a **magnifying glass** that suggests values found in the model, and an **X** to remove the filter. **Search** runs the whole search.
+
+!!! note "Chained filters"
+    Bonsai's add-on preferences have an option, *NEW Filter mode: Enable chained filters with set operations*. With it on, there's a single chain of filters instead of groups. Each filter after the first gets a button that cycles between **Add** (union), **Subtract** (difference) and **Filter** (intersection). This book uses the default groups.
+
+### Filter Selection
+
+Two buttons narrow an existing selection. **Filter by Class** lists the IFC classes in the selection, with a count each; **Filter by Container** lists their storeys (and *None*). Untick a row to deselect those elements, and tick it again to reselect them. **Select All** and **Deselect All** tick or untick every row.
+
+### Colour By Property
+
+The top row counts the colour schemes saved in the model. The **import** icon loads one and the **export** icon (**Save Colourscheme**) saves the current one as an IFC group.
+
+| Control | What it does |
+| --- | --- |
+| **Colour By** | The key: an attribute, or a property of the active element. `/.*Common/."Name"` matches any `…Common` set, and `/.*BaseQuantities/."Name"` any base quantity set. **Custom Query** shows a **Query** box for your own key |
+| **Palette** | *Default* and *Paired* for categories; *Rocket*, *Mako* (sequential), *CoolWarm* and *Spectral* (diverging) for numbers |
+| **Min Value** / **Max Value** | For number palettes: *Automatic* uses the lowest and highest values found; *Manual* shows a box for your own |
+| **Colour by Property** | Colours every visible element |
+| **Reset Colours** | Puts the normal colours back |
+| Shaded sphere (**Flat Colours**) | Switches the Viewport to flat shading, so the colours read clearly |
+| Arrow (**Select by Property**) | Selects every element with the value highlighted in the list |
+
+The list shows each value, its element count and its colour swatch.
+
+### Select Similar
+
+A drop-down of keys taken from the active element: its attributes and every property it has. The **arrow** selects every element with the same value for that key. With nothing selected, the panel reads **No Active Element**.
+
+## The Bulk Property Editor in full
+
+*Object Information › Misc › Bulk Property Editor* has three sub-panels. Each starts with **Add Property to Edit**, which adds a row; each row has an **X** to remove it, and the cross beside the apply button clears every row.
+
+| Sub-panel | Row | Apply button | Works on |
+| --- | --- | --- | --- |
+| **Bulk Add / Edit Custom Properties** | Property set, property, value, measure type, and *IfcPropertySingleValue* or *IfcPropertyEnumeratedValue* | **Apply Changes** | The selected elements |
+| **Bulk Rename Properties** | Property set, current property name, new property name | **Rename Parameters** | Every element in the model, selected or not |
+| **Bulk Remove Psets** | Property set name | **Apply Changes** | The selected elements |
+
+For an enumerated property, **Add Enum** adds a choice below the row, with a tick box to mark which choices are the value.
+
+!!! warning "Rename works on the whole model"
+    **Rename Parameters** ignores the selection. It renames the property in every element's set of that name, occurrences only: property sets on types aren't touched.
 
 ## Common problems
 

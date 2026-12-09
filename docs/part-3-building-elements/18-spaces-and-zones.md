@@ -29,7 +29,7 @@ Bonsai's space tool needs a space type to work with.
 
 ## Generate the spaces
 
-If you're starting here, open [`18-coverings.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/18-coverings.ifc).
+If you're starting here, open [`17-coverings.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/17-coverings.ifc).
 
 Bonsai can find a room's outline from the walls around it, the same way it found the floor finish in [Chapter 17](17-coverings-and-finishes.md). It cuts through the walls at **RL** above the default container and takes the closed area around the 3D cursor.
 
@@ -38,7 +38,7 @@ Bonsai can find a room's outline from the walls around it, the same way it found
 3. Place the 3D cursor inside the ground floor: ++shift+++right-click on the floor in a top view, or type **Location** in the sidebar's **View** tab (for example x 9, y 3).
 4. With nothing selected, press ++shift+g++ (**Generate**).
 
-![Screenshot 19-01 · The Multi Object Tool set to IfcSpaceType, with Generate](images/19-01-generate-space.png){ width="365" }
+![Screenshot 18-01 · The Multi Object Tool set to IfcSpaceType, with Generate](images/18-01-generate-space.png){ width="365" }
 
 Bonsai adds a space aggregated under the Ground Floor, following the inside faces of the walls: 17.32 m × 11.32 m. Repeat for Level 1 and Level 2, setting the default container and moving the cursor into that storey each time.
 
@@ -97,7 +97,7 @@ The building has two tenancies: the shop on the ground floor and the offices abo
 4. Select space 0.01, highlight **Shop tenancy**, and click the **assign** icon (filled diamond).
 5. Select spaces 1.01 and 2.01, highlight **Office tenancy**, and click **assign**.
 
-![Screenshot 19-02 · The Zones panel with the two tenancies](images/19-02-zones-panel.png){ width="612" }
+![Screenshot 18-02 · The Zones panel with the two tenancies](images/18-02-zones-panel.png){ width="612" }
 
 ### The Zones panel in full
 
@@ -129,7 +129,7 @@ Under **Zones**, **Zone Property Sets** and **Zone Classifications** give the hi
 
 ## Checkpoint
 
-[`19-spaces.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/19-spaces.ifc): everything from Chapter 18 plus space type SP01, spaces 0.01 *Shop*, 1.01 *Office* and 2.01 *Office* with base quantities, and zones *Shop tenancy* and *Office tenancy*. Running the take-off once with nothing selected also gave the other elements base quantity sets, which Part 4 uses.
+[`18-spaces.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/18-spaces.ifc): everything from Chapter 17 plus space type SP01, spaces 0.01 *Shop*, 1.01 *Office* and 2.01 *Office* with base quantities, and zones *Shop tenancy* and *Office tenancy*. Running the take-off once with nothing selected also gave the other elements base quantity sets, which Part 4 uses.
 
 ## Next
 

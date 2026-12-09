@@ -73,7 +73,7 @@ The file was generated with a short IfcTester script, [`project/ids/make_ids.py`
 If you're starting here, open [`24-bulk.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/24-bulk.ifc), and download the IDS file.
 
 1. Open the **Quality and Coordination** tab, then *Quality Control › IFC Tester*.
-2. Leave **Load from Memory** ticked, so IfcTester checks the model as it is in Bonsai, unsaved changes included.
+2. Tick **Load from Memory**, so IfcTester checks the model as it is in Bonsai, unsaved changes included. While it's unticked, an **IFC File(s)** row asks for a file on disk instead.
 3. Tick **Flag Failed Entities**. Leave the report options unticked for now.
 4. Next to **IDS File(s)**, click the **folder** icon and choose `kmu-requirements.ids`.
 5. Click **Execute IfcTester**.
@@ -111,10 +111,37 @@ All five specifications pass. If you'd left the measure type at its default, the
 
 For anything you'll share, tick **Generate HTML report** before you run. IfcTester writes a self-contained web page listing every specification, requirement and failing element, and opens it in your browser. **Generate ODS report** writes the same as a spreadsheet.
 
-**Export BCF**, below the results, saves the failures as BCF issues, the standard format for model coordination comments. A colleague can open them in their own software, each one linked to the failing element. [Chapter 40](../part-7-coordination/40-bcf.md) covers BCF in detail.
+**Export BCF**, below the results, saves the failures as BCF issues, the standard format for model coordination comments. A colleague can open them in their own software, each one linked to the failing element. [Chapter 37](../part-7-coordination/37-federation.md) covers BCF in detail.
 
 !!! note "Writing IDS files"
     **Start IfcTester Webapp** launches IfcTester's own editor in your browser, where you can write and edit IDS files with forms instead of XML. It's not covered in this edition. Free IDS editors from other vendors also exist, and the format is the same whichever you use.
+
+## The IFC Tester panel in full
+
+*Quality and Coordination › Quality Control › IFC Tester*:
+
+| Control | What it does |
+| --- | --- |
+| **Load from Memory** | Tests the open model. Only shown while a model is open |
+| **Generate HTML report** | Writes a web page report and opens it in your browser |
+| **Generate ODS report** | Writes the report as an OpenDocument spreadsheet |
+| **Flag Failed Entities** | Colours failing elements in the Viewport when you look at a requirement, and adds a colour button to the results |
+| **Hide skipped Specifications** | Hides specifications that matched nothing from the results |
+| **IFC File(s)** | The files to test, when **Load from Memory** is off. The **folder** icon can pick several at once |
+| **IDS File(s)** | The IDS files to run. The **folder** icon can pick several from one folder; the row then reads *N Files Selected* |
+| **Execute IfcTester** | Runs the tests |
+| **Start IfcTester Webapp** | Starts IfcTester's IDS editor on this computer. While it runs, the panel shows its ports, a **Stop** button and a **globe** to open it in your browser |
+
+After a run, the results appear below:
+
+- **The specification list.** Each row has a tick or a cross, the specification's name and its description. Click one to show its details.
+- **Passed: N/M (P%)**, the checks passed out of all the checks run.
+- **Instructions**, if the IDS gives any for the specification.
+- **Requirements (N)**, one row each with a tick or a cross. A failing requirement has two buttons: the **list** icon (**Select Specification**) shows its failed entities, and the **arrow** (**Select Failed Entities**) selects them. With **Flag Failed Entities** on, the list icon also colours the failures red and turns on X-ray. The **colour** icon beside the heading (**Color Failed Entities**) colours red the elements that fail every requirement, and yellow those that fail some.
+- **Failed entities [N]**, with each element's class and name, the reason it failed and an **arrow** to select it. Instructions written for that requirement appear above it.
+- **Export BCF**, which saves the failures as a BCF file.
+
+Flagging changes the Viewport's colour mode to *Object*. Set **Color** back in the Viewport's shading pop-over when you're done.
 
 ## Common problems
 

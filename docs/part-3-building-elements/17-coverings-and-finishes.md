@@ -35,7 +35,7 @@ The storey elevations in this book are the tops of the *structural* slabs. Floor
 
 ## Make the covering types
 
-If you're starting here, open [`17-stair.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/17-stair.ifc).
+If you're starting here, open [`16-stair.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/16-stair.ifc).
 
 1. Add these materials in *Geometry and Materials › Materials*: `Cement screed` (category `concrete`), `Ceramic tiles`, `EPS insulation` (category `plastic`), `Bituminous membrane` and `Gravel` (category `stone`).
 2. Click the **Covering Tool** in the toolbar, and launch the Type Manager.
@@ -74,7 +74,7 @@ The floor finish should cover the inside of the building, up to the inner face o
 2. Select the four ground-floor walls.
 3. With the **Covering Tool** active and **FL-80** selected, click **Add Flooring From Walls** in the sidebar.
 
-![Screenshot 18-01 · The Covering Tool, with Add Flooring From Walls highlighted](images/18-01-covering-tool.png){ width="365" }
+![Screenshot 17-01 · The Covering Tool, with Add Flooring From Walls highlighted](images/17-01-covering-tool.png){ width="365" }
 
 Bonsai finds the area enclosed by the selected walls and fills it with a flooring covering, 0.34 m in from the grid on every side. It looks for the walls at a height of **RL** (1 m by default) above the default container, so the cut passes through the walls, not the slab.
 
@@ -106,7 +106,7 @@ The build-up runs from +10.400 to +10.660, on top of the roof slab.
 
 Set the default container back to **Ground Floor**.
 
-![Screenshot 18-02 · Floor finish and roof build-up, with the south walls hidden](images/18-02-finishes-cutaway.png){ width="735" }
+![Screenshot 17-02 · Floor finish and roof build-up, with the south walls hidden](images/17-02-finishes-cutaway.png){ width="735" }
 
 !!! note "This roof is simplified"
     A real flat roof also has a vapour control layer, falls to drain the water, upstands at the edges, and outlets. Those are details for the construction drawings, and some (falls in particular) are better shown in 2D than modelled. Part 5 covers drawings.
@@ -128,7 +128,7 @@ Set the default container back to **Ground Floor**.
 
 ## Checkpoint
 
-[`18-coverings.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/18-coverings.ifc): everything from Chapter 17 plus covering types FL-80 (screed and tiles, 80 mm) and RF-260 (roof build-up, 260 mm), a floor finish on each of the three storeys (with the stairwell cut out on Level 1), and the roof build-up.
+[`17-coverings.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/17-coverings.ifc): everything from Chapter 16 plus covering types FL-80 (screed and tiles, 80 mm) and RF-260 (roof build-up, 260 mm), a floor finish on each of the three storeys (with the stairwell cut out on Level 1), and the roof build-up.
 
 ## Next
 

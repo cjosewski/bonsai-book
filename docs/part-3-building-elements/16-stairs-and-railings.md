@@ -32,7 +32,7 @@ From these it works out the **Number of Risers**, the **Tread Rise** and the tot
 
 ## Make the stair type
 
-If you're starting here, open [`16-openings.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/16-openings.ifc).
+If you're starting here, open [`15-openings.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/15-openings.ifc).
 
 1. Click the **Stair Flight Tool** in the toolbar.
 2. Launch the Type Manager and click **Create New IfcStairFlightType**.
@@ -55,7 +55,7 @@ The flight's origin is at its bottom corner, and it runs along its own X axis. R
 3. Check the results at the bottom of the panel: **Number of Risers** 23, **Tread Rise** 0.174 m, **Length** 6.44 m.
 4. Click **Finish Editing**.
 
-![Screenshot 17-01 · ST01's parameters, with the calculated risers and length](images/17-01-stair-parameters.png){ width="612" }
+![Screenshot 16-01 · ST01's parameters, with the calculated risers and length](images/16-01-stair-parameters.png){ width="612" }
 
 The flight now runs from x = 17.6 m down to x ≈ 11.1 m, with its top tread at +4.000.
 
@@ -142,7 +142,7 @@ The settings depend on **Railing Type**:
 | **Support Spacing** | | ✓ | Default 1.0 m |
 | **Terminal Type** | | ✓ | How the rail ends: **180** (returned back on itself), **TO_WALL**, **TO_FLOOR**, **TO_END_POST**, **TO_END_POST_AND_FLOOR** or **NONE** |
 
-![Screenshot 17-02 · The stair seen through the stairwell, with the railing on Level 1 (north walls hidden)](images/17-02-stair-and-stairwell.png){ width="705" }
+![Screenshot 16-02 · The stair seen through the stairwell, with the railing on Level 1 (north walls hidden)](images/16-02-stair-and-stairwell.png){ width="705" }
 
 !!! tip "Handrails on the flight"
     The railing tool can also run along a stair: draw its path along the flight, and use the **Wall Mounted Handrail** type for the wall side. This edition doesn't cover it yet.
@@ -177,7 +177,7 @@ A ramp with landings is built like a stair with landings: several flights and `L
 
 ## Checkpoint
 
-[`17-stair.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/17-stair.ifc): everything from Chapter 16 plus stair flight ST01 (23 risers of 174 mm, 280 mm going, 1.2 m wide) from the ground floor to Level 1, a stairwell opening in the Level 1 slab, and railing RL01 along its edge.
+[`16-stair.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/16-stair.ifc): everything from Chapter 15 plus stair flight ST01 (23 risers of 174 mm, 280 mm going, 1.2 m wide) from the ground floor to Level 1, a stairwell opening in the Level 1 slab, and railing RL01 along its edge.
 
 The stair from Level 1 to Level 2 is left for you to add the same way: its height is 3.2 m.
 

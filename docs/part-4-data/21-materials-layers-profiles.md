@@ -51,6 +51,32 @@ If you're starting here, open [`20-types.ifc`](https://github.com/cjosewski/bons
 
 The colours are a matter of taste. Many offices have a standard palette, so drawings from different projects look alike. Use yours.
 
+### The Styles panel in full
+
+Collapsed, the panel lists how many styles of each kind the project has, with a load icon on each: **IfcSurfaceStyle** for surfaces, plus **IfcCurveStyle**, **IfcFillAreaStyle** and **IfcTextStyle**, which drawings use (Part 5). Loaded, it shows the list and a row of buttons for the highlighted style:
+
+| Button | What it does |
+| --- | --- |
+| **+** | Starts a new style: a **Name**, for surface styles a **Class** and **Colour**, then **Save New Style** |
+| Duplicate | Copies the style |
+| Arrow (**Select By Style**) | Selects every element that uses it |
+| Brush (**Assign Style To Selected**) | Gives the style to the selected elements' shapes directly. Usually it's better to give it to a material, as below |
+| UV (**Save UV To Style**) | Stores the active object's texture coordinates with the style's texture |
+| Pencil | Edits the style |
+| **X** | Deletes it |
+
+A surface style is made of up to six parts, each added and edited with its own button:
+
+| Part | What it holds |
+| --- | --- |
+| **Shade** | A colour and transparency. Every viewer understands it, so give every style one |
+| **Render** | Colour, transparency and how light reflects, for rendering |
+| **Texture** | Image textures |
+| **Lighting** and **Refract** | Lighting and refraction values for specialist software |
+| **External** | A link to a material in a `.blend` file, for rendering in Blender ([Chapter 46](../part-8-extending/46-visualization-in-cycles.md)) |
+
+The drop-down with a refresh button at the top chooses which part the Viewport shows (**Shading** or **External**) and updates the selected elements, or every style with ++shift++-click. When a style has both, two more buttons appear: one makes a **Shade** from the external material's colour, and one switches all styles between *Flat* (the IFC colour) and *Pretty* (the external material).
+
 ## Assign the styles to the materials
 
 1. In *Geometry and Materials › Materials*, click the **load** icon to show the materials, grouped by category. Expand the categories.
@@ -99,6 +125,52 @@ The reference project uses these typical design values:
 
 !!! note "Units"
     The values above are in SI units. The reference project has no mass unit, because [Chapter 7](../part-2-project-setup/07-schemas-units-templates.md) left **Mass Unit** at *None*. If another program misreads the densities, add kilograms in *Project Overview › Geometry › Units*.
+
+## The Object Materials panel in full
+
+[Chapter 5](../part-1-foundations/05-exploring-a-model.md) showed how to read *Properties › Geometry and Materials › Object Materials*, and Part 3 used it to build layer and profile sets. This section lists every state and button the panel has.
+
+**When nothing is assigned.** The panel shows two drop-downs and a **+**:
+
+- The first chooses the kind of assignment: **IfcMaterial**, **IfcMaterialConstituentSet**, **IfcMaterialLayerSet**, **IfcMaterialProfileSet** or **IfcMaterialList**. An IFC2X3 project offers only **IfcMaterial**, **IfcMaterialLayerSet** and **IfcMaterialList**.
+- The second chooses the material or set to assign.
+- **+** (**Assign Material**) assigns it to the selected elements.
+
+If the project has no materials yet, the panel reads **No Materials Available**, and its **+** adds a new material.
+
+**When the material comes from the type.** A row with a chain icon reads **Inherited Material:** and the name of the type's material. If the occurrence has a material of its own that replaces the type's, the row reads **Inherited Material Is Occurrence Overridden** instead.
+
+**When a material is assigned.** The first row names the IFC class of the assignment, such as *IfcMaterialLayerSetUsage*. Its buttons are:
+
+| Button | What it does |
+| --- | --- |
+| Magnifier | Finds the material or set in the *Materials* panel |
+| Pencil | Starts editing the assignment |
+| **X** (**Unassign Material**) | Removes the material from the element |
+
+For a single material, the panel shows only its name. Click the name to select every element made of it. While you edit, the name becomes a drop-down, so you can swap the material.
+
+**While editing a set.** The tick saves the changes and the cross discards them. The panel then shows, from top to bottom:
+
+1. The set's attributes (**LayerSetName**, **Description** and so on) and, for a set *usage*, the usage attributes, such as **OffsetFromReferenceLine** for a layer set or **CardinalPoint** for a profile set.
+2. For layer sets on walls and slabs, a **BBIM_MaterialLayer Pset** box. Tick **Use Custom Offset** to place the layers from a named reference instead of the raw offset. Then choose the **Reference** (**EXTERIOR**, **CENTER** or **INTERIOR** for walls; **TOP**, **MIDDLE** or **BOTTOM** for slabs) and type the **Custom Offset** from it.
+3. A heading (**Material Layers**, **Material Profiles**, **Material Constituents** or **Material List Items**) over a box with the items. Its top row has a material drop-down and **+** to add an item. For a profile set there's also a profile drop-down. If the project has no profiles, the row reads **No Profiles Available**, and its **+** adds one.
+4. Grey **Interior** and **Exterior** labels for a wall, or **Top** and **Bottom** for a slab, above and below the layers. They show which side is which.
+
+Each item row has these buttons:
+
+| Button | What it does |
+| --- | --- |
+| Up and down arrows | Move the item one place up or down in the set |
+| Magnifier (profile sets) | Finds the item's profile in the *Profiles* panel |
+| Italic *I* (profile sets) | Edits the profile's own attributes, such as its dimensions |
+| Pencil | Edits the item: its attributes (for a layer, **LayerThickness**, **Name** and the rest), its **Material** and, for a profile set, its **Profile**. **Save Changes** keeps them |
+| Duplicate (layer sets) | Copies the layer, with its material and thickness |
+| **X** | Removes the item from the set |
+
+An *IfcMaterialList* has no pencil: its items are only materials, so you add, reorder and remove them.
+
+Edits to a set change every element that uses it. Elements whose set comes from a type change with the type.
 
 ## Properties on layers and profiles
 

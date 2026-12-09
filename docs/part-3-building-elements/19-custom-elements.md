@@ -27,7 +27,7 @@ Tessellated shapes are exact copies of your mesh, faces and all. That's fine for
 
 ## Add the shop counter
 
-If you're starting here, open [`19-spaces.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/19-spaces.ifc).
+If you're starting here, open [`18-spaces.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/18-spaces.ifc).
 
 1. Check that the default container is **Ground Floor**.
 2. Switch to the **Select Box** tool (top of the toolbar), so ++shift+a++ isn't taken over by a Bonsai tool. Then choose **Add › Mesh › Cube**.
@@ -39,7 +39,7 @@ If you're starting here, open [`19-spaces.ifc`](https://github.com/cjosewski/bon
 
 The Outliner shows **IfcFurniture/Shop counter**, contained in the Ground Floor, with a tessellated body.
 
-![Screenshot 20-01 · The shop counter on the ground floor, with the south wall hidden](images/20-01-shop-counter.png){ width="785" }
+![Screenshot 19-01 · The shop counter on the ground floor, with the south wall hidden](images/19-01-shop-counter.png){ width="785" }
 
 !!! warning "Apply the scale before you assign the class"
     Bonsai writes the mesh as it is in the object's own coordinates. Scale left on the object isn't part of the IFC shape, so other software would see a 1 m cube. Apply it first with ++ctrl+a++ › **Scale**. If you forgot, apply it now and then update the representation in *Geometry and Materials › Representations* with the refresh icon on the **Body** row.
@@ -121,7 +121,7 @@ Don't use a proxy for something that has a class you just haven't found yet. Cou
 
 ## Checkpoint
 
-[`20-custom-elements.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/20-custom-elements.ifc): everything from Chapter 19 plus the shop counter, an `IfcFurniture` (`USERDEFINED`, `COUNTER`) on the ground floor.
+[`19-custom-elements.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/19-custom-elements.ifc): everything from Chapter 18 plus the shop counter, an `IfcFurniture` (`USERDEFINED`, `COUNTER`) on the ground floor.
 
 That completes the building's elements for this edition: walls, slabs, columns and beams, doors and windows, a stair and railing, finishes, spaces and zones, and a piece of furniture. Part 4 puts data on them.
 

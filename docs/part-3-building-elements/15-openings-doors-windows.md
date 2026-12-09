@@ -25,7 +25,7 @@ The doors and windows in the demo library (DT01, WT01) aren't parametric. They'r
 
 ## Make the door type
 
-If you're starting here, open [`15-structure.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/15-structure.ifc).
+If you're starting here, open [`14-structure.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/14-structure.ifc).
 
 1. Click the **Door Tool** in the Viewport toolbar.
 2. In the sidebar's **Tool** tab, click **Launch Type Manager**.
@@ -87,7 +87,7 @@ Bonsai adds the door with its corner at the point you clicked. It adds an openin
 3. Set **Door Operation Type** to `DOUBLE_DOOR_SINGLE_SWING`, **Overall Width** to `1.8` m and **Overall Height** to `2.3` m.
 4. Click **Finish Editing**.
 
-![Screenshot 16-02 · D01's door parameters](images/16-02-door-parameters.png){ width="612" }
+![Screenshot 15-02 · D01's door parameters](images/15-02-door-parameters.png){ width="612" }
 
 The door and its opening grow together. The other parameters (lining, casing, threshold, panel) set the frame details, and appear in drawings at larger scales.
 
@@ -169,7 +169,7 @@ For each storey:
 
 After the first W01 and the first W02, edit their parameters. The rest follow, because they're occurrences of the same types.
 
-![Screenshot 16-03 · The south facade with its door and windows](images/16-03-south-facade.png){ width="625" }
+![Screenshot 15-03 · The south facade with its door and windows](images/15-03-south-facade.png){ width="625" }
 
 ## Door and Window Edit Tools
 
@@ -210,7 +210,7 @@ The other tools, such as Align and Aggregation, work as for walls.
 
 ## Checkpoint
 
-[`16-openings.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/16-openings.ifc): everything from Chapter 15 plus parametric types D01 (1.8 m × 2.3 m double door), W01 (2.4 m × 2.4 m) and W02 (1.5 m × 1.5 m), with the shop door and two shop windows on the ground floor and three office windows on each of Levels 1 and 2. Each has its own opening in the south wall.
+[`15-openings.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/15-openings.ifc): everything from Chapter 14 plus parametric types D01 (1.8 m × 2.3 m double door), W01 (2.4 m × 2.4 m) and W02 (1.5 m × 1.5 m), with the shop door and two shop windows on the ground floor and three office windows on each of Levels 1 and 2. Each has its own opening in the south wall.
 
 ## Next
 
