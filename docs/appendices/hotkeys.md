@@ -12,19 +12,22 @@ Bonsai replaces these Blender hotkeys so the IFC data stays in step. Prefer them
 | --- | --- |
 | ++ctrl+n++ | New IFC Project menu |
 | ++ctrl+s++ | Save IFC Project (also saves the `.blend` if one was saved before) |
-| ++g++ | IFC Move (in the 3D Viewport; runs Bonsai's move macro) |
+| ++g++ | IFC Move (also picks up every part of an assembly) |
 | ++shift+d++ | IFC Duplicate |
 | ++alt+d++ | IFC Duplicate Linked |
-| ++ctrl+shift+d++ | Duplicate IFC Aggregate |
+| ++ctrl+shift+d++ | IFC Duplicate and Move Linked Aggregate |
 | ++ctrl+j++ | IFC Join |
 | ++ctrl+v++ | IFC Paste |
-| ++m++ | IFC Move |
-| ++tab++ | IFC edit mode |
+| ++tab++ | Next IFC interaction mode: Object, Item, Edit. In Edit Mode, saves and returns to Object Mode |
+| ++space++ | IFC Direct Profile Edit (enter or leave profile and axis editing) |
+| ++esc++ | Leave Item or Edit Mode without saving, hide openings, cancel a parametric edit |
 | ++x++ | IFC Delete |
 | ++shift+x++ | IFC Delete (global) |
 | ++delete++ | IFC Delete without confirmation |
 | ++shift+delete++ | IFC Delete without confirmation (global) |
 | ++p++ | IFC Separate (in mesh edit mode) |
+| ++x++ / ++delete++ over the Outliner | IFC Delete |
+| ++ctrl+v++ over the Outliner | IFC Paste |
 | ++ctrl+tab++ | Switch between the last two Properties tabs (pointer over Properties) |
 
 Individual tools, such as the Wall tool and the Annotation tool, have more hotkeys. They're shown in the Status Bar while the tool is active.

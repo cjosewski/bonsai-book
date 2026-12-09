@@ -19,8 +19,8 @@ Choose **File › New IFC Project** (++ctrl+n++). The submenu offers:
 | **New Metric (m) Project** | A blank IFC4 project in metres |
 | **New Metric (mm) Project** | A blank IFC4 project in millimetres |
 | **New Imperial (ft) Project** | A blank IFC4 project in feet |
-| **New Demo Project** | An IFC4 project with ready-made demo types and content, good for experimenting |
-| **New Project Wizard** | Opens *Project Overview › Project Info* so you can choose the schema, units and template yourself |
+| **New Demo Project** | An IFC4 project in millimetres with ready-made demo types, good for experimenting |
+| **New Project Wizard** | Starts a fresh session and opens *Project Overview › New Project Wizard*, so you can choose the schema, units and template yourself |
 
 ![Screenshot 06-01 · The New IFC Project submenu](images/06-01-new-ifc-project-submenu.png){ width="550" }
 
@@ -31,6 +31,19 @@ Choose **New Metric (m) Project**.
 
 !!! note "Metres or millimetres?"
     Both are valid IFC, and other software converts between them. Many architectural offices work in millimetres. This book uses metres because the numbers are easier to read in Blender's interface. [Chapter 7](../part-2-project-setup/07-schemas-units-templates.md) covers the choice properly.
+
+??? info "What's in the New Project Wizard"
+    You won't use the wizard in this chapter, but it's worth knowing what's in it. Each field sets something the presets decide for you:
+
+    | Field | What it sets |
+    | --- | --- |
+    | **IFC Schema** | IFC2X3, IFC4 or IFC4X3 |
+    | **Unit System** and **Length** | Metric or imperial, and the length unit |
+    | **Area Unit**, **Volume Unit**, **Mass Unit**, **Time Unit** | The other units the project uses |
+    | **Template** | An IFC file to start from, such as the demo template, instead of an empty project |
+    | **Create Project** | Makes the project with these settings |
+
+    If Git is installed on your computer, a box below offers **Clone a remote Git repository**: type a **Remote URL** and a **Local Folder** and click **Clone repository** to fetch a project someone else has shared ([Chapter 45](../part-8-extending/45-git-and-revisions.md)). [Chapter 7](../part-2-project-setup/07-schemas-units-templates.md) explains how to choose each setting.
 
 Bonsai creates the project and a starting spatial structure. Open *Project Overview › Spatial Decomposition* to see it:
 
@@ -52,20 +65,32 @@ Any Blender object becomes part of the IFC model once you give it an **IFC class
 1. Hover over the Viewport and choose **Add › Mesh › Cube**. It's just a Blender object for now, not part of the IFC.
 2. Make sure only the cube is selected (outlined in orange).
 3. Open *Properties › Object Information*.
-4. In the **Object** panel, change the **Products** drop-down from its default (`IfcElementType`, which is for types) to `IfcElement`.
+4. At the top of the *Object* sub-tab, change the **Products** drop-down from its default (`IfcElementType`, which is for types) to `IfcElement`.
 5. Set the **Class** drop-down to `IfcColumn`. Bonsai fills in **Predefined Type** (`COLUMN`) and **Contexts** (`Model/Body/MODEL_VIEW`, the 3D body) for you.
 6. Click **Assign IFC Class**.
 
 ![Screenshot 06-03 · Products IfcElement, Class IfcColumn, ready to assign](images/06-03-assigning-an-ifc-class.png){ width="607" }
 
-The cube is now an `IfcColumn`: the Object panel shows `IfcColumn[COLUMN]`, and the object is renamed `IfcColumn/Cube` in the Outliner. Look at the **Spatial Container** sub-panel: Bonsai has already placed it in *My Storey*, because every IFC element needs a location.
+The fields in the panel, from the top:
+
+| Field | What it's for |
+| --- | --- |
+| **Products** | The broad group the class belongs to: **IfcElement** (physical building elements), **IfcElementType** (types), **IfcFeatureElement** (openings and other features), **IfcSpatialElement** and **IfcSpatialElementType** (sites, buildings, storeys, spaces and their types), **IfcStructuralItem** (structural analysis), **IfcAnnotation** (drawing annotation) and **IfcRelSpaceBoundary** (space boundaries). It filters the Class list |
+| **Class** | The IFC class itself. Type to search |
+| **Predefined Type** | The more specific kind, where the class has them. Choose **USERDEFINED** to type your own in **Userdefined Type** |
+| **Contexts** | Which kind of shape the object's geometry becomes: usually *Model/Body/MODEL_VIEW*, the 3D shape |
+| **Assign IFC Class** | Makes the object an IFC element |
+
+Once a class is assigned, the panel changes to show it, with the buttons described in [Chapter 5](05-exploring-a-model.md#class-and-predefined-type).
+
+The cube is now an `IfcColumn`: the Object panel shows `IfcColumn[COLUMN]`, and the object is renamed `IfcColumn/Cube` in the Outliner. Look at the **Spatial Container** panel: Bonsai has already placed it in *My Storey*, because every IFC element needs a location.
 
 !!! tip
     IFC doesn't care what an element looks like. You can make a cube-shaped door or a sphere-shaped wall, and the class still decides how other software treats it. Choosing the right class is your responsibility. The [IFC class search tool](https://bonsaibim.org/search-ifc-class.html) helps.
 
 Fill in a little data to make it real:
 
-1. In *Object Information › Attributes*, click **Edit** (the pencil icon), set **Name** to `C-01`, and click **Save Attributes** (the check mark).
+1. In *Object Information › Object Attributes*, click **Edit** (the pencil icon), set **Name** to `C-01`, and click **Save Attributes** (the check mark).
 2. Move the column up so it sits on the storey: hover over the Viewport and type ++g++ ++z++ `1` ++enter++ (the cube is 2 m tall and centred on its origin).
 
 ![Screenshot 06-04 · Editing the Name attribute before Save Attributes](images/06-04-editing-the-name-attribute.png){ width="607" }
@@ -100,19 +125,21 @@ The undo history is also lost when you close Blender. If you want to be able to 
 
 The point of IFC is that anyone can read it. Check your file:
 
-1. Open one of these free browser-based viewers:
-    - [IfcOpenShell viewer](https://view.ifcopenshell.org)
-    - [That Open Engine platform](https://platform.thatopen.com/app)
-    - [3D Viewer](https://3dviewer.net/)
+1. Open one of these free IFC viewers:
+    - [IfcOpenShell viewer](https://view.ifcopenshell.org): drop the file on the page and click **Submit**. It uploads the file to the viewer's server, so don't use it for a client's model.
+    - [FZKViewer](https://www.iai.kit.edu/english/1266_2990.php), a free desktop viewer for Windows from the Karlsruhe Institute of Technology. It reads the file on your own computer.
 2. Load `first-project.ifc`.
-3. Click the cube. It should be identified as a column named `C-01`, inside your storey.
+3. Find the cube in the viewer's model tree. It should be listed as `C-01` under *My Storey*, inside *My Building* and *My Site*. The IfcOpenShell viewer marks it with a column icon; FZKViewer's property list names its class, `IfcColumn`.
 
 !!! screenshot "Screenshot 06-05 · The column in another viewer"
     **File:** `images/06-05-the-column-in-another-viewer.png`  
-    **Setup:** first-project.ifc loaded in the IfcOpenShell web viewer (or another listed viewer), cube selected.  
-    **Frame:** Browser window showing the element's class IfcColumn and name C-01.
+    **Setup:** first-project.ifc loaded in the IfcOpenShell web viewer or FZKViewer, cube selected.  
+    **Frame:** The viewer's model tree with C-01 under My Storey, and the cube selected. (The IfcOpenShell viewer's window is fine at 1400 × 900; capture at full resolution for print.)
 
 If it shows up correctly, your data has survived the trip into another program unchanged. That's what native IFC means.
+
+!!! note "Not every viewer reads the data"
+    General 3D viewers that open IFC files, such as [3D Viewer](https://3dviewer.net/), show only the geometry: the cube appears as a numbered mesh, with no class or name. That's a limit of the viewer, not a problem with your file. To check IFC data, use a viewer built for IFC.
 
 ## Reopen it
 
@@ -128,6 +155,10 @@ If it shows up correctly, your data has survived the trip into another program u
 | Object isn't in the IFC file at all | You never assigned an IFC class, so it's still a plain Blender object | *Object Information* › assign a class |
 | "Instance not found" errors | A `.blend` that's out of step with the IFC | Close it. Reopen the `.ifc` with **Open IFC Project** |
 | A wall or column looks squashed after editing | It was scaled with ++s++ | Undo, and change its parameters instead (Part 3) |
+
+## Checkpoint
+
+[`06-first-project.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/06-first-project.ifc): the project as this chapter leaves it, for comparing with your own. IFC4, metric units, the default *My Site*, *My Building* and *My Storey*, and one `IfcColumn` named *C-01*, 2 m tall, standing on the storey.
 
 ## Part 1 complete
 

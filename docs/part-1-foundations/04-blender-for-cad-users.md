@@ -6,6 +6,27 @@ Blender was built for animation and visual effects, and its controls feel strang
 
 Have any IFC model open while you read (the sample model from [Chapter 5](05-exploring-a-model.md) works well) and try each control as you go.
 
+## The Viewport header
+
+The strip across the top of the 3D Viewport is the **header**. From left to right, Blender's own controls are:
+
+| Control | What it's for | In a Bonsai model |
+| --- | --- | --- |
+| **Editor type** | Changes the area into a different kind of editor | Leave it as 3D Viewport |
+| **Mode** (Object Mode, Edit Mode and so on) | Blender's modes | Use Bonsai's IFC mode drop-down beside it instead, or ++tab++. Switching with Blender's drop-down can leave the IFC out of step |
+| **View**, **Select**, **Add**, **Object** menus | Menu versions of most commands in this chapter | Bonsai adds its IFC items to the bottom of **Object** and the top of **Add**. Use those for IFC elements |
+| **Transform Orientation** | Which axes ++g++ ++x++ and friends use: Global, Local and so on | Global is right for most building work |
+| **Pivot Point** | What rotations and scales turn around | Median Point or 3D Cursor are the usual choices |
+| **Snapping** (magnet) and its drop-down | See [Snapping](#snapping) | Bonsai adds a *Bonsai Snap Target* section |
+| **Proportional Editing** | Drags nearby points along with the one you move | Turn it off |
+| **Object Types Visibility** | Shows or hides whole kinds of object, such as cameras or empties | Handy for hiding drawing cameras |
+| **Show Gizmo** | The navigation gizmo and the move, rotate and scale handles | Bonsai's parametric handles appear here too |
+| **Overlays** | Grid, axes, outlines and other drawing aids | Bonsai adds a *Bonsai Decorators* section |
+| **X-Ray** | See through surfaces | See [Seeing inside](#seeing-inside-hide-isolate-x-ray) |
+| **Shading** (four spheres) | Wireframe, Solid, Material Preview and Rendered | Solid is best for modelling. Material Preview shows textures |
+
+[Chapter 3](03-interface.md#the-viewport-header) describes what Bonsai adds to the header.
+
 ## Navigating the view
 
 | Action | Mouse | Keyboard |
@@ -79,7 +100,7 @@ So ++g++ ++z++ `3` ++enter++ moves the selection up three metres.
 ![Screenshot 04-03 · A move in progress: G, Z, 3 reads D: 3 m along global Z](images/04-03-a-typed-move-in-progress.png)
 
 !!! warning "Scaling building elements"
-    Don't use ++s++ to resize walls, slabs, columns or beams. Their size comes from IFC parameters: layer thicknesses, profiles, heights. Scaling the Blender object puts the two out of step. Part 3 shows the proper way to change each element's dimensions.
+    Don't use ++s++ to resize walls, slabs, columns or beams. Their size comes from IFC parameters: layer thicknesses, profiles, heights. IFC can't store a scaled object, so Bonsai resets the active element's scale back to 1 as soon as you change it. Other selected elements can still end up scaled, and the Properties panel then warns *Object scaling will be lost*. Part 3 shows the proper way to change each element's dimensions.
 
 The *Geometry and Materials › Placement* panel in Properties shows and edits an element's exact position and rotation, if you'd rather type coordinates.
 
@@ -106,19 +127,36 @@ For an element's overall size, see *Geometry and Materials › Placement › Der
 
 ## Where Bonsai changes Blender's keys
 
-Some Blender operations, such as duplicating, deleting and joining, would leave the IFC data out of step if they ran unchanged. Bonsai replaces their hotkeys with IFC-aware versions:
+Some Blender operations, such as duplicating, deleting and joining, would leave the IFC data out of step if they ran unchanged. Bonsai replaces their hotkeys with IFC-aware versions. Over the 3D Viewport, in Object Mode:
 
 | Key | In Bonsai |
 | --- | --- |
-| ++g++ | IFC move (Bonsai's move, which keeps the IFC placement in step; it behaves like Blender's ++g++) |
-| ++shift+d++ | IFC duplicate (creates a new IFC element with a new `GlobalId`) |
-| ++alt+d++ | IFC duplicate linked |
-| ++x++ / ++delete++ | IFC delete (++delete++ without confirmation) |
-| ++ctrl+j++ | IFC join |
-| ++tab++ | Bonsai's own edit mode (what you can edit depends on the element; see Part 3) |
-| ++ctrl+s++ | Save the IFC project |
+| ++g++ | **IFC Move**. Behaves like Blender's ++g++, and also picks up every part of an assembly, so a stair moves with its railings |
+| ++shift+d++ | **IFC Duplicate**: copies the selected elements as new IFC elements, each with a new `GlobalId`, then moves them |
+| ++alt+d++ | **IFC Duplicate Linked**: copies that share their shape with the original |
+| ++ctrl+shift+d++ | **IFC Duplicate and Move Linked Aggregate**: copies a whole assembly so that the copies stay linked to it |
+| ++ctrl+j++ | **IFC Join**: joins the selected elements' shapes into the active one |
+| ++ctrl+v++ | **IFC Paste**: pastes copied objects, without their IFC data |
+| ++x++ | **IFC Delete**, after asking |
+| ++delete++ | **IFC Delete** without asking |
+| ++shift+x++ and ++shift+delete++ | **IFC Delete** from every scene, not just this one |
+| ++tab++ | Steps through Bonsai's interaction modes: from IFC Object Mode to IFC Item Mode to IFC Edit Mode ([Chapter 3](03-interface.md#the-viewport-header)) |
+| ++space++ | **IFC Direct Profile Edit**: goes straight into editing an element's profile or axis, or back out again |
+| ++esc++ | Steps back out: leaves Item or Edit Mode without saving, hides openings you were editing, and cancels a parametric edit in progress |
 
-The complete list is in the [hotkeys appendix](../appendices/hotkeys.md). **Use the hotkeys rather than hunting for the same command in Blender's menus.** The menu entry may run Blender's original, which doesn't know about IFC.
+In Edit Mode, ++tab++ saves your edits and returns to Object Mode, ++space++ does the same as above, and ++p++ opens **IFC Separate**.
+
+Anywhere:
+
+| Key | In Bonsai |
+| --- | --- |
+| ++ctrl+n++ | The **New Project** menu ([Chapter 3](03-interface.md#blenders-own-file-items)) |
+| ++ctrl+s++ | **Save IFC Project** |
+| ++ctrl+tab++ | Over the Properties panel, switches between the last two tabs |
+
+Over the Outliner, ++x++ and ++delete++ run **IFC Delete**, and ++ctrl+v++ runs **IFC Paste**.
+
+The complete list is in the [hotkeys appendix](../appendices/hotkeys.md). **Use the hotkeys rather than hunting for the same command in Blender's menus.** The menu entry may run Blender's original, which doesn't know about IFC. Where Bonsai has a menu version, it's labelled with **IFC**, such as *Object › IFC Duplicate Objects*.
 
 ## Blender features to avoid in a Bonsai model
 

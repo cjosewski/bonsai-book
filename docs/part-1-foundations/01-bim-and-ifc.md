@@ -35,6 +35,19 @@ Most BIM tools store your work in their own private format and translate it to I
 - Anything IFC can't express, Bonsai can't store. Blender features with no IFC equivalent, such as modifiers, sculpting and animation keyframes, don't belong in a Bonsai model (see [Chapter 4](04-blender-for-cad-users.md)).
 - The Blender `.blend` file is **not** your model. More on that in [Chapter 6](06-first-project.md).
 
+## openBIM: IFC and the standards around it
+
+**openBIM** is buildingSMART's name for working with BIM through open, vendor-neutral standards instead of one vendor's file formats. IFC is the best known of them, but a project uses several, and Bonsai supports each of the ones in this table:
+
+| Standard | What it carries | Where this book uses it |
+| --- | --- | --- |
+| **IFC** | The model itself: elements, types, properties, geometry, spatial structure | Every chapter |
+| **bSDD** (buildingSMART Data Dictionary) | Shared definitions of classes and properties, such as a national classification system | [Chapter 23](../part-4-data/23-classification-and-bsdd.md) |
+| **IDS** (Information Delivery Specification) | A checkable list of what a model must contain, such as "every door has a fire rating" | [Chapter 25](../part-4-data/25-ids-validation.md) |
+| **BCF** (BIM Collaboration Format) | Issues about a model: a comment, a camera view and the elements involved | [Chapter 37](../part-7-coordination/37-federation.md) |
+
+The value of these standards is that they work between tools. A consultant can write an IDS in one program, you can check your model against it in Bonsai, and the issues can go back to them as BCF for their own software to open.
+
 ## The building blocks of an IFC model
 
 You'll meet these terms on almost every page of this book.
@@ -110,22 +123,36 @@ Representations come in two families:
 
 Bonsai creates walls, slabs, columns and beams as parametric solids. You'll see the difference when you edit them in Part 3.
 
+### Where each of these lives in Bonsai
+
+You'll meet every one of these ideas in Bonsai's Properties panel. [Chapter 3](03-interface.md) explains the panel, and [Chapter 5](05-exploring-a-model.md) uses each of these places on a real model.
+
+| Idea | Where Bonsai shows it |
+| --- | --- |
+| Class and predefined type | *Object Information*, at the top of the *Object* sub-tab |
+| Attributes | *Object Information › Object Attributes* |
+| Property sets and quantity sets | *Object Information › Property Sets* and *Quantity Sets* |
+| Types and occurrences | *Object Information › Type*, and the `IfcTypeProduct` collection in the Outliner |
+| Spatial structure | *Project Overview › Spatial › Spatial Decomposition*, and *Object Information › Spatial Container* for one element |
+| Representations and contexts | *Geometry and Materials › Representations*, and *Project Overview › Geometry › Geometric Representation Contexts* |
+
 ## Which IFC version?
 
 Three versions of the IFC schema are in common use:
 
 | Schema | Use it for |
 | --- | --- |
-| **IFC2X3** | Reading older models. It has fewer capabilities, and models in it can't be georeferenced. Don't start new work in it. |
+| **IFC2X3** | Reading older models. It has fewer capabilities; for example, it can only place a model on a map through a property-set workaround. Don't start new work in it. |
 | **IFC4** | Buildings. This is the default for every new project in Bonsai and the best-supported choice for exchanging building models today. |
-| **IFC4X3** | Infrastructure (roads, rail, bridges, ports) and projects that need its new features. It's the latest published standard, but support in other software is still uneven. |
+| **IFC4X3** | Infrastructure (roads, rail, bridges, ports) and projects that need its new features. It's the latest published standard (ISO 16739-1:2024), but support in other software is still uneven. |
 
-**This book uses IFC4.** If you've read elsewhere that you should always choose IFC4X3 because it's newest, that's reasonable for infrastructure. For a building model you'll exchange with other tools, IFC4 is the safer choice today and is what Bonsai itself defaults to. [Chapter 7](../part-2-project-setup/07-schemas-units-templates.md) covers the trade-offs in depth.
+**This book uses IFC4.** If you've read elsewhere that you should always choose IFC4X3 because it's newest, that's reasonable for infrastructure. For a building model you'll exchange with other tools, IFC4 is the safer choice today and is what Bonsai itself defaults to. [Chapter 7](../part-2-project-setup/07-schemas-units-templates.md) covers the trade-offs in depth. A further version, IFC5, is in development at buildingSMART, but it isn't a published standard yet.
 
 ## Summary
 
 - BIM is structured data about a built asset. Geometry is optional.
 - IFC is the open standard for that data, and in Bonsai the `.ifc` file *is* the model.
+- IFC is one of a family of openBIM standards: bSDD for definitions, IDS for requirements and BCF for issues.
 - Every element has a **class**, optionally a **predefined type**, fixed **attributes**, and **property** and **quantity sets**.
 - Elements are **occurrences** of **types**, and live in a **spatial structure** from project down to space.
 - Use IFC4 for buildings unless you have a reason not to.
