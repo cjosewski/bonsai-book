@@ -25,7 +25,7 @@ The doors and windows in the demo library (DT01, WT01) aren't parametric. They'r
 
 ## Make the door type
 
-If you're starting here, open [`14-structure.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/14-structure.ifc).
+If you're starting here, open [`15-structure.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/15-structure.ifc).
 
 1. Click the **Door Tool** in the Viewport toolbar.
 2. In the sidebar's **Tool** tab, click **Launch Type Manager**.
@@ -37,6 +37,34 @@ If you're starting here, open [`14-structure.ifc`](https://github.com/cjosewski/
 4. Click **OK**, then **Close** the Type Manager.
 
 D01 starts as a single-swing door, 0.9 m × 2.0 m. You'll change that once there's a door in the model to look at.
+
+### The Add Element dialog
+
+**Create New** in any tool's Type Manager opens the same dialog. Its fields:
+
+| Field | What it sets |
+| --- | --- |
+| **Name** and **Description** | The new type's name and description |
+| **Definition** and **Class** | Only when the dialog isn't opened from a specific tool: what kind of thing to make, and its IFC class |
+| **Predefined Type** | The more specific kind, where the class has them. **USERDEFINED** adds a field to type your own |
+| **Featured Object** | Only for openings and other features: the element the feature belongs to |
+| **Representation** | The shape to start with, listed below |
+| **Object** or **Profile** | For **Tessellation From Object**, the Blender object to copy the shape from. For **Extruded Profile**, the profile to use |
+| **Contexts** | Which representation context the shape is stored in ([Chapter 7](../part-2-project-setup/07-schemas-units-templates.md#representation-contexts)) |
+
+The **Representation** choices depend on the class:
+
+| Representation | Offered for | What you get |
+| --- | --- | --- |
+| **No Geometry** | Everything | No shape |
+| **Door**, **Window**, **Stair**, **Railing**, **Roof** | Doors, windows, stairs, railings, roofs (and slabs and coverings, for **Roof**) | Bonsai's parametric shape, generated from settings |
+| **Rectangular**, **Circular** and hollow **Distribution Segment** | Duct, pipe and cable segments | A profile with connection ports. Cable carriers also get **U-Shape** |
+| **Vertical Layers** | Types | A layer set, like a wall |
+| **Horizontal Layers** | Types | A layer set, like a slab |
+| **Extruded Profile** | Types | A profile set, like a column |
+| **Tessellation From Object** | Everything | A copy of a Blender object's mesh |
+| **Custom Tessellation** | Everything | A simple box made of faces, to edit |
+| **Custom Extruded Solid** | Everything | An extrusion of a shape you draw |
 
 ## Place the shop door
 
@@ -59,9 +87,32 @@ Bonsai adds the door with its corner at the point you clicked. It adds an openin
 3. Set **Door Operation Type** to `DOUBLE_DOOR_SINGLE_SWING`, **Overall Width** to `1.8` m and **Overall Height** to `2.3` m.
 4. Click **Finish Editing**.
 
-![Screenshot 15-02 · D01's door parameters](images/15-02-door-parameters.png){ width="612" }
+![Screenshot 16-02 · D01's door parameters](images/16-02-door-parameters.png){ width="612" }
 
 The door and its opening grow together. The other parameters (lining, casing, threshold, panel) set the frame details, and appear in drawings at larger scales.
+
+### The Door panel in full
+
+When the door isn't being edited, the panel shows its settings read-only in three boxes, general, lining and panel, with a pencil to edit them and an **X** (**Remove Door**) that removes the parametric settings and keeps the current shape. An `IfcDoor` with no settings shows **No Door Found** and a **+** to make it parametric.
+
+While editing:
+
+| Setting | Default | What it sets |
+| --- | --- | --- |
+| **Door Operation Type** | SINGLE_SWING_LEFT | How the door opens: **SINGLE_SWING_LEFT** or **_RIGHT**, **DOUBLE_SWING_LEFT** or **_RIGHT** (swings both ways), **DOUBLE_DOOR_SINGLE_SWING**, **SLIDING_TO_LEFT** or **_RIGHT**, or **DOUBLE_DOOR_SLIDING** |
+| **Overall Width** and **Overall Height** | 0.9 m and 2.0 m | The size of the door, and so of its opening |
+| **Lining Depth** and **Lining Thickness** | 50 mm and 50 mm | The frame's depth into the wall and its width |
+| **Lining Offset** | 0 | Moves the lining in from the wall's outer face. A value above 0 means no casing |
+| **Lining to Panel Offset X** and **Y** | 25 mm each | The gap between the frame and the leaf |
+| **Transom Thickness** and **Transom Offset** | 0 and 1.525 m | Set a thickness above 0 to add a transom, at this height above the floor, with glazing above it |
+| **Casing Thickness** and **Casing Depth** | 75 mm and 5 mm | The trim around the frame. Needs **Lining Offset** at 0 |
+| **Threshold Thickness**, **Depth** and **Offset** | 25 mm, 100 mm and 0 | The threshold at the bottom. Set the thickness to 0 for none |
+| **Panel Depth** | 35 mm | The leaf's thickness |
+| **Panel Width Ratio** | 1.0 | The leaf's width as a share of the clear opening. Below 1 for an unequal pair |
+| **Window Frame Thickness** and **Depth** | 35 mm each | The frame of the glazing above a transom |
+| **Lining Material**, **Panel Framing Material**, **Glazing Material** | | Materials for the parts. Glazing is only offered when there's a transom |
+
+**Finish Editing** saves, and the cross cancels. Changes apply to the type, so every door of the type changes.
 
 ### Move a door or window
 
@@ -84,6 +135,21 @@ Make two window types the same way as the door: **Window Tool**, **Launch Type M
 
 You'll set the partitioning and size after placing the first window of each type, under *Parametric Geometry › Window*, as for the door.
 
+### The Window panel in full
+
+The Window panel works like the Door panel. Its settings:
+
+| Setting | Default | What it sets |
+| --- | --- | --- |
+| **Window Type** | SINGLE_PANEL | How the window is divided: **SINGLE_PANEL**; **DOUBLE_PANEL_HORIZONTAL** or **_VERTICAL**; **TRIPLE_PANEL_BOTTOM**, **_TOP**, **_LEFT**, **_RIGHT**, **_HORIZONTAL** or **_VERTICAL** |
+| **Overall Width** and **Overall Height** | 0.6 m and 0.9 m | The size of the window and its opening |
+| **Lining Depth**, **Lining Thickness**, **Lining Offset** | 50 mm each | The outer frame, and how far in from the wall's face it sits |
+| **Lining to Panel Offset X** and **Y** | 25 mm each | The gap between the outer frame and the casements |
+| **Mullion Thickness**, **First Mullion Offset**, **Second Mullion Offset** | 50 mm, 0.3 m, 0.45 m | Vertical divisions: their thickness and the distance of each centre from the frame. Used by the vertical and triple types |
+| **Transom Thickness**, **First Transom Offset**, **Second Transom Offset** | 50 mm, 0.3 m, 0.6 m | The same for horizontal divisions |
+| **Frame Depth** and **Frame Thickness** | 35 mm, for each panel | The casement frames, one value per panel |
+| **Lining Material**, **Framing Material**, **Glazing Material** | | Materials for the parts |
+
 ## Place the windows
 
 For windows, **Relative Level** is the sill height above the storey.
@@ -103,7 +169,30 @@ For each storey:
 
 After the first W01 and the first W02, edit their parameters. The rest follow, because they're occurrences of the same types.
 
-![Screenshot 15-03 · The south facade with its door and windows](images/15-03-south-facade.png){ width="625" }
+![Screenshot 16-03 · The south facade with its door and windows](images/16-03-south-facade.png){ width="625" }
+
+## Door and Window Edit Tools
+
+The Door and Window Tools show the type, **Add** and **Relative Level**, as you've used them. With a door or window selected, their **Edit Tools** add:
+
+| Tool | Shortcut | What it does |
+| --- | --- | --- |
+| **Relative Level**, with refresh | | Moves the selected doors (bottom) or windows (sill) to this height above the storey |
+| **Flip** | ++shift+f++ | Flips the door or window so it opens the other way, keeping its position |
+| **Apply Void** | ++shift+o++ | With a wall selected too: cuts the door's or window's opening into the wall, or moves the opening to match |
+| **Toggle Openings** | ++alt+o++ | Shows the openings of the selected walls as objects you can move. **Edit** saves them and **Hide** puts them away |
+| **Clone Opening** | ++shift+l++ | With an opening active: copies it into the other selected elements |
+
+The other tools, such as Align and Aggregation, work as for walls.
+
+### The Voids panel
+
+*Geometry and Materials › Geometric Relationships › Voids* lists an element's openings and what fills them:
+
+- For a **wall**, each opening by name, with the door or window that fills it (click to select it) and an **X** to remove the opening. If the wall has none, it says **No Openings**.
+- For a **door or window**, the opening it fills and the wall that opening cuts.
+- For an **opening**, its fillings, each with an **X** to remove the link, and **Remove Opening**.
+- **Add Opening** at the top cuts an opening for the selected elements, the same as ++shift+o++.
 
 ## Common problems
 
@@ -121,7 +210,7 @@ After the first W01 and the first W02, edit their parameters. The rest follow, b
 
 ## Checkpoint
 
-[`15-openings.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/15-openings.ifc): everything from Chapter 14 plus parametric types D01 (1.8 m × 2.3 m double door), W01 (2.4 m × 2.4 m) and W02 (1.5 m × 1.5 m), with the shop door and two shop windows on the ground floor and three office windows on each of Levels 1 and 2. Each has its own opening in the south wall.
+[`16-openings.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/16-openings.ifc): everything from Chapter 15 plus parametric types D01 (1.8 m × 2.3 m double door), W01 (2.4 m × 2.4 m) and W02 (1.5 m × 1.5 m), with the shop door and two shop windows on the ground floor and three office windows on each of Levels 1 and 2. Each has its own opening in the south wall.
 
 ## Next
 

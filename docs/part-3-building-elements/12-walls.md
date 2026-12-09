@@ -65,7 +65,57 @@ The quickest way to a new wall type is to copy one you already have. WAL200, fro
 
 Bonsai adds a copy called *Unnamed* and makes it the active type. Click the gear on the new card, choose **Rename Type**, and name it `EW-340` (exterior wall, 340 mm). Click **Close**.
 
+### The Type Manager in full
+
+The Type Manager lists every type of the tool's class, a page at a time.
+
+| Control | What it does |
+| --- | --- |
+| *N Wall Types*, with a gear | How many types there are. The gear has one item, **Purge Unused Types**, which deletes every type with no occurrences. Check before you use it |
+| **Create New Wall Type** | Makes a new, empty type and asks for its name and other settings |
+| Search field | Filters the cards by name |
+| **Page** and the arrows | Moves between pages of cards |
+| A card's name, description, picture or predefined type | Makes that type the active one for drawing. The active card says **Active** |
+| A card's gear | **Rename Type**, **Select Type** (selects the type object), **Duplicate Type** and **Remove Type** |
+| Refresh, under a missing picture | Redraws the type's thumbnail |
+
+**Close** closes the manager.
+
 The copy has its own material layer set, so you can change it without touching WAL200. You'll give it its real layers once you've drawn some walls, so you can watch them change.
+
+## The Wall Tool's settings
+
+With the Wall Tool active, its settings show in the **tool header** across the top of the Viewport, in short form, and in full in the sidebar's **Tool** tab. With nothing selected, they are:
+
+| Setting | What it does |
+| --- | --- |
+| Container line | The storey new walls go into, the same as **Default** in Spatial Decomposition |
+| Type picture, name and drop-down | The active wall type. Click the picture or name to open the Type Manager. The arrow beside the name opens a quick list |
+| **Add** | Starts drawing, the same as ++shift+a++ |
+| **Relative Level** (RL) | How far above the storey the walls start. Use it for a wall that sits on a plinth, for example |
+| **Height** (H) | The height of new walls |
+| **Slope** (A) | Tilts new walls, for a leaning façade. Leave it at 0 for vertical walls |
+
+### Keys while drawing
+
+The status bar shows the keys while you draw, with the current **Direction**, **Offset Type** and **Offset Value** on the right.
+
+| Key | What it does |
+| --- | --- |
+| Click | Places a point |
+| Typing a number | Enters it in the active field: **Distance** first |
+| ++tab++ | Moves to the next field: **Distance**, then **Angle** |
+| ++d++ | Starts typing a distance |
+| ++a++ | Locks the angle |
+| ++shift++ + mouse wheel | Steps the angle up or down |
+| ++x++, ++y++ | Locks the direction to the X or Y axis. Press again to unlock |
+| ++m++ | Switches between snap points when several are close together |
+| ++o++ | Cycles the offset: **Exterior**, **Centreline**, **Interior** |
+| ++f++ | Flips which side of the line the layers go |
+| ++c++ | Closes the outline back to the first point |
+| ++backspace++ | Removes the last point |
+| ++enter++ or right-click | Finishes and creates the walls |
+| ++esc++ | Cancels |
 
 ## Draw the ground-floor walls
 
@@ -140,18 +190,49 @@ To join them again, select two walls that meet at a corner and press ++shift+t++
 
 ![Screenshot 12-09 · Exterior walls on all three storeys](images/12-09-walls-on-three-storeys.png){ width="480" }
 
-## Other wall operations
+## Wall Edit Tools in full
 
-**Wall Edit Tools** lists the operations available for the selected walls, each with its shortcut. The ones you'll use most:
+Select a wall and the Wall Tool's settings change to **Wall Edit Tools**. The same tools work in the tool header, and each has a shortcut that works with the pointer over the Viewport.
+
+**Parameter Adjustments.** Change a value and click the refresh button beside it to apply it to the selected walls:
+
+| Setting | What it changes |
+| --- | --- |
+| **Height** | The walls' height |
+| **Length** | The walls' length, measured from their start |
+| **Slope** | How far the walls lean |
+| **Offset** | Which face lies on the reference line: **Exterior**, **Centreline** or **Interior** |
+
+**Operations:**
 
 | Operation | Shortcut | What it does |
 | --- | --- | --- |
 | **Extend** | ++shift+e++ | Extends or shortens the wall to the 3D cursor |
+| **Extend Height** | ++ctrl+e++ | Extends the wall's height to the 3D cursor's height |
 | **Trim** | ++shift+t++ | Joins two selected walls at a corner |
 | **Unjoin Walls** | ++shift+u++ | Removes the joins from the selected walls |
-| **Merge** | ++shift+m++ | Merges two walls in line into one |
-| **Exterior**, **Centreline**, **Interior** | ++shift+x++, ++shift+c++, ++shift+v++ | Moves the wall so the chosen face lies on the reference line |
+| **Merge** | ++shift+m++ | Merges two walls in line into one. Select exactly two |
+| **Split** | ++shift+k++ | Splits the wall in two at the 3D cursor |
+| **Rotate 90** | ++shift+r++ | Rotates the wall 90° |
+| **Add From Closed Loop** | ++shift+a++ | Only when a slab type is active: makes a slab from a closed ring of selected walls |
+| **Flip** | ++shift+f++ | Flips the wall so its layers face the other way |
 | **Regen** | ++shift+g++ | Rebuilds the wall's geometry from its type and joins |
+| **Add Void** | ++shift+o++ | Adds an opening to the wall. With a second object selected, **Apply Void** cuts that object's shape out of the wall instead ([Chapter 15](15-openings-doors-windows.md)) |
+
+**Align.** Moves the selected walls so the chosen face lines up with the active wall:
+
+| Operation | Shortcut |
+| --- | --- |
+| **Exterior** | ++shift+x++ |
+| **Centreline** | ++shift+c++ |
+| **Interior** | ++shift+v++ |
+| **Mirror** | ++shift+m++, when **Merge** doesn't apply |
+
+**Aggregation.** **Assign** (++ctrl+p++) makes the active element the whole that the other selected elements are part of. **Unassign** (++alt+p++) takes them out again. [Chapter 8](../part-2-project-setup/08-spatial-structure.md#fixing-a-spatial-tree-youve-received) describes the same thing in the Aggregates panel.
+
+**Quantity Take-off.** **Perform Quantity Take-off** (++shift+q++) calculates the selected walls' quantities ([Chapter 31](../part-6-analysis/31-quantity-takeoff.md)).
+
+**Mode.** **Toggle Openings** (++alt+o++) shows or hides the walls' openings for editing. **Decomposition** (++alt+d++) selects everything the wall is made of or contains.
 
 Part 3 uses more of these as the model grows. Interior walls follow the same process: make a type, then draw.
 

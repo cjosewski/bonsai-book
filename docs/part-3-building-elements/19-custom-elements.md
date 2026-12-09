@@ -27,7 +27,7 @@ Tessellated shapes are exact copies of your mesh, faces and all. That's fine for
 
 ## Add the shop counter
 
-If you're starting here, open [`18-spaces.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/18-spaces.ifc).
+If you're starting here, open [`19-spaces.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/19-spaces.ifc).
 
 1. Check that the default container is **Ground Floor**.
 2. Switch to the **Select Box** tool (top of the toolbar), so ++shift+a++ isn't taken over by a Bonsai tool. Then choose **Add › Mesh › Cube**.
@@ -39,7 +39,7 @@ If you're starting here, open [`18-spaces.ifc`](https://github.com/cjosewski/bon
 
 The Outliner shows **IfcFurniture/Shop counter**, contained in the Ground Floor, with a tessellated body.
 
-![Screenshot 19-01 · The shop counter on the ground floor, with the south wall hidden](images/19-01-shop-counter.png){ width="785" }
+![Screenshot 20-01 · The shop counter on the ground floor, with the south wall hidden](images/20-01-shop-counter.png){ width="785" }
 
 !!! warning "Apply the scale before you assign the class"
     Bonsai writes the mesh as it is in the object's own coordinates. Scale left on the object isn't part of the IFC shape, so other software would see a 1 m cube. Apply it first with ++ctrl+a++ › **Scale**. If you forgot, apply it now and then update the representation in *Geometry and Materials › Representations* with the refresh icon on the **Body** row.
@@ -47,6 +47,55 @@ The Outliner shows **IfcFurniture/Shop counter**, contained in the Ground Floor,
 ## Furniture from a library
 
 For standard items, don't model at all. Bonsai's *IFC4 Furniture Library* has beds, wardrobes, kitchen appliances, sanitaryware and more, as types with geometry. Load it in the Project Library ([Chapter 11](../part-2-project-setup/11-libraries.md)), append what you need, and place it with the **Furniture Tool**, or the **Sanitary Terminal Tool** for WCs and basins.
+
+## The Multi Object Tool
+
+The **Multi Object Tool** (the green cube in the toolbar) places occurrences of *any* type, including classes with no tool of their own. Its settings:
+
+| Setting | What it does |
+| --- | --- |
+| **Type Class** | Which class of type to work with, such as `IfcFurnitureType` or `IfcSpaceType`. The type list below follows it |
+| Type picture, name and Type Manager | The active type, as for the other tools |
+| **Add** (++shift+a++) | Places an occurrence of the active type |
+| **RL Mode** | How the new element's height is set: **Bottom** puts its lowest point at the storey's level, **Container** puts its origin there, and **Cursor** puts its origin at the 3D cursor's height ([Chapter 14](14-columns-and-beams.md#the-column-and-beam-tools-settings)) |
+
+With an element selected, it shows the same Edit Tools as the other tools, for whatever kind of element is selected.
+
+## Looking at and changing an element's shape
+
+Three panels in *Geometry and Materials › Representations* show how an element's shape is stored. You'll rarely need them for ordinary elements, but they're how you check and fix custom ones.
+
+### Representations
+
+One row per shape the element has, with its **context** (such as *Model*), **identifier** (such as *Body*), **target view** (such as *MODEL_VIEW*) and **type** (such as *Tessellation* or *SweptSolid*). On each row:
+
+| Button | What it does |
+| --- | --- |
+| Mesh or refresh icon (**Switch Representation**) | Shows this shape in the Viewport. The refresh icon marks the one shown now, and clicking it reloads it |
+| **X** | Removes the shape |
+
+A drop-down and **+** at the top add a new shape in another context, such as a 2D plan symbol, copied from what's shown now. Below the list, **Representation Presentation Layers** lists the layers the shown shape is on, with a pencil or **+** to assign one and an **X** to remove it.
+
+### Representation Items
+
+A shape can be made of several pieces, called items: an extrusion here, a tessellation there. This panel says how many there are. The load icon lists them, each with an arrow to select it in IFC Item Mode ([Chapter 3](../part-1-foundations/03-interface.md#the-viewport-header)) and an **X** to remove it. For the item you select, it shows:
+
+- its **surface style** (colour or texture), with a magnifier to find it in *Styles*, a pencil to change it and an **X** to remove it,
+- its **presentation layer**, with the same buttons,
+- whether it has texture coordinates or vertex colours,
+- its **shape aspect**, a named part of the shape such as "frame" or "glazing", with buttons to assign or remove one.
+
+### Representation Utilities
+
+Marked *Advanced Users Only*. These rewrite the shape directly:
+
+| Button | What it does |
+| --- | --- |
+| **Manually Save Representation** | Writes the Blender mesh to the IFC as the element's shape. A star means the two differ. ++alt++-click also bakes openings into the mesh |
+| **Copy Mesh From Active To Selected** | Gives the selected elements the active element's shape |
+| **Convert To Tessellation** | Stores the shape as faces. Layer and profile sets are removed, because a tessellation has no thickness or profile for them to drive |
+| **Convert To Rectangle Extrusion**, **Circle Extrusion**, **Arbitrary Extrusion**, **Arbitrary Extrusion With Voids** | Rebuilds the shape as an extruded profile of that kind, worked out from the mesh |
+| **Get Representation IFC Parameters** | Lists the numbers the shape is built from, such as an extrusion's depth, so you can change one and click refresh beside it |
 
 ## When to use IfcBuildingElementProxy
 
@@ -72,10 +121,10 @@ Don't use a proxy for something that has a class you just haven't found yet. Cou
 
 ## Checkpoint
 
-[`19-custom-elements.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/19-custom-elements.ifc): everything from Chapter 18 plus the shop counter, an `IfcFurniture` (`USERDEFINED`, `COUNTER`) on the ground floor.
+[`20-custom-elements.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/20-custom-elements.ifc): everything from Chapter 19 plus the shop counter, an `IfcFurniture` (`USERDEFINED`, `COUNTER`) on the ground floor.
 
 That completes the building's elements for this edition: walls, slabs, columns and beams, doors and windows, a stair and railing, finishes, spaces and zones, and a piece of furniture. Part 4 puts data on them.
 
 ## Next
 
-Part 4 · Data. Until it's written, see the [glossary](../appendices/glossary.md) and [further resources](../appendices/further-resources.md).
+[Part 4 · Data](../part-4-data/index.md) starts with [Chapter 20](../part-4-data/20-types-and-occurrences.md): types and occurrences.

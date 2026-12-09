@@ -36,6 +36,23 @@ If you're starting here, open [`12-walls.ifc`](https://github.com/cjosewski/bons
 3. In the sidebar's **Tool** tab, click **Launch Type Manager**. Use the gear on the **FLR200** card to **Duplicate Type**, then rename the copy `SL-220`. This is the same procedure as for walls in [Chapter 12](12-walls.md#duplicate-a-type).
 4. Close the Type Manager. Check that **SL-220** is the active type.
 
+## The Slab Tool's settings
+
+With nothing selected, the Slab Tool's settings in the tool header and the sidebar's **Tool** tab are the same as the Wall Tool's ([Chapter 12](12-walls.md#the-wall-tools-settings)), with one setting of its own:
+
+| Setting | What it does |
+| --- | --- |
+| **Slope** (A) | Tilts new slabs about their X axis, for a ramped floor or a pitched roof. Leave it at 0 for flat slabs |
+
+Drawing an outline with ++shift+a++ uses the same keys as walls, with two differences:
+
+| Key | For slabs |
+| --- | --- |
+| ++f++ | Flips the layers between building up (**POSITIVE**) and hanging down (**NEGATIVE**) from the outline. Press it once while drawing to get a floor slab that hangs below the storey, instead of fixing it afterwards |
+| ++o++ | Cycles which face lies on the outline's level: **Top**, **Center** or **Bottom** |
+
+The status bar shows the current **Direction**, **Offset Type** and **Offset Value** while you draw.
+
 ## Add the ground-floor slab
 
 You can draw a slab outline with ++shift+a++ and the same polyline keys as walls. When the outline follows walls you've already drawn, there's a quicker way: select the walls first, and Bonsai traces them.
@@ -118,15 +135,53 @@ With a slab selected and the **Slab Tool** active, the sidebar shows **Slab Edit
 
 ![Screenshot 13-02 · Slab Edit Tools](images/13-02-slab-edit-tools.png){ width="365" }
 
-The ones you'll use most:
+| Tool | Shortcut | What it does |
+| --- | --- | --- |
+| **Angle**, with refresh | | Tilts the selected slabs to this angle |
+| **Extend To Underside** | ++shift+e++ | Only with walls selected too: stops the walls at the underside of the active slab |
+| **Add From Perimeter** | ++shift+a++ | Only when a wall type is active: adds walls along the slab's edges |
+| **Add Void** | ++shift+o++ | Cuts an opening through the slab. [Chapter 16](16-stairs-and-railings.md) uses it for the stair |
+| **Regen** | ++shift+g++ | Rebuilds the slab's geometry |
+| **Exterior**, **Centreline**, **Interior**, **Mirror** | ++shift+x++, ++shift+c++, ++shift+v++, ++shift+m++ | Lines up the selected elements with the active one, or mirrors them |
+| **Assign**, **Unassign** | ++ctrl+p++, ++alt+p++ | Adds the selected elements to, or removes them from, the active element as parts of it |
+| **Perform Quantity Take-off** | ++shift+q++ | Calculates the slab's area and volume. Part 4 covers quantities |
+| **Edit Profile** | ++shift+e++, with only the slab selected | Edits the slab outline in 2D, for example to add a notch. ++tab++ saves |
+| **Toggle Openings** | ++alt+o++ | Shows or hides the slab's openings for editing |
+| **Decomposition** | ++alt+d++ | Selects everything the slab is made of or contains |
 
-- **Edit Profile** (++shift+e++ with only the slab selected): edit the slab outline in 2D, for example to add a notch.
-- **Add Void** (++shift+o++): cut an opening through the slab. [Chapter 16](16-stairs-and-railings.md) uses it for the stair.
-- **Perform Quantity Take-off** (++shift+q++): calculate the slab's area and volume. Part 4 covers quantities.
+## Pitched roofs: the Roof Tool
 
-## Pitched roofs
+The reference building's roof is flat, so it doesn't use the **Roof Tool**, the second tool in the Slab Tool's group. This section describes the tool from Bonsai 0.9.0post1's own code, so you know what it does when a project needs a pitched roof. A later chapter will build one step by step.
 
-The reference building has a flat roof, so this edition doesn't cover pitched roofs. Bonsai has a separate roof tool that generates pitched roofs from an outline. It'll get its own section when it's been tested for this book.
+The Roof Tool makes an `IfcRoof` whose shape Bonsai generates from a footprint, the outline of the roof seen from above. Its tooltip lists the shapes it can produce: flat, shed, gable, hip, hipped gable, gambrel, mansard, barrel, rainbox, butterfly, pavilion, dome and freeform.
+
+### The Roof panel
+
+Select a roof made with the tool, and *Geometry and Materials › Parametric Geometry › Roof* shows its settings. If an `IfcRoof` has no settings yet, the panel says **No Roof Found** with a **+** (**Add Roof**) to make it parametric.
+
+| Control | What it does |
+| --- | --- |
+| Pencil | Edits the settings below. **Finish Editing** saves, the cross cancels |
+| Copy icon (**Copy Roof Parameters from Active to Selected**) | Gives the other selected roofs the same settings |
+| Film icon (**Edit Roof**) | Edits the footprint. A tick and a cross save or cancel |
+| **X** (**Remove Roof**) | Removes the parametric settings. The roof keeps its current shape |
+
+The settings:
+
+| Setting | Default | What it sets |
+| --- | --- | --- |
+| **Roof Type** | HIP/GABLE ROOF | The only type in this release. Hips and gables come from the footprint's edges, below |
+| **Roof Generation Method** | ANGLE | Whether the pitch is set by **Slope Angle** (or **Slope %**, the same thing as a percentage) or by **Height** |
+| **Slope Angle** and **Slope %** | 10° | The pitch of the roof planes |
+| **Height** | 1 m | The height of the ridge, when the method is HEIGHT |
+| **Roof Thickness** | 0.1 m | The thickness of the roof planes |
+| **Rafter Edge Angle** | 90° | The angle at which the eaves are cut. 90° gives a vertical cut |
+
+### Gables
+
+By default every edge of the footprint slopes, which gives a hipped roof. To make an edge a gable, edit the footprint with **Edit Roof**, select the edge, and with the **CAD** tool active press ++shift+r++. Its setting, **Gable Roof Edge Angle**, sets that edge's slope: 90° makes it a vertical gable end. Save with the tick.
+
+When parametric handles are on ([Chapter 2](../part-1-foundations/02-installation.md#interface)), you can also change a roof's dimensions by dragging them in the Viewport.
 
 ## Common problems
 

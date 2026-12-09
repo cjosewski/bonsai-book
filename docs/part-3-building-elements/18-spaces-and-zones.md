@@ -29,7 +29,7 @@ Bonsai's space tool needs a space type to work with.
 
 ## Generate the spaces
 
-If you're starting here, open [`17-coverings.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/17-coverings.ifc).
+If you're starting here, open [`18-coverings.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/18-coverings.ifc).
 
 Bonsai can find a room's outline from the walls around it, the same way it found the floor finish in [Chapter 17](17-coverings-and-finishes.md). It cuts through the walls at **RL** above the default container and takes the closed area around the 3D cursor.
 
@@ -38,7 +38,7 @@ Bonsai can find a room's outline from the walls around it, the same way it found
 3. Place the 3D cursor inside the ground floor: ++shift+++right-click on the floor in a top view, or type **Location** in the sidebar's **View** tab (for example x 9, y 3).
 4. With nothing selected, press ++shift+g++ (**Generate**).
 
-![Screenshot 18-01 · The Multi Object Tool set to IfcSpaceType, with Generate](images/18-01-generate-space.png){ width="365" }
+![Screenshot 19-01 · The Multi Object Tool set to IfcSpaceType, with Generate](images/19-01-generate-space.png){ width="365" }
 
 Bonsai adds a space aggregated under the Ground Floor, following the inside faces of the walls: 17.32 m × 11.32 m. Repeat for Level 1 and Level 2, setting the default container and moving the cursor into that storey each time.
 
@@ -46,6 +46,24 @@ Bonsai adds a space aggregated under the Ground Floor, following the inside face
     New spaces are added but not shown, so they don't hide everything else in the Viewport. To see and select them, click the **eye** toggle in the **Spatial Decomposition** header. That shows all spatial elements. Click it again to hide them.
 
 The spaces are 3.0 m high, Bonsai's default. That's enough for areas. For accurate volumes, set each space's height to the floor-to-soffit height in Part 4, where you'll also set up quantities properly.
+
+## The Spatial Tool
+
+This chapter generates spaces with the Multi Object Tool, but the toolbar also has a **Spatial Tool**, just below Annotation, made for this work. Its settings, in the tool header and the sidebar's **Tool** tab:
+
+| Tool | Shortcut | What it does |
+| --- | --- | --- |
+| **RL** | | The height at which Bonsai cuts through walls to find room outlines. Default 1 m |
+| **Generate Space from Cursor** | ++shift+a++ | Makes a space from the walls around the 3D cursor. If a space type is active in the Multi Object Tool, the space gets that type |
+| **Generate Spaces From Walls** | ++shift+a++, with walls selected and a wall active | Makes spaces from the rooms the selected walls enclose |
+| **Toggle Space Visibility** | ++shift+t++ | Switches spaces between wireframe and textured display |
+| **Toggle Hide Spaces** | ++shift+h++ | Hides or shows all spaces |
+| **Regen** | ++shift+g++ | With a space selected: reshapes it to the walls around it, after they've moved |
+| **Add Boundary**, with a class drop-down | ++shift+b++ | Adds a space boundary, of the class chosen in the drop-down, between the selected space and element. Part 6 covers space boundaries |
+| **Boundaries** | ++alt+b++ | Shows or hides the boundaries of the selected spaces |
+| **Toggle Boundaries Decorations** | ++alt+v++ | Draws or hides the markings that show which side each boundary faces |
+
+The sidebar's **Bonsai** tab has the first three as buttons as well ([Chapter 3](../part-1-foundations/03-interface.md#the-sidebar)).
 
 ## Name and number the spaces
 
@@ -79,9 +97,24 @@ The building has two tenancies: the shop on the ground floor and the offices abo
 4. Select space 0.01, highlight **Shop tenancy**, and click the **assign** icon (filled diamond).
 5. Select spaces 1.01 and 2.01, highlight **Office tenancy**, and click **assign**.
 
-![Screenshot 18-02 · The Zones panel with the two tenancies](images/18-02-zones-panel.png){ width="612" }
+![Screenshot 19-02 · The Zones panel with the two tenancies](images/19-02-zones-panel.png){ width="612" }
 
-The select icon (arrow) next to the zone buttons selects all the spaces in the highlighted zone. It's a quick way to check what's in a zone.
+### The Zones panel in full
+
+| Control | What it does |
+| --- | --- |
+| *N Zones Found*, with the load icon | Shows the list. The cross closes it |
+| **+** | Adds a zone |
+| Arrow | Selects every space in the highlighted zone |
+| Filled diamond | Assigns the selected spaces to the highlighted zone |
+| Empty diamond | Removes the selected spaces from it |
+| Pencil | Edits the zone's attributes. Tick to save |
+| **X** | Removes the zone. The spaces stay |
+| The list | Each zone's name. Double-click to rename it |
+
+Under **Zones**, **Zone Property Sets** and **Zone Classifications** give the highlighted zone its own properties and classification, as for any element (Part 4).
+
+**Active Object Zones**, the next panel, lists the zones the selected space belongs to, each with the same select, assign and unassign buttons, or says *Active Object Has No Zones*.
 
 ## Common problems
 
@@ -96,7 +129,7 @@ The select icon (arrow) next to the zone buttons selects all the spaces in the h
 
 ## Checkpoint
 
-[`18-spaces.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/18-spaces.ifc): everything from Chapter 17 plus space type SP01, spaces 0.01 *Shop*, 1.01 *Office* and 2.01 *Office* with base quantities, and zones *Shop tenancy* and *Office tenancy*. Running the take-off once with nothing selected also gave the other elements base quantity sets, which Part 4 uses.
+[`19-spaces.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/19-spaces.ifc): everything from Chapter 18 plus space type SP01, spaces 0.01 *Shop*, 1.01 *Office* and 2.01 *Office* with base quantities, and zones *Shop tenancy* and *Office tenancy*. Running the take-off once with nothing selected also gave the other elements base quantity sets, which Part 4 uses.
 
 ## Next
 

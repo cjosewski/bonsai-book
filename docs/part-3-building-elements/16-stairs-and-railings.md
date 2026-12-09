@@ -1,4 +1,4 @@
-# 16. Stairs and railings
+# 16. Stairs, ramps and railings
 
 --8<-- "tested-on.md"
 
@@ -16,6 +16,7 @@ A stair in IFC can be one element or several:
 | `IfcStairFlight` | One straight run of steps between landings |
 | `IfcSlab` with predefined type `LANDING` | A landing |
 | `IfcRailing` | A handrail, balustrade or guardrail |
+| `IfcRamp` and `IfcRampFlight` | The same for ramps: the whole ramp, and one sloping run between landings |
 
 Bonsai's parametric stair tool makes an `IfcStairFlight`. The reference building's stair is a single straight flight, so that's all it needs. A stair with landings would be several flights and landing slabs, aggregated into an `IfcStair`.
 
@@ -31,7 +32,7 @@ From these it works out the **Number of Risers**, the **Tread Rise** and the tot
 
 ## Make the stair type
 
-If you're starting here, open [`15-openings.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/15-openings.ifc).
+If you're starting here, open [`16-openings.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/16-openings.ifc).
 
 1. Click the **Stair Flight Tool** in the toolbar.
 2. Launch the Type Manager and click **Create New IfcStairFlightType**.
@@ -54,9 +55,31 @@ The flight's origin is at its bottom corner, and it runs along its own X axis. R
 3. Check the results at the bottom of the panel: **Number of Risers** 23, **Tread Rise** 0.174 m, **Length** 6.44 m.
 4. Click **Finish Editing**.
 
-![Screenshot 16-01 · ST01's parameters, with the calculated risers and length](images/16-01-stair-parameters.png){ width="612" }
+![Screenshot 17-01 · ST01's parameters, with the calculated risers and length](images/17-01-stair-parameters.png){ width="612" }
 
 The flight now runs from x = 17.6 m down to x ≈ 11.1 m, with its top tread at +4.000.
+
+### The Stair panel in full
+
+When the stair isn't being edited, the panel lists its settings read-only, with a pencil to edit them and an **X** (**Remove Stair**) that removes the parametric settings and keeps the shape. A stair flight with no settings shows a **+** to make it parametric.
+
+Which settings appear depends on **Stair Type**:
+
+| Setting | Concrete | Wood / Steel | Generic | What it sets |
+| --- | --- | --- | --- | --- |
+| **Stair Type** | ✓ | ✓ | ✓ | **Concrete** is a cast flight: steps on a sloping waist slab. **Wood / Steel** is a flight of separate treads. **Generic** is a plain stepped shape |
+| **Width** | ✓ | ✓ | ✓ | The flight's width. Default 1.2 m |
+| **Height** | ✓ | ✓ | ✓ | The total rise. Default 1.0 m |
+| **Number of Treads** | ✓ | ✓ | ✓ | Default 6. There's one more riser than treads |
+| **Tread Run** | ✓ | ✓ | ✓ | The going of each step. Default 0.3 m |
+| **Nosing Length** | ✓ | ✓ | ✓ | How far each tread overhangs the riser below, not counted in the going. Default 0 |
+| **Nosing Depth** | ✓ | | ✓ | The thickness of the nosing |
+| **Tread Depth** | ✓ | ✓ | | The tread's thickness. Default 0.25 m |
+| **Base Slab Depth** and **Top Slab Depth** | ✓ | | | The thickness of the waist slab at the bottom and the top. Default 0.25 m |
+| **Has Top Nib** | ✓ | | | Adds a nib at the top, where the flight meets the floor. On by default |
+| **Lock First/Last Treads to Tread Run** and **Custom First / Last Treads Widths** | ✓ | ✓ | ✓ | Unlock to give the first and last treads a different going. 0 means "same as Tread Run" |
+
+Under the settings, Bonsai shows what it worked out: **Number of Risers**, **Tread Rise** and **Length**. **Finish Editing** saves, and the cross cancels.
 
 !!! note "Checking against your code (a worked example, not a rule)"
     Stair rules vary by country and by building use. Check the stair against the code that applies to your project. As an example of the kind of check you'd do, many codes use some version of the *step formula*, which says that twice the riser plus the going should fall in a comfortable range of about 590–650 mm:
@@ -93,12 +116,55 @@ The stairwell's south edge is open on Level 1. Guard it.
 
 The railing now runs from x = 11.0 m to the east wall, 1.0 m high, just south of the stairwell.
 
-![Screenshot 16-02 · The stair seen through the stairwell, with the railing on Level 1 (north walls hidden)](images/16-02-stair-and-stairwell.png){ width="705" }
+### The Railing panel in full
+
+When the railing isn't being edited, its panel has five buttons beside **Railing parameters**:
+
+| Button | What it does |
+| --- | --- |
+| Pencil | Edits the settings below. **Finish Editing** saves, the cross cancels |
+| Copy icon | Gives the other selected railings the same settings |
+| Film icon (**Edit Railing**) | Edits the path the railing follows. **Finish Editing Railing Path** (tick) saves, the cross cancels |
+| Arrows (**Flip Railing Path Order**) | Reverses the path's direction, which changes which way the supports face |
+| **X** (**Remove Railing**) | Removes the parametric settings and keeps the shape |
+
+The settings depend on **Railing Type**:
+
+| Setting | Frameless panel | Wall-mounted handrail | What it sets |
+| --- | --- | --- | --- |
+| **Railing Type** | ✓ | ✓ | **FRAMELESS_PANEL**, a glass balustrade, or **WALL_MOUNTED_HANDRAIL**, a round rail on brackets |
+| **Height** | ✓ | ✓ | Default 1.0 m |
+| **Thickness** | ✓ | | The panel's thickness. Default 50 mm |
+| **Spacing** | ✓ | | The gap between panels. Default 50 mm |
+| **Railing Diameter** | | ✓ | Default 50 mm |
+| **Clear Width** | | ✓ | The gap between the rail and the wall. Default 40 mm |
+| **Use Manual Supports** | | ✓ | On: a bracket at every point of the path. Off: brackets every **Support Spacing** |
+| **Support Spacing** | | ✓ | Default 1.0 m |
+| **Terminal Type** | | ✓ | How the rail ends: **180** (returned back on itself), **TO_WALL**, **TO_FLOOR**, **TO_END_POST**, **TO_END_POST_AND_FLOOR** or **NONE** |
+
+![Screenshot 17-02 · The stair seen through the stairwell, with the railing on Level 1 (north walls hidden)](images/17-02-stair-and-stairwell.png){ width="705" }
 
 !!! tip "Handrails on the flight"
     The railing tool can also run along a stair: draw its path along the flight, and use the **Wall Mounted Handrail** type for the wall side. This edition doesn't cover it yet.
 
+## Ramps
+
+The reference building is level with the street, so it has no ramp. You'll need one wherever a floor changes level and people with wheelchairs, prams or trolleys have to get across. Try this section on a copy of the model, or in a new file, and don't save it into the reference building.
+
+Bonsai has no ramp generator like the stair's. A ramp flight is a layered element like a slab, made with the **Ramp Flight Tool** (in the same toolbar group as the Slab Tool), drawn flat and then tilted. This one is 6 m long, 1.5 m wide and rises 0.5 m: a slope of 1 in 12, or 4.76°. Use the slope your local accessibility rules require.
+
+1. Click the **Ramp Flight Tool**, launch the Type Manager and click **Create New IfcRampFlightType**. Set **Name** to `RP01` and **Representation** to **Horizontal Layers**, and click **OK**. Bonsai gives the type one 100 mm layer; give it real layers as you did for SL-220 in [Chapter 13](13-slabs-and-roofs.md#give-the-type-its-layer).
+2. Press ++shift+a++ over the Viewport and draw the outline as you drew the walls in [Chapter 12](12-walls.md): click the start point, type `6.02` ++tab++ `0` ++enter++, `1.5` ++tab++ `270` ++enter++, `6.02` ++tab++ `270` ++enter++, press ++c++ to close it, then ++enter++. The 6.02 m is the length along the slope, so the ramp covers 6.0 m on plan.
+3. With the flight selected, open *Geometry and Materials › Placement* and set **Rotation Y** to `-4.76`. The flight tilts about its start point and rises along its length, ending 0.5 m higher.
+
+Don't use the **Angle** field in the tool's settings (**A** in the tool header) for this. It sets the flight's *X angle*, which slants its edges through the thickness instead of tilting it, so the top stays level. A request to add a real slope option, entered as rise over run, is open upstream ([IfcOpenShell #10040](https://github.com/IfcOpenShell/IfcOpenShell/issues/10040)).
+
+A ramp with landings is built like a stair with landings: several flights and `LANDING` slabs, aggregated into an `IfcRamp` with the **Aggregates** panel ([Chapter 8](../part-2-project-setup/08-spatial-structure.md#fixing-a-spatial-tree-youve-received) shows the panel).
+
 ## Common problems
+
+**The ramp slopes down instead of up, or sideways.**
+: Its rise follows the direction you drew the first edge in. With the outline drawn as above, **Rotation Y** `-4.76` raises the far end; `4.76` lowers it. If the ramp runs along Y instead, use **Rotation X**.
 
 **The stair climbs the wrong way, or sits outside the building.**
 : Check **Rotation Z** in *Placement*. The flight runs along its own X axis from its origin.
@@ -111,7 +177,7 @@ The railing now runs from x = 11.0 m to the east wall, 1.0 m high, just south of
 
 ## Checkpoint
 
-[`16-stair.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/16-stair.ifc): everything from Chapter 15 plus stair flight ST01 (23 risers of 174 mm, 280 mm going, 1.2 m wide) from the ground floor to Level 1, a stairwell opening in the Level 1 slab, and railing RL01 along its edge.
+[`17-stair.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/17-stair.ifc): everything from Chapter 16 plus stair flight ST01 (23 risers of 174 mm, 280 mm going, 1.2 m wide) from the ground floor to Level 1, a stairwell opening in the Level 1 slab, and railing RL01 along its edge.
 
 The stair from Level 1 to Level 2 is left for you to add the same way: its height is 3.2 m.
 

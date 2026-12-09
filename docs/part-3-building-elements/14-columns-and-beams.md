@@ -21,6 +21,23 @@ A profile is drawn around a point on the element's axis. The **cardinal point** 
 | 5 | mid-depth centre | Columns, centred on the grid intersection |
 | 8 | top centre | Beams, hung from the level you draw them at |
 
+The **Axis** drop-down lists all nineteen:
+
+| Point | Label | Point | Label |
+| --- | --- | --- | --- |
+| 1 | bottom left | 11 | bottom in line with the geometric centroid |
+| 2 | bottom centre | 12 | left in line with the geometric centroid |
+| 3 | bottom right | 13 | right in line with the geometric centroid |
+| 4 | mid-depth left | 14 | top in line with the geometric centroid |
+| 5 | mid-depth centre | 15 | shear centre |
+| 6 | mid-depth right | 16 | bottom in line with the shear centre |
+| 7 | top left | 17 | left in line with the shear centre |
+| 8 | top centre | 18 | right in line with the shear centre |
+| 9 | top right | 19 | top in line with the shear centre |
+| 10 | geometric centroid | | |
+
+Points 1 to 9 are a 3 × 3 grid over the profile's bounding box. The centroid and shear-centre points differ from the box centre only for unsymmetrical sections, such as angles and channels.
+
 ### Who gets the concrete
 
 Where a beam meets a column, or a column meets a slab, the same block of concrete could belong to either element. IFC doesn't stop you modelling it twice, and if you do, quantities count it twice. The usual rule for concrete frames is that slabs are continuous, beams stop at the slab, and columns stop at the beam. The reference building follows it:
@@ -33,20 +50,48 @@ Where a beam meets a column, or a column meets a slab, the same block of concret
 
 ## Make the profiles
 
-If you're starting here, open [`13-slabs.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/13-slabs.ifc).
+If you're starting here, open [`14-roofs.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/14-roofs.ifc).
 
 1. In *Geometry and Materials › Profiles*, click the **load** icon. The list shows the project's named profiles: *500x600*, which came with the C1 column type.
 2. Click **500x600**, then the **duplicate** icon above the list. A copy called *500x600_copy* appears.
 3. Click the copy, then the **edit** icon (pencil). Set **ProfileName** to `RC 300x300`, **XDim** to `0.3` and **YDim** to `0.3`, and save.
 4. Repeat to make `RC 300x500`: **XDim** `0.3` (the width), **YDim** `0.5` (the depth).
 
-![Screenshot 14-01 · The Profiles panel with the three named profiles](images/14-01-profiles-panel.png){ width="612" }
+![Screenshot 15-01 · The Profiles panel with the three named profiles](images/15-01-profiles-panel.png){ width="612" }
+
+### The Profiles panel in full
+
+| Control | What it does |
+| --- | --- |
+| *N Named Profiles*, with the load icon | Shows the list. The cross closes it again |
+| Class drop-down and **+** | Adds a new profile of the chosen class, such as `IfcRectangleProfileDef`, `IfcCircleProfileDef`, `IfcIShapeProfileDef` or `IfcLShapeProfileDef`. For `IfcArbitraryClosedProfileDef`, a second field picks a Blender object whose outline becomes the profile |
+| Duplicate | Copies the highlighted profile |
+| Arrow (**Select by Profile**) | Selects every element that uses the profile |
+| *I* icon | Only for drawn profiles (arbitrary, with voids, or composite): edits the outline in the Viewport. Tick to save |
+| Pencil | Edits the profile's name and dimensions. Tick to save, cross to cancel |
+| **X** | Removes the profile |
+| The list | Each profile's name, which you can double-click to rename, and its class |
+| **Filter Material Profiles** | Hides profiles used only inside material profile sets, leaving the named ones |
+| *Profile has N inverse relationship(s)* | How many things use the highlighted profile. Check it before you change or remove one |
+
+A picture of the highlighted profile is shown at the top of the panel.
 
 ## Make the types
 
 **Column.** Click the **Column Tool** in the toolbar. In the sidebar's **Tool** tab, launch the Type Manager, duplicate **C1** and rename the copy `CO-300`.
 
 **Beam.** The project has no beam type yet. Append **B1** from the IFC4 Demo Library, as in [Chapter 11](../part-2-project-setup/11-libraries.md#append-types-from-the-demo-library). Then click the **Beam Tool**, duplicate **B1** in the Type Manager, and rename the copy `BE-300x500`.
+
+## The Column and Beam Tools' settings
+
+With nothing selected, the **Column Tool** has:
+
+| Setting | What it does |
+| --- | --- |
+| **Axis** | The cardinal point the column is placed by |
+| **Height** (H) | The column's height |
+
+The **Beam Tool** and **Member Tool** have **Axis** and **Length** (L), and the **Pile Tool** has **Axis** and **Height**. The **Plate Tool** and **Footing Tool** have **RL Mode** instead, which sets the new element's height: **Bottom** puts its lowest point at the storey's level, **Container** puts its origin there, and **Cursor** puts its origin at the 3D cursor's height. Other tools without their own settings, such as Furniture, use **RL Mode** too. Like the Wall Tool, each also shows the container, the type and **Add**.
 
 ## Place the columns
 
@@ -73,7 +118,7 @@ The columns go at grid intersections B/02 and B/03.
 3. Under **Material Profiles**, click the **edit** icon on the single profile. Set **Material** to *Reinforced concrete* and **Profile** to *RC 300x300*, and name it `RC 300x300`.
 4. Click **Save Changes**, then the **tick** at the top of the panel.
 
-![Screenshot 14-02 · Editing CO-300's material profile](images/14-02-column-profile.png){ width="612" }
+![Screenshot 15-02 · Editing CO-300's material profile](images/15-02-column-profile.png){ width="612" }
 
 Both columns become 300 × 300 mm, because they share the type.
 
@@ -81,7 +126,7 @@ Both columns become 300 × 300 mm, because they share the type.
 
 Bonsai draws beams with the same polyline tool as walls. Snapping can catch the walls and slabs of the storeys above, which would put the beam at the wrong height, so hide them first.
 
-1. In *Spatial Decomposition*, highlight **Ground Floor** and click the **isolate** icon on the **Set Default** row.
+1. In *Spatial Decomposition*, highlight **Ground Floor**, then hold ++alt++ and click **Isolate**, the first button in the row of tools above the element list. Only the ground floor is shown ([Chapter 5](../part-1-foundations/05-exploring-a-model.md#the-element-list-and-its-tools)).
 2. Click the **Beam Tool**, select **BE-300x500**, and set **Axis** to `top centre`.
 3. Hover over the Viewport and press ++shift+a++.
 4. Click on grid intersection B/01.
@@ -95,21 +140,34 @@ The beam is drawn at the height of the point you clicked, ±0.000. Lift it:
 
 Then give BE-300x500 its profile, as you did for the column: name `BE-300x500`, material *Reinforced concrete*, profile *RC 300x500*. The beam now runs from +3.280 to +3.780, along grid B from wall to wall, with its top against the underside of the Level 1 slab.
 
-Click the **isolate** icon again, or click the **eye** icon on each storey, to show the rest of the building.
+Press ++alt+h++ over the Viewport to show the rest of the building.
 
-![Screenshot 14-04 · The shop floor's frame, with the south and west walls hidden](images/14-04-shop-floor-frame.png){ width="650" }
+![Screenshot 15-04 · The shop floor's frame, with the south and west walls hidden](images/15-04-shop-floor-frame.png){ width="650" }
 
 ## Column Edit Tools
 
 With a column selected and the **Column Tool** active, the sidebar shows **Column Edit Tools**:
 
-![Screenshot 14-03 · Column Edit Tools](images/14-03-column-edit-tools.png){ width="365" }
+![Screenshot 15-03 · Column Edit Tools](images/15-03-column-edit-tools.png){ width="365" }
 
-- **Axis** and **Height**, with a refresh icon to apply each to the selected columns.
-- **Extend** (++shift+e++) extends the column to the 3D cursor. **Butt** (++shift+t++) and **Mitre** (++shift+y++) join two profiled members at a corner, which is useful for steel frames.
-- **Rotate 90** (++shift+r++) turns the profile, for rectangular columns that need to face the other way.
+| Tool | Shortcut | What it does |
+| --- | --- | --- |
+| **Axis**, with refresh | | Moves the profile to another cardinal point on the selected elements |
+| **Height** (**Length** for beams), with refresh | | Changes the selected elements' height or length |
+| **Extend** | ++shift+e++ | Extends the element to the 3D cursor |
+| **Butt** | ++shift+t++ | Joins two profiled elements at a corner, one stopping against the other |
+| **Mitre** | ++shift+y++ | Joins two profiled elements with a mitred corner, as for a steel frame |
+| **Rotate 90** | ++shift+r++ | Turns the profile 90° about the element's axis, for a rectangular column that should face the other way |
+| **Extend To Underside** | ++shift+e++ | Only when a slab or wall is selected too: stops the element at its underside |
+| **Regen** | ++shift+g++ | Rebuilds the element's geometry |
+| **Add Void** | ++shift+o++ | Adds an opening |
+| **Exterior**, **Centreline**, **Interior**, **Mirror** | ++shift+x++, ++shift+c++, ++shift+v++, ++shift+m++ | Lines up the selected elements with the active one, or mirrors them |
+| **Assign**, **Unassign** | ++ctrl+p++, ++alt+p++ | Adds the selected elements to, or removes them from, the active element as parts |
+| **Perform Quantity Take-off** | ++shift+q++ | Calculates quantities |
+| **Edit Axis** | ++alt+e++ | Edits the element's axis line in the Viewport, to change its length or direction |
+| **Toggle Openings**, **Decomposition** | ++alt+o++, ++alt+d++ | As for walls |
 
-Beams get the same set, with **Length** in place of **Height**.
+Beams, members and other profiled elements get the same set.
 
 ## Steel sections
 
@@ -128,7 +186,7 @@ The steel libraries that come with Bonsai (*IFC4 EU Steel*, *IFC4 US Steel* and 
 
 ## Checkpoint
 
-[`14-structure.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/14-structure.ifc): everything from Chapter 13 plus named profiles RC 300x300 and RC 300x500, column type CO-300 with columns at B/02 and B/03 (±0.000 to +3.280), and beam type BE-300x500 with one beam along grid B (+3.280 to +3.780).
+[`15-structure.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/15-structure.ifc): everything from Chapter 14 plus named profiles RC 300x300 and RC 300x500, column type CO-300 with columns at B/02 and B/03 (±0.000 to +3.280), and beam type BE-300x500 with one beam along grid B (+3.280 to +3.780).
 
 ## Next
 
