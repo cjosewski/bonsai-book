@@ -28,3 +28,7 @@ Bonsai ships a stable release about every two months. Retaking hundreds of scree
 3. **Step tests.** Assert that each checkpoint contains what the chapter says it should (classes, counts, property values, quantities), so a release that changes behavior fails loudly. Started: `check_checkpoints.py`.
 
 Licence: GPL-3.0-or-later (see `../LICENSE-CODE`).
+
+## Reference
+
+`reference/inventory.py` reads a Bonsai source tree with `ast` (nothing is run) and writes `inventory-0.9.0post1.json`: every panel, tool, menu, operator and property group, with labels and tooltips. `tabs-0.9.0post1.json` holds the Properties editor's tab, sub-tab and panel order. `build_reference.py --docs docs` turns both into `docs/reference/`, linking each panel to the chapters that describe it. Rerun both after a Bonsai upgrade.

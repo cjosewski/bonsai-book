@@ -141,6 +141,20 @@ nav:
       - part-8-extending/45-git-and-revisions.md
       - part-8-extending/46-visualization-in-cycles.md
       - part-8-extending/47-automating-the-book.md
+  - Reference:
+      - reference/index.md
+      - reference/project-overview.md
+      - reference/object-information.md
+      - reference/geometry-and-materials.md
+      - reference/drawings-and-documents.md
+      - reference/services-and-systems.md
+      - reference/structural-analysis.md
+      - reference/costing-and-scheduling.md
+      - reference/facility-management.md
+      - reference/quality-and-coordination.md
+      - reference/toolbar-tools.md
+      - reference/viewport-panels-and-menus.md
+      - reference/operator-index.md
   - Appendices:
       - appendices/index.md
       - appendices/hotkeys.md
