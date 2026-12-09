@@ -36,7 +36,7 @@ The beam's analytical line is at its centroid, 3.53 m: the underside at 3.28 m p
 
 If you're starting here, open [`33-work-schedule.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/33-work-schedule.ifc).
 
-1. Open the **Structural** tab and find **Structural Analysis Models**.
+1. Open the **Structural Analysis** tab and find **Structural Analysis Models**.
 2. Click the pencil to load the list, then the **+**. Bonsai adds a model of type `LOADING_3D` and opens its attributes.
 3. Set **Name** to `Frame B, ground floor` and confirm with the tick.
 
@@ -126,7 +126,7 @@ Results can come back the same way: IFC has entities for reactions and internal 
 
 ## The structural panels in full
 
-### In the Structural tab
+### In the Structural Analysis tab
 
 **Structural Analysis Models.** *N Structural Analysis Models Found* and a **pencil** to load the list; while it's open, **+** adds a model and the cross closes the list. Each model has a **pencil** for its attributes (**Name**, **PredefinedType**, **OrientationOf2DPlane** and others) and **X**. With an object selected, each row also has a keyframe icon: hollow to **assign** the selected objects to that model, filled to **unassign** them.
 

@@ -12,7 +12,7 @@ The *Structural Analysis* tab of the Properties editor, in Bonsai's own order: e
 
 *Structural Analysis › Structural › Structural Analysis Models*
 
-Described in [Chapter 34: Structural analysis models › In the Structural tab](../part-6-analysis/34-structural-analysis.md#in-the-structural-tab); [Chapter 34: Structural analysis models › Add members and connections with a script](../part-6-analysis/34-structural-analysis.md#add-members-and-connections-with-a-script).
+Described in [Chapter 34: Structural analysis models › In the Structural Analysis tab](../part-6-analysis/34-structural-analysis.md#in-the-structural-analysis-tab); [Chapter 34: Structural analysis models › Add members and connections with a script](../part-6-analysis/34-structural-analysis.md#add-members-and-connections-with-a-script).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |
@@ -29,7 +29,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 
 *Structural Analysis › Structural › Show Loads*
 
-Described in [Chapter 34: Structural analysis models › In the Structural tab](../part-6-analysis/34-structural-analysis.md#in-the-structural-tab); [Chapter 34: Structural analysis models › Show the loads](../part-6-analysis/34-structural-analysis.md#show-the-loads).
+Described in [Chapter 34: Structural analysis models › In the Structural Analysis tab](../part-6-analysis/34-structural-analysis.md#in-the-structural-analysis-tab); [Chapter 34: Structural analysis models › Show the loads](../part-6-analysis/34-structural-analysis.md#show-the-loads).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |
@@ -47,7 +47,7 @@ Described in [Chapter 34: Structural analysis models › In the Structural tab](
 
 *Structural Analysis › Structural › Structural Load Cases*
 
-Described in [Chapter 34: Structural analysis models › In the Structural tab](../part-6-analysis/34-structural-analysis.md#in-the-structural-tab); [Chapter 34: Structural analysis models › Loads](../part-6-analysis/34-structural-analysis.md#loads).
+Described in [Chapter 34: Structural analysis models › In the Structural Analysis tab](../part-6-analysis/34-structural-analysis.md#in-the-structural-analysis-tab); [Chapter 34: Structural analysis models › Loads](../part-6-analysis/34-structural-analysis.md#loads).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |
@@ -77,7 +77,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 
 *Structural Analysis › Structural › Structural Loads*
 
-Described in [Chapter 34: Structural analysis models › In the Structural tab](../part-6-analysis/34-structural-analysis.md#in-the-structural-tab); [Chapter 34: Structural analysis models › Loads](../part-6-analysis/34-structural-analysis.md#loads).
+Described in [Chapter 34: Structural analysis models › In the Structural Analysis tab](../part-6-analysis/34-structural-analysis.md#in-the-structural-analysis-tab); [Chapter 34: Structural analysis models › Loads](../part-6-analysis/34-structural-analysis.md#loads).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |
@@ -100,7 +100,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 
 *Structural Analysis › Structural › Boundary Conditions*
 
-Described in [Chapter 34: Structural analysis models › In the Structural tab](../part-6-analysis/34-structural-analysis.md#in-the-structural-tab).
+Described in [Chapter 34: Structural analysis models › In the Structural Analysis tab](../part-6-analysis/34-structural-analysis.md#in-the-structural-analysis-tab).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |
