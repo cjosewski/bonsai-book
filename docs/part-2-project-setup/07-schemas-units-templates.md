@@ -15,7 +15,7 @@ The schema is the version of IFC the file follows. It decides which classes and 
 | **IFC4X3** | Infrastructure: roads, railways, bridges, ports, and alignments. It's IFC4 extended for civil works. The wizard lists it as **IFC4X3**; the file says `IFC4X3_ADD2`. |
 
 !!! note "Why the schema is hard to change later"
-    A schema isn't a file format setting like a PDF version. Classes and attributes differ between schemas, so converting a model means mapping one set onto another, and anything without a match is lost or approximated. IfcOpenShell can migrate files between schemas (see Part 8), but treat it as a repair, not a workflow. Pick the schema at the start.
+    A schema isn't a file format setting like a PDF version. Classes and attributes differ between schemas, so converting a model means mapping one set onto another, and anything without a match is lost or approximated. Bonsai can migrate a file to another schema (see [Changing the schema or units later](#changing-the-schema-or-units-later)), but treat it as a repair, not a workflow. Pick the schema at the start.
 
 If you're unsure, choose IFC4. Ask the people receiving your model before you choose anything else, and write their answer into the project's BIM execution plan if it has one.
 
@@ -25,7 +25,7 @@ IFC stores a unit for each kind of quantity: length, area, volume, and so on. Ev
 
 The reference building uses metres for length, square metres for area and cubic metres for volume. Many architects model in millimetres instead. Both are fine. What matters is that you choose once, before you model, and that you tell your collaborators.
 
-This edition doesn't test changing units after modelling has started. Set them now.
+Changing units after modelling has started is possible, and covered at the end of this chapter, but it rewrites every length in the file. Set them now.
 
 ## Create the project with the wizard
 
@@ -74,7 +74,7 @@ The project's default name, *My Project*, will appear in every file you export a
 
 1. In the Outliner, click **IfcProject/My Project**.
 2. Open *Properties › Object Information*. The **Object** panel shows `IfcProject`.
-3. In **Object Attributes**, click the **edit** icon (pencil).
+3. In **Object Attributes**, click **Edit**.
 4. Set:
     - **Name**: `KMU`. A short code works best here, because many tools show only this field.
     - **LongName**: `Karlsruhe mixed-use building`.
@@ -85,12 +85,115 @@ The project's default name, *My Project*, will appear in every file you export a
 
 The circle beside each attribute shows whether it has a value. A filled circle means it's set. A highlighted, empty circle means it's empty (*null* in IFC terms). Clicking the circle switches between the two.
 
+## Check the units: the Units panel
+
+The wizard has set the units, but it's worth knowing where to see and change them. Open *Project Overview › Geometry › Units*. It starts collapsed. Expand it and you'll see a summary:
+
+- **N Units Found**: how many units the file defines. A new project has many, one for each kind of quantity IFC knows about (length, area, volume, plane angle, mass, time, temperature and so on).
+- **Length Unit**, **Area Unit** and **Volume Unit**: the three the model uses most.
+
+Two buttons sit on the summary row:
+
+| Button | What it does |
+| --- | --- |
+| Pencil (**Load Units**) | Opens the full list of units for editing |
+| Spanner (**Assign Scene Units**, in the full list) | Creates units from Blender's own scene unit settings and makes them the project's defaults. Only useful if you've set Blender's units up first |
+
+The full list has one row per unit, with its kind (such as *LENGTHUNIT*) and its name (such as *METRE*). On each row:
+
+| Control | What it does |
+| --- | --- |
+| Diamond | Filled: this is the project's default unit for its kind. Empty: it's defined but not used. Click to switch. Only one unit of each kind can be the default |
+| Pencil | Edits the unit's attributes, such as an SI prefix (*MILLI*) or a name. Tick to save, cross to cancel |
+| **X** | Removes the unit |
+
+Above the list, a drop-down and **+** add a new unit. Choose the kind of unit first:
+
+- **IfcSIUnit**: a metric unit, such as millimetres or kilograms. Pick which quantity it measures.
+- **IfcConversionBasedUnit**: a unit defined by conversion from an SI unit, such as feet, inches, square feet or degrees. Pick it from the second list.
+- **IfcMonetaryUnit**: a currency, for cost schedules ([Chapter 32](../part-6-analysis/32-cost-schedules.md)).
+- **IfcContextDependentUnit**: a unit that only makes sense on this project, such as "pallets".
+
+The cross on the summary row closes the full list.
+
+!!! warning "Editing a unit relabels, it doesn't convert"
+    Changing the default length unit here only changes the label. Every number stays the same, so a 6 m wall becomes a 6 mm wall. To convert a model to another unit, use the **ConvertLengthUnit** recipe described [later in this chapter](#convert-the-length-unit).
+
+## Representation contexts
+
+IFC can store several shapes for one element: a 3D body, a centre line, a 2D plan symbol and so on ([Chapter 1](../part-1-foundations/01-bim-and-ifc.md#representations-and-contexts)). Each shape belongs to a **representation context**, which says what kind of shape it is. A new Bonsai project starts with the contexts most projects need. You'll see them in *Project Overview › Geometry › Geometric Representation Contexts*.
+
+There are two top-level contexts, each in a box of its own:
+
+- **Model**, for 3D shapes. Its sub-contexts are *Body* (the 3D shape you see), *Axis* (centre lines of walls, beams and so on), *Box* (a bounding box), *Profile*, and *Annotation* sub-contexts for sections, elevations, plans and 3D views.
+- **Plan**, for 2D shapes drawn on plans. Its sub-contexts are *Axis*, *Body* and *Annotation* for plans and reflected ceiling plans.
+
+Each sub-context row shows three things: the **context identifier** (such as *Body*), the **target view** (such as *MODEL_VIEW* or *PLAN_VIEW*), and, if set, the **scale** it's meant for (such as 1:100). The buttons:
+
+| Control | What it does |
+| --- | --- |
+| Drop-down and **+** at the top | Adds a new top-level context: **Model** or **Plan** |
+| Two drop-downs and **+** inside a box | Adds a sub-context: pick an identifier (such as *Body*, *Axis*, *Box*, *FootPrint*, *Reference*, *Clearance*, *CoG*, *Profile*, *SurveyPoints* or *Lighting*) and a target view (such as *MODEL_VIEW*, *PLAN_VIEW*, *SECTION_VIEW* or *ELEVATION_VIEW*) |
+| Pencil | Edits the context's attributes, such as its scale |
+| **X** | Removes the context, its sub-contexts, and every shape stored in them |
+
+Leave the defaults alone for now. Later chapters add to them where they need to, such as a coarser plan symbol for a door at 1:100.
+
 ## Save the file
 
 Choose **File › Save IFC Project** (++ctrl+s++) and save as `07-project-setup.ifc`.
 
 !!! tip "Look inside"
     IFC is a text file. Open `07-project-setup.ifc` in any text editor. Near the top you'll find your names in the `FILE_NAME` line, and further down an `IFCPROJECT` line with `'KMU'` and `'Karlsruhe mixed-use building'`. It's worth doing once, so the file stops being a black box.
+
+## Changing the schema or units later
+
+Sometimes you have to change them after all. A consultant sends a model in IFC2X3 and millimetres, or a client asks for your model in millimetres. Bonsai runs two IfcOpenShell recipes for this from the **Patch** panel: **Migrate** changes the schema, and **ConvertLengthUnit** changes the length unit. [Chapter 38](../part-7-coordination/38-merging-and-patching.md) covers the Patch panel in full; this section uses only these two recipes.
+
+Try them on a file you won't need afterwards, such as `bike-shed-ifc2x3.ifc`: a bike shed at the back of the plot as older software exports it, in IFC2X3, with lengths in millimetres and four brick walls. It isn't part of the reference building, and nothing here changes `07-project-setup.ifc`.
+
+[Download bike-shed-ifc2x3.ifc](../downloads/bike-shed-ifc2x3.ifc){ .md-button .md-button--primary download="bike-shed-ifc2x3.ifc" }
+
+### The Patch panel
+
+The **Patch** panel is in *Properties › Quality and Coordination › Quality Control*. Its controls, from the top:
+
+| Control | What it does |
+| --- | --- |
+| **Recipes** | Which recipe to run. Type to search the list |
+| **Load from Memory** | Only shown when a project is open. Ticked, the recipe works on the open model instead of a file |
+| **IFC Patch Input IFC**, with a folder button | The file to read. Hidden when **Load from Memory** is ticked |
+| **IFC Patch Output IFC**, with a folder button | The file to write. Only shown for recipes that write a file |
+| **Preset**, with **+** and **−** | Saves the recipe's current settings under a name so you can reuse them, or removes the selected preset |
+| The recipe's own settings | Depend on the recipe. For Migrate, **Schema**. For ConvertLengthUnit, **Unit** |
+| **Execute IFCPatch** | Runs the recipe |
+
+### Migrate the schema
+
+1. Open *Properties › Quality and Coordination*, and expand **Patch** in the **Quality Control** sub-tab.
+2. Set **Recipes** to **Migrate**. Leave **Load from Memory** unticked, so the recipe reads and writes files rather than the open model.
+3. Set **IFC Patch Input IFC** to `bike-shed-ifc2x3.ifc`, and **IFC Patch Output IFC** to a new file, `bike-shed-ifc4.ifc`. Never write over the input.
+4. Set **Schema** to **IFC4** and click **Execute IFCPatch**.
+
+![Screenshot 07-04 · The Patch panel set to migrate the bike shed to IFC4](images/07-04-patch-migrate.png){ width="612" }
+
+The status bar reports *Migrate patch executed successfully*. The system console lists attributes it couldn't fill, such as *Unable to find equivalent attribute of Category*: those are attributes IFC4 added, left empty because IFC2X3 had nothing to put in them. They're information, not errors.
+
+### Convert the length unit
+
+1. Set **Recipes** to **ConvertLengthUnit**.
+2. Set the input to `bike-shed-ifc4.ifc` and the output to `bike-shed-ifc4-m.ifc`.
+3. Set **Unit** to **METER** and click **Execute IFCPatch**.
+4. Open `bike-shed-ifc4-m.ifc` with **File › Open IFC Project**.
+
+*Project Info* now reads IFC4, and a wall's *Derived Coordinates* read 6 m × 0.24 m × 2.4 m, the same walls as before in the new unit.
+
+### What to check after a conversion
+
+- **ConvertLengthUnit rewrites every length**: geometry, placements, storey elevations, layer thicknesses and length quantities. Areas and volumes have their own units and are left alone. With a map conversion ([Chapter 10](10-georeferencing.md)), it adjusts the scale between the model and the map, so the model stays in the right place. If the model has drawings, regenerate them and check their scales before you issue anything.
+- **Don't change the unit itself to convert.** As the [Units panel](#check-the-units-the-units-panel) section warns, that only relabels the numbers. Use ConvertLengthUnit, which rescales them.
+- **Upgrading is safe, downgrading isn't.** IFC2X3 to IFC4 maps everything, because IFC4 has an equivalent for nearly everything in IFC2X3. The other way round loses what IFC2X3 can't hold. Migrating the reference building from Chapter 16 to IFC2X3 stops with a list of what couldn't be converted: the column and beam profile sets and the map conversion. Keep your own model in IFC4, and if someone insists on IFC2X3, deliver a migrated copy and check it in their software.
+- **Check the result.** Open it, and validate it with *Quality and Coordination › Debug › Validate IFC File* before you rely on it. Both files in this section validate without errors.
 
 ## Common problems
 
@@ -102,6 +205,9 @@ Choose **File › Save IFC Project** (++ctrl+s++) and save as `07-project-setup.
 
 **The project name didn't change in the Outliner.**
 : Click **Save Attributes**. Until you do, edits in the attribute fields aren't written to the IFC.
+
+**Execute IFCPatch does nothing, or the output file isn't there.**
+: Check that the output path is a new file in a folder that exists, and that **Load from Memory** is unticked.
 
 ## Checkpoint
 

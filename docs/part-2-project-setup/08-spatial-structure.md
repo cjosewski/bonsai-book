@@ -88,7 +88,55 @@ The line above the class drop-down reads **Default: Ground Floor**. New elements
 
 To change it, highlight a storey in the list and click **Set Default**. Get into the habit of checking this line before you model: elements on the wrong storey are one of the most common errors in IFC models.
 
-The buttons on the **Set Default** row act on the highlighted container. They isolate it, so that only its contents show, and delete it. Hover over any button to see its name.
+Two buttons sit at the right of the **Set Default** row, and both act on the highlighted container: the object icon (**Select Container**) selects the storey itself in the Viewport, and the **X** (**Delete Container**) deletes it. [Chapter 5](../part-1-foundations/05-exploring-a-model.md#the-spatial-structure) describes every other control in this panel. If you turn on **Container hide/show/isolate** in Bonsai's preferences ([Chapter 2](../part-1-foundations/02-installation.md#extras)), three more buttons appear on this row to isolate, show or hide the whole storey.
+
+## Several buildings on one site
+
+The reference building stands alone, but many projects don't: a school with a separate sports hall, a housing scheme of several blocks, or a building with a car park beside it. Each building gets its own `IfcBuilding` under the site, with its own storeys. Don't model a second building as extra storeys of the first: schedules, quantities and other software group by building, and a storey called *Block B Level 1* in Building A ends up in Building A's totals.
+
+To add a building, highlight **Site** in the Spatial Decomposition list, choose `IfcBuilding` in the drop-down and click **+**. Add its storeys under it as you did for Building A. A storey's elevation is measured from its building, so two buildings on a sloping site can each have a *Ground Floor* at 0.
+
+Outdoor areas that belong to the project, such as a yard, a car park or a garden, are spatial elements too. Under a site, the drop-down also offers `IfcExternalSpatialElement` for them. Paving, fences and planting can then be contained in the yard instead of in a storey, or directly in the site if you don't need the subdivision.
+
+![Screenshot 08-03 · A second building and a yard added under the site, for illustration](images/08-03-a-second-building-and-a-yard.png){ width="612" }
+
+The screenshot shows a *Bike Shed* building and a *Yard* added to a copy of the reference model. Don't add them to yours. Chapter 42, in the Intermediate volume, sets up the Rheinhafen Quarter with two buildings and a bridge between them, and works through what that changes.
+
+## Fixing a spatial tree you've received
+
+Models from other people often arrive with elements on the wrong storey, or a storey under the wrong building. Both are fixed in *Object Information*, and neither moves anything: an element keeps its position and only its container changes.
+
+**An element on the wrong storey.** Select it and open the **Spatial Container** panel, which shows its storey.
+
+1. Click the **edit** icon (pencil).
+2. Pick the right storey in the field that appears.
+3. Click the **tick**.
+
+To move several elements at once, select them all, with the one you edit last as the active object: the tick assigns every selected element. The **select similar** icon in the same panel selects everything in the element's current container, which is the quick way to move a whole misplaced floor.
+
+**A storey under the wrong building.** Select the storey in the Outliner and open the **Aggregates** panel, which shows the building it belongs to.
+
+1. Click the **edit** icon (pencil).
+2. Set **Whole** to the right building.
+3. Click **Assign Object To Aggregation**.
+
+The **Aggregates** panel, from the top:
+
+| Control | What it does |
+| --- | --- |
+| **Aggregate Decorator** (eye) | Draws lines in the Viewport from each part to its whole. The same switch as *Aggregate* in Bonsai Decorators ([Chapter 3](../part-1-foundations/03-interface.md#the-viewport-header)) |
+| The whole's name, with an up arrow | What this element is part of, such as *IfcBuilding/Building A*. It reads *No Whole Relationship Found* if it isn't part of anything |
+| Object icon | Selects the whole |
+| Arrow | Selects the whole and all its parts |
+| Pencil | Changes the whole. Two fields appear: **Whole** sets what this element belongs to, and **Or Part** instead adds another element as a part of this one. The tick (**Assign Object To Aggregation**) saves, the cross cancels |
+| **+** (**Add Aggregate**) | Makes a new whole, such as an `IfcElementAssembly`, around the selected elements. It asks for a class and a name |
+| **X** (**Unassign Object From Aggregation**) | Takes the element out of its whole |
+| *N Parts*, with a down arrow | How many parts this element has. The arrow beside it selects them all |
+
+The panel works the same way for spatial elements and for assemblies such as a stair with its flights and railings (Part 3).
+
+!!! tip "Fix it once, at the source"
+    If a consultant's model keeps arriving with the same mistakes, fixing it in every issue is wasted work. Tell them, and use an IDS ([Chapter 25](../part-4-data/25-ids-validation.md)) to check each new issue for it.
 
 ## Common problems
 
@@ -97,6 +145,9 @@ The buttons on the **Set Default** row act on the highlighted container. They is
 
 **The drop-down doesn't offer `IfcBuildingStorey`.**
 : The highlighted row isn't a building. Storeys can only go under buildings (or under other storeys).
+
+**After moving elements to another storey, they're still drawn at the old height.**
+: Changing the container doesn't move anything. If the elements should also go up or down, move them with ++g++ ++z++ and the height difference.
 
 **Another tool shows a storey at 0 m, but Bonsai shows the right height.**
 : That tool reads the `Elevation` attribute. Fill it in as described above.

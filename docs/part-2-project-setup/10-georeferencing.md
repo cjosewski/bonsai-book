@@ -62,6 +62,39 @@ The panel now shows the values read-only. The grid intersection A/01, which is t
 !!! note "Where do the real numbers come from?"
     The numbers above are illustrative. On a real project they come from the site survey: the surveyor gives you the map coordinates and height of a reference point you can find in the model, usually a grid intersection or a corner of the plot. Don't take them from an online map: online maps use a different CRS and are only accurate to a few metres.
 
+## The Georeferencing panel in full
+
+*Project Overview › Geometry › Georeferencing* has the main panel and four sub-panels, which start collapsed.
+
+### Georeferencing
+
+| Control | What it does |
+| --- | --- |
+| Eye, in the header (with **Size**) | Draws the model's coordinate axes and the north directions at the origin in the Viewport. **Size** scales the drawing. The same as *Georeference* in Bonsai Decorators ([Chapter 3](../part-1-foundations/03-interface.md#the-viewport-header)) |
+| Drop-down and **+** | Shown while the model isn't georeferenced. Choose how to georeference and click **+**. In IFC4 the only choice is **IfcMapConversion**. IFC4X3 adds others, such as **IfcRigidOperation**, a plain shift with no scale |
+| Pencil, on the **Projected CRS** row | Edits the CRS and the coordinate operation. The tick saves and the cross cancels |
+| **X**, on the **Projected CRS** row | Removes the georeferencing |
+| **Angle**, **XAxis Abscissa**, **XAxis Ordinate** | Three ways of entering the same thing, the direction of the model's X axis on the map. Type an angle and Bonsai fills in the other two. The round button beside them empties all three, which means "aligned with grid north" |
+| ***Angle to Grid North** | Read-only. The angle Bonsai works out from the values stored |
+
+Below the editing fields, every attribute of the CRS and the coordinate operation is listed with its unit.
+
+### Blender Coordinates
+
+Read-only. Where Blender's scene origin sits in the project's coordinates: its **Eastings**, **Northings** and **OrthogonalHeight**, and the **Angle to Grid North**. They're zero unless Bonsai moved the model near Blender's origin when it opened (see *False Origin Mode* in [Chapter 5](../part-1-foundations/05-exploring-a-model.md#advanced-load-settings)). Then the panel also says **Temporary Offset Is Active**. The offset is only for display, and isn't saved to the IFC.
+
+### World Coordinate System
+
+The project's own coordinate system. Normally it reads **No WCS Transformation**, which is what you want. If a file arrives with **Unrecommended Transformation Found**, its world coordinate system is shifted or rotated, which some software mishandles. The pencil lets you edit its **X**, **Y**, **Z** and **Rotation**. Leave it alone unless you know why it was set.
+
+### True North
+
+The direction of true north, for sun studies. It reads **No True North Found** until you set it. The pencil edits it as an **Angle** or as **Abscissa** and **Ordinate**, the **X** removes it, and ***Angle to True North** shows the angle Bonsai works out.
+
+### Georeferencing Calculator
+
+Converts single points between coordinate systems. Type **Local** coordinates and the **Map** coordinates update, or the other way round. The target button beside **Local** fills it in from the 3D cursor. If Blender's display is offset, a **Blender** row appears as well. Use it to check a point against the survey: put the 3D cursor on a grid intersection, click the target button, and compare the map coordinates with the surveyor's.
+
 ## Georeferencing in IFC2X3
 
 IFC2X3 has no `IfcMapConversion` or `IfcProjectedCRS`. Bonsai can store the same information in property sets instead, a workaround published by buildingSMART, and shows **IFC2X3 Fallback In Use** when it does. Not every program reads that workaround. If georeferencing matters, use IFC4.

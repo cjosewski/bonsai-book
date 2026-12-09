@@ -40,12 +40,25 @@ The Outliner now has an **IfcGrid/Grid** object and seven **IfcGridAxis** object
 !!! warning "Adjust it now"
     The **Adjust Last Operation** panel only works for the operation you just did. Once you do something else, the panel changes, and you'd have to delete the grid and add it again.
 
-## Show, hide and lock the grid
+## The Grids panel
 
-The **Grids** header has two toggles:
+The **Grids** panel, in *Project Overview › Spatial*, has just three controls:
 
-- The **eye** shows and hides all grids.
-- The **padlock** stops you from selecting grid axes by accident while you model. Leave it on unless you're editing the grid.
+| Control | What it does |
+| --- | --- |
+| **Add Grids** | Adds a new grid in the default container, with the spacing and number of axes you set in **Adjust Last Operation**: **U Spacing**, **Number of U Grids**, **V Spacing** and **Number of V Grids** |
+| Eye, in the header | Shows or hides every grid in the model |
+| Padlock, in the header | Stops grid axes from being selected by accident |
+
+## Change an axis
+
+Each axis is an object of its own, so you can change one without touching the others. Unlock the grid first (the padlock in the **Grids** header), then click the axis.
+
+- **Rename it:** in *Object Information › Object Attributes*, click **Edit** and change **AxisTag**. **SameSense** says whether the axis runs in the same direction as its line was drawn. Leave it alone.
+- **Move or lengthen it:** press ++tab++ to enter IFC Edit Mode, move the end points, and press ++tab++ again to save. Bonsai writes the new line back to the grid.
+- **Delete it:** press ++x++. Bonsai won't delete the last U or last V axis of a grid. Delete the whole grid instead.
+
+Lock the grid again when you've finished.
 
 ## Naming conventions
 

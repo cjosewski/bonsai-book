@@ -23,14 +23,14 @@ Bonsai ships with several libraries, including:
 | IFC4 Furniture Library | Furniture |
 | IFC4 Entourage Library, IFC4 Landscape Library | Entourage and landscape objects |
 
-IFC2X3 and IFC4X3 versions of the demo library are included too.
+IFC2X3 and IFC4X3 versions of the demo library are included too. The drop-down only offers libraries in the same schema as your project.
 
 ## Append types from the demo library
 
 If you're starting here, open [`10-georeferenced.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/10-georeferenced.ifc).
 
 1. Open *Project Overview › Project Setup › Project Library*.
-2. In the drop-down at the top, choose **IFC4 Demo Library**. To use a library file of your own, click the **folder** icon instead and browse to it.
+2. In the drop-down at the top, choose **IFC4 Demo Library**. To use a library file of your own, choose **Custom Library** instead, then click the **folder** icon beside it and browse to the file.
 3. The second row shows the file that's loaded, *IFC4 Demo Library - IFC4*. The drop-down under it chooses one of the file's project libraries. This file has one: **Bonsai Demo Library**.
 4. The list shows `IfcTypeProduct`. Click the **triangle** beside it to open it, and you'll see one row per type class, with a count on each.
 5. Open `IfcWallType`. Click the **paperclip** (append) button on **WAL200**.
@@ -55,6 +55,34 @@ Each type brought its material definition:
 | DT01 | `IfcDoorType` | None |
 
 The demo library's layers all use a placeholder material called *Unknown*. That's fine for learning. For a real project, you'd give each type real materials, such as concrete, masonry or insulation, with their own layers. Part 3 covers that.
+
+## The Project Library panel in full
+
+From the top:
+
+| Control | What it does |
+| --- | --- |
+| Library drop-down | Bonsai's own libraries in your project's schema, and **Custom Library** for a file of your own |
+| Folder (**Select Library File**) | Only shown for **Custom Library**. Opens a library file. ++alt++-click reloads the file that's already loaded, after you've changed it outside Blender |
+| The loaded file's name and schema | Or *No Library Loaded* |
+| **Append Library Element By Query** (paperclip on this row) | Appends every library element that matches a query you type, such as `IfcWallType`, in one go |
+| **Save Library File** (export icon) | Writes changes you've made to the library itself, such as declarations, back to the library file |
+| Project library drop-down | Which `IfcProjectLibrary` in the file to browse. A file can have several, nested inside each other |
+| **+** (**Add Project Library**) | Adds a new project library inside the file. Not offered for IFC2X3 libraries |
+| Pencil and **X** | Edit the selected project library's name and other attributes, and its **Parent Library**, or remove it |
+| Tree icon (**Show Library Tree**) | Switches the list between the project libraries' hierarchy and a flat list of asset classes |
+| Breadcrumb, such as *IfcWallType* or *Top Level Assets*, with back and refresh buttons | Where you are in the list. The back arrow goes up a level, and refresh reloads the list |
+
+Each row of the list has:
+
+| Control | What it does |
+| --- | --- |
+| Triangle | Opens a class or a sub-library |
+| Name | Double-click to rename the element in the library. **Save Library File** keeps the change |
+| Number | How many assets are inside |
+| Diamond (**Assign Library Declaration**) | Declares the element as part of the selected project library, so other people browsing the file see it in that library. Filled means declared, and clicking again removes the declaration |
+| Paperclip (**Append Library Element**) | Copies the element into your project, with everything it needs. ++alt++-click to make new copies of its materials, profiles and styles even if ones with the same name already exist |
+| Tick | The element is already in your project |
 
 ## Building your own office library
 
@@ -81,4 +109,4 @@ That's the reference project set up: schema and units, a named project, a spatia
 
 ## Next
 
-Part 3 · Building elements. Until it's written, the [glossary](../appendices/glossary.md) and the [further resources](../appendices/further-resources.md) are good places to keep reading.
+[Part 3 · Building elements](../part-3-building-elements/index.md) starts with [Chapter 12](../part-3-building-elements/12-walls.md): the exterior walls.
