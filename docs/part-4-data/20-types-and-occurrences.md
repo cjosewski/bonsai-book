@@ -110,7 +110,7 @@ Layered and profiled elements get their material set from the new type. Check th
 
 ## Checkpoint
 
-[`20-types.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/20-types.ifc): everything from Chapter 20, with occurrences named after their types, and the unused types, materials and styles purged.
+[`20-types.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/20-types.ifc): everything from Chapter 19, with occurrences named after their types, and the unused types, materials and styles purged.
 
 ## Next
 
