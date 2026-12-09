@@ -8,7 +8,9 @@ Before you build a model, learn to read one. This is also the skill you'll use m
 
 We'll use **AC20-FZK-Haus**, a small two-storey house published by the Karlsruhe Institute of Technology and widely used as an IFC test file. Its names and properties are in German, which is good practice, because real projects often arrive in languages you don't read.
 
-[Download AC20-FZK-Haus.ifc](https://www.ifcwiki.org/images/e/e3/AC20-FZK-Haus.ifc){ .md-button }
+[Download AC20-FZK-Haus.ifc](../downloads/AC20-FZK-Haus.ifc){ .md-button .md-button--primary download="AC20-FZK-Haus.ifc" }
+
+The button downloads the file (about 2.5 MB) straight from this book. Save it somewhere you'll find it again, such as a `Bonsai samples` folder in your Documents. The model is published by KIT on the IFC Wiki, where you can also [get the original](https://www.ifcwiki.org/images/e/e3/AC20-FZK-Haus.ifc).
 
 For more sample files, see the [OSArch AEC Open Data directory](https://wiki.osarch.org/aec-open-data-directory/).
 
