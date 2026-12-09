@@ -212,7 +212,7 @@ Types whose occurrences vary in size, like most wall and slab types, usually hav
 
 ### Location
 
-The **Spatial Container** panel shows which storey (or space) the element belongs to.
+The **Spatial Container** panel, just below **Type** in the same *Object* sub-tab, shows which storey (or space) the element belongs to. It's only there for physical elements, annotations and grids: select a storey or a space and the panel disappears, because those *are* containers. Their place in the tree is in *Project Overview › Spatial › Spatial Decomposition*.
 
 ![Screenshot 05-08 · The wall's spatial container](images/05-08-spatial-container.png){ width="607" }
 
