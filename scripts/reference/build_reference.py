@@ -301,6 +301,14 @@ def walk_panels(inv, chapters, out_dir, panels, path, level):
     return "".join(out)
 
 
+def studio_tip(out_dir, name, what):
+    """A pointer to the Studio in full page of the same name, if the book has one."""
+    studio = out_dir.parent / "studio" / (slugify(name) + ".md")
+    if not studio.exists():
+        return ""
+    return f"!!! tip \"With screenshots\"\n    [Studio in full › {name}](../studio/{studio.name}) describes {what}.\n\n"
+
+
 def tab_page(inv, chapters, out_dir, tab, subtabs):
     name = TAB_NAMES[tab]
     parts = [f"# {name}\n\n", GENERATED]
@@ -310,6 +318,7 @@ def tab_page(inv, chapters, out_dir, tab, subtabs):
         "follow their parent. What a panel shows at any moment depends on what's selected and on "
         "the project, so no single screen has all of it.\n\n"
     )
+    parts.append(studio_tip(out_dir, name, "this tab panel by panel, with a screenshot of every panel in each of its states"))
     parts.append("**Sub-tabs:** " + " · ".join(f"[{s['label']}](#{slugify(s['label'])})" for s in subtabs) + "\n\n")
     for s in subtabs:
         parts.append(f"## {s['label']}\n\n")
@@ -326,6 +335,8 @@ def tools_page(inv, chapters, out_dir):
         "Hotkeys work while the pointer is over the Viewport. Blender's own keys are in "
         "[Appendix: Hotkeys](../appendices/hotkeys.md).\n\n"
     )
+    parts.append(studio_tip(out_dir, "Toolbar tools", "each tool with nothing selected and with elements "
+                            "selected, with a screenshot of each"))
     multi = next(t for t in tools if t["bl_label"] == "Multi Object Tool")
     element_tools = [t for t in tools if t.get("ifc_element_type") not in (None, "all") and "ui" not in t]
     others = [t for t in tools if t not in element_tools]
@@ -377,7 +388,10 @@ def tools_page(inv, chapters, out_dir):
 
 def viewport_page(inv, chapters, out_dir):
     parts = ["# Viewport panels and menus\n\n", GENERATED]
-    parts.append("Panels Bonsai adds outside the Properties editor, and its menus.\n\n## Panels\n\n")
+    parts.append("Panels Bonsai adds outside the Properties editor, and its menus.\n\n")
+    parts.append(studio_tip(out_dir, "Viewport panels and menus", "Bonsai's additions to the Viewport and to "
+                            "Blender's menus, with a screenshot of each"))
+    parts.append("## Panels\n\n")
     for p in inv.data["panels"]:
         if p.get("bl_space_type") == "PROPERTIES" or p["class"] == "BIM_PT_fatal_error":
             continue
@@ -428,6 +442,8 @@ def index_page(tabs):
         "- [Viewport panels and menus](viewport-panels-and-menus.md): Bonsai's panels outside the "
         "Properties editor, and its menus.\n",
         "- [Operator index](operator-index.md): every command, with the identifier scripts use.\n\n",
+        "[Studio in full](../studio/index.md) covers the same ground with a screenshot of every panel, tool "
+        "and menu, and adds Bonsai's preferences.\n\n",
         "**Tabs:** " + " · ".join(f"[{TAB_NAMES[t]}]({TAB_FILES[t]})" for t in tabs) + "\n\n",
         "## Reading an entry\n\n",
         "Each panel starts with its path, as in *Project Overview › Spatial › Spatial Decomposition*, "

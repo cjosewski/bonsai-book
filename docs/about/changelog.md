@@ -7,6 +7,15 @@ hide:
 
 What changed in each update of this edition, newest first.
 
+## 2026-12-10: Release 1.25, Studio in full
+
+- New part, [*Studio in full*](../studio/index.md): every tab of the Properties editor panel by panel, in Bonsai's own order, then the toolbar tools, what Bonsai adds to the Viewport and to Blender's menus, and Bonsai's preferences. 12 pages and 313 screenshots, every panel shown in each of its states with its buttons, fields and lists numbered and explained, all checked against the Bonsai 0.9.0post1 source.
+- The screenshots are taken by script from the KMU reference building as the book's second edition builds it. Two places differ from this edition's model, and the Studio pages say where: the stair arrow from Chapter 27 and the members of Chapter 34's analysis model.
+- Bugs found along the way are noted on the pages, among them **Add Ceiling From Cursor** failing when anything is selected, and Brick relation types missing from their list.
+- Each [Reference](../reference/index.md) page now links to its *Studio in full* page.
+- This book now has release numbers. 1.25 is the first; [This edition](edition.md#releases) lists what 1.5 and 1.75 add.
+- Fixed: two Part 2 screenshots, 07-04 and 08-03, were missing since the chapters were reworked.
+
 ## 2026-12-09: Bonsai Viewer and Bonsai Web
 
 - Bonsai is three applications: **Studio** (the Blender add-on), **Viewer** and **Web**. The home page and Chapters 1 and 2 now say so, and "Bonsai" on its own means Studio.

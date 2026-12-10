@@ -39,6 +39,7 @@ extra:
   # Cloudflare Web Analytics site token (public; it ends up in every page). Empty: off.
   cloudflare_web_analytics: "5f2ca1381ed5420c970b0c54998bc32a"
   edition:
+    release: "1.25"
     bonsai: "0.9.0post1"
     blender: "5.2"
     blender_supported: "5.1 or 5.2"
@@ -146,6 +147,20 @@ nav:
       - part-8-extending/45-git-and-revisions.md
       - part-8-extending/46-visualization-in-cycles.md
       - part-8-extending/47-automating-the-book.md
+  - Studio in full:
+      - studio/index.md
+      - studio/project-overview.md
+      - studio/object-information.md
+      - studio/geometry-and-materials.md
+      - studio/drawings-and-documents.md
+      - studio/services-and-systems.md
+      - studio/structural-analysis.md
+      - studio/costing-and-scheduling.md
+      - studio/facility-management.md
+      - studio/quality-and-coordination.md
+      - studio/toolbar-tools.md
+      - studio/viewport-panels-and-menus.md
+      - studio/preferences.md
   - Reference:
       - reference/index.md
       - reference/project-overview.md

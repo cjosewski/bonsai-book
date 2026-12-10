@@ -4,6 +4,9 @@
 
 The tools Bonsai adds to the 3D Viewport's toolbar. Choose one, and its settings and commands appear in the tool header above the Viewport, and in the sidebar's *Tool* tab. Hotkeys work while the pointer is over the Viewport. Blender's own keys are in [Appendix: Hotkeys](../appendices/hotkeys.md).
 
+!!! tip "With screenshots"
+    [Studio in full › Toolbar tools](../studio/toolbar-tools.md) describes each tool with nothing selected and with elements selected, with a screenshot of each.
+
 ## CAD Tool
 
 Gives you CAD authoring related superpowers.

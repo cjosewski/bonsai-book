@@ -9,6 +9,8 @@ This part lists every panel, button, setting and tool Bonsai 0.9.0post1 has, in 
 - [Viewport panels and menus](viewport-panels-and-menus.md): Bonsai's panels outside the Properties editor, and its menus.
 - [Operator index](operator-index.md): every command, with the identifier scripts use.
 
+[Studio in full](../studio/index.md) covers the same ground with a screenshot of every panel, tool and menu, and adds Bonsai's preferences.
+
 **Tabs:** [Project Overview](project-overview.md) · [Object Information](object-information.md) · [Geometry and Materials](geometry-and-materials.md) · [Drawings and Documents](drawings-and-documents.md) · [Services and Systems](services-and-systems.md) · [Structural Analysis](structural-analysis.md) · [Costing and Scheduling](costing-and-scheduling.md) · [Facility Management](facility-management.md) · [Quality and Coordination](quality-and-coordination.md)
 
 ## Reading an entry

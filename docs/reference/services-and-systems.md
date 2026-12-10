@@ -4,6 +4,9 @@
 
 The *Services and Systems* tab of the Properties editor, in Bonsai's own order: each sub-tab, then each panel in it, with every button and setting the panel can show. Panels nested inside others follow their parent. What a panel shows at any moment depends on what's selected and on the project, so no single screen has all of it.
 
+!!! tip "With screenshots"
+    [Studio in full › Services and Systems](../studio/services-and-systems.md) describes this tab panel by panel, with a screenshot of every panel in each of its states.
+
 **Sub-tabs:** [Services](#services) · [Zones](#zones) · [Solar Analysis](#solar-analysis) · [Lighting](#lighting)
 
 ## Services

@@ -4,6 +4,9 @@
 
 Panels Bonsai adds outside the Properties editor, and its menus.
 
+!!! tip "With screenshots"
+    [Studio in full › Viewport panels and menus](../studio/viewport-panels-and-menus.md) describes Bonsai's additions to the Viewport and to Blender's menus, with a screenshot of each.
+
 ## Panels
 
 ### Architectural
