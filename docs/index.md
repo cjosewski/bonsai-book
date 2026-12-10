@@ -36,4 +36,4 @@ Bonsai is three free, open-source applications from the IfcOpenShell project:
 
 ## Status of this edition
 
-This is the **first edition, in progress**, at **release 1.25**, written for **Bonsai 0.9.0post1 on Blender 5.2**. All eight parts are written and tested, and *Studio in full* shows every panel, tool, menu and preference with screenshots; the book now moves to review. [This edition](about/edition.md) tracks what's done.
+This is the **first edition, in progress**, at **release 1.5**, written for **Bonsai 0.9.0post1 on Blender 5.2**. All eight parts are written and tested, and *Studio in full* shows every panel, tool, menu and preference with screenshots, and release 1.5 adds five sub-chapters that go deeper into snapping, clip boxes, assemblies, arrays and booleans; the book now moves to review. [This edition](about/edition.md) tracks what's done.

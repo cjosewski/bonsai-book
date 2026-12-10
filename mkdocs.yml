@@ -39,7 +39,7 @@ extra:
   # Cloudflare Web Analytics site token (public; it ends up in every page). Empty: off.
   cloudflare_web_analytics: "5f2ca1381ed5420c970b0c54998bc32a"
   edition:
-    release: "1.25"
+    release: "1.5"
     bonsai: "0.9.0post1"
     blender: "5.2"
     blender_supported: "5.1 or 5.2"
@@ -89,13 +89,16 @@ nav:
       - part-1-foundations/02-installation/1-bonsai-viewer.md
       - part-1-foundations/02-installation/2-bonsai-web.md
       - part-1-foundations/03-interface/index.md
+      - part-1-foundations/03-interface/1-snapping-and-viewport-aids.md
       - part-1-foundations/04-blender-for-cad-users.md
       - part-1-foundations/05-exploring-a-model/index.md
+      - part-1-foundations/05-exploring-a-model/1-clip-boxes-and-section-cutaways.md
       - part-1-foundations/06-first-project.md
   - "2 · Setup":
       - part-2-project-setup/index.md
       - part-2-project-setup/07-schemas-units-templates.md
       - part-2-project-setup/08-spatial-structure/index.md
+      - part-2-project-setup/08-spatial-structure/1-assemblies-and-nesting.md
       - part-2-project-setup/09-grids-and-levels.md
       - part-2-project-setup/10-georeferencing.md
       - part-2-project-setup/11-libraries.md
@@ -109,6 +112,8 @@ nav:
       - part-3-building-elements/17-coverings-and-finishes.md
       - part-3-building-elements/18-spaces-and-zones.md
       - part-3-building-elements/19-custom-elements/index.md
+      - part-3-building-elements/19-custom-elements/1-arrays.md
+      - part-3-building-elements/19-custom-elements/2-booleans-and-representation-items.md
   - "4 · Data":
       - part-4-data/index.md
       - part-4-data/20-types-and-occurrences.md

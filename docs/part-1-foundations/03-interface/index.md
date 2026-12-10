@@ -447,4 +447,4 @@ The Topbar and Status Bar can't be customised. If a layout works well for you, k
 
 Bonsai replaces several of Blender's standard hotkeys with IFC-aware versions, so that duplicating or deleting an element also updates the IFC data properly. The full list is in the [hotkeys appendix](../../appendices/hotkeys.md), and [Chapter 4](../04-blender-for-cad-users.md) explains why it matters.
 
-Next: [Blender essentials for CAD users](../04-blender-for-cad-users.md).
+Next: [3.1 Snapping and viewport aids](1-snapping-and-viewport-aids.md), then [Blender essentials for CAD users](../04-blender-for-cad-users.md).

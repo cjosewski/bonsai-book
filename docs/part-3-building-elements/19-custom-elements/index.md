@@ -131,4 +131,4 @@ That completes the building's elements for this edition: walls, slabs, columns a
 
 ## Next
 
-[Part 4 · Data](../../part-4-data/index.md) starts with [Chapter 20](../../part-4-data/20-types-and-occurrences.md): types and occurrences.
+Two sub-chapters go further with shapes: [19.1 Arrays](1-arrays.md) and [19.2 Booleans and representation items](2-booleans-and-representation-items.md). Then [Part 4 · Data](../../part-4-data/index.md) starts with [Chapter 20](../../part-4-data/20-types-and-occurrences.md): types and occurrences.

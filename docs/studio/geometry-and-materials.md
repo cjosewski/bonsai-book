@@ -231,7 +231,7 @@ Copies the element in a row, a grid or along a line, and keeps the copies in ste
 
 For an arrayed element, the panel shows the original (with **Regenerate Array**, **Select Array Parent** and **Select All Array Objects**), and each array layer with its count and its X, Y and Z offsets. Layers can be nested, so a row of copies can itself be copied into a grid. Editing a layer gives:
 
-- **Count**: how many copies.
+- **Count**: how many in all, the original included, so 3 makes two copies.
 - **Method**: **Offset** (each copy is the given distance from the last) or **Distribute** (the copies are spread evenly up to the given distance).
 - **Use Local Space**: measure the offsets along the element's own axes rather than the project's.
 - **X**, **Y**, **Z**: the offsets, each with a button that takes the value from the 3D cursor.

@@ -7,6 +7,17 @@ hide:
 
 What changed in each update of this edition, newest first.
 
+## 2026-12-10: Release 1.5, five sub-chapters
+
+- New sub-chapter [3.1, *Snapping and viewport aids*](../part-1-foundations/03-interface/1-snapping-and-viewport-aids.md): Bonsai's snapping, the Measure tool and its readouts, polyline measurements, the wall axis, bounding-box dimensions and Item Mode.
+- New sub-chapter [5.1, *Clip boxes and section cutaways*](../part-1-foundations/05-exploring-a-model/1-clip-boxes-and-section-cutaways.md): clip boxes from a storey or a selection, their panel, clipping planes, and temporary section cutaways.
+- New sub-chapter [8.1, *Assemblies and nesting*](../part-2-project-setup/08-spatial-structure/1-assemblies-and-nesting.md): aggregates and nests, aggregate mode, and the Aggregate Decorator.
+- New sub-chapter [19.1, *Arrays*](../part-3-building-elements/19-custom-elements/1-arrays.md): parametric arrays, their layers, Count and Distribute, and what happens when you delete copies.
+- New sub-chapter [19.2, *Booleans and representation items*](../part-3-building-elements/19-custom-elements/2-booleans-and-representation-items.md): Item Mode, half-space cuts for sloped tops, and the Booleans panel.
+- 18 new screenshots, taken by script in the same way as *Studio in full*.
+- Chapters 3, 5, 8 and 19 are now folders with these sub-pages; their addresses don't change.
+- Fixed in *Studio in full*: an array's **Count** includes the original, and the Aggregate Decorator draws a box, a cross and a line rather than lines to each part.
+
 ## 2026-12-10: Release 1.25, Studio in full
 
 - New part, [*Studio in full*](../studio/index.md): every tab of the Properties editor panel by panel, in Bonsai's own order, then the toolbar tools, what Bonsai adds to the Viewport and to Blender's menus, and Bonsai's preferences. 12 pages and 313 screenshots, every panel shown in each of its states with its buttons, fields and lists numbered and explained, all checked against the Bonsai 0.9.0post1 source.

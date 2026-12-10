@@ -367,4 +367,4 @@ Answer these questions using only the techniques in this chapter. Answers are at
 
 You can now open any IFC model and, for any element, answer *what is it, where is it, what type is it, what is it made of, and what data does it carry*. That's the core of model checking, and everything in Part 4 and in the coordination chapters builds on it.
 
-Next: [Your first native IFC project](../06-first-project.md).
+Next: [5.1 Clip boxes and section cutaways](1-clip-boxes-and-section-cutaways.md), then [Your first native IFC project](../06-first-project.md).

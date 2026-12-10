@@ -192,7 +192,7 @@ Whole-and-part relationships: a building made of storeys, a storey of spaces, a 
 
 | # | Control | What it does |
 | --- | --- | --- |
-| 1 | **Aggregate Decorator** (eye) | Draws lines in the Viewport from each aggregate to its parts while it's on |
+| 1 | **Aggregate Decorator** (eye) | While it's on, shows the aggregate of the selected element in the Viewport: a box around its parts, a cross at its origin and a dotted line between them |
 | 2 | Whole | The aggregate this element is part of, with an up arrow. *No Whole Relationship Found* if none |
 | 3 | **Select Aggregate** (object icon) | Selects the whole |
 | 4 | **Select Aggregate and Parts** (arrow) | Selects the whole and all its parts, all the way down. ++ctrl++-click only goes one level deep |

@@ -165,4 +165,4 @@ The panel works the same way for spatial elements and for assemblies such as a s
 
 ## Next
 
-[Chapter 9](../09-grids-and-levels.md) adds the structural grid.
+[Chapter 9](../09-grids-and-levels.md) adds the structural grid. [8.1 Assemblies and nesting](1-assemblies-and-nesting.md) shows how the same whole-and-part relationship groups elements, once there are some.
