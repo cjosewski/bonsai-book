@@ -1,12 +1,16 @@
 # 22. Property sets and templates
 
---8<-- "tested-on.md"
+<!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->
+<div class="tested-on" markdown>
+**Tested on** Bonsai 0.9.0post1 · Blender 5.2 · Windows, macOS and Linux · checked 2026-12-04.
+Using a newer release? Steps may differ; see [This edition](../../about/edition.md).
+</div>
 
 The reference building now has types, materials and colours, but ask it whether a wall is external or what fire rating it needs and it has no answer. Those facts live in property sets. In this chapter you'll fill in the standard sets on every type, override one value on a single wall, add a custom set for the office's own data, and turn that custom set into a template so it's entered the same way every time.
 
 ## Concepts
 
-[Chapter 1](../part-1-foundations/01-bim-and-ifc.md) introduced property sets: named groups of name–value pairs attached to an element. Three ideas matter when you start writing them yourself.
+[Chapter 1](../../part-1-foundations/01-bim-and-ifc.md) introduced property sets: named groups of name–value pairs attached to an element. Three ideas matter when you start writing them yourself.
 
 ### Standard and custom sets
 
@@ -51,7 +55,7 @@ If you're starting here, open [`21-materials.ifc`](https://github.com/cjosewski/
 
 4. Click the **tick** at the top of the set to save it.
 
-![Screenshot 22-01 · Pset_WallCommon on the EW-340 type, being edited](images/22-01-pset-on-type.png){ width="610" }
+![Screenshot 22-01 · Pset_WallCommon on the EW-340 type, being edited](../images/22-01-pset-on-type.png){ width="610" }
 
 The round button at the right of each property controls whether it has a value. Properties you leave untouched stay empty (null) and aren't written to the file, so the saved set only holds the five you filled in. Leave a property empty rather than guess. An empty value says "not known yet"; a wrong value says something false.
 
@@ -62,7 +66,7 @@ The round button at the right of each property controls whether it has a value. 
 
 Select one of the external walls. In its **Property Sets** sub-panel, `Pset_WallCommon` appears under **Inherited Type Properties**. Its **cross** is disabled: the set belongs to the type, so you can't remove it from one wall. To change it, change the type.
 
-![Screenshot 22-02 · A wall occurrence: its own sets, then the set inherited from EW-340](images/22-02-inherited-pset.png){ width="610" }
+![Screenshot 22-02 · A wall occurrence: its own sets, then the set inherited from EW-340](../images/22-02-inherited-pset.png){ width="610" }
 
 The sets above it, under **Occurrence Properties**, belong to the wall. `BBIM_Boolean` and `EPset_Parametric` are Bonsai's own bookkeeping, recording the wall's openings and how its geometry is generated. Leave them alone.
 
@@ -81,7 +85,7 @@ Repeat for the other types. The reference project uses these values:
 The stair and railing types already have `Pset_StairFlightCommon` and `Pset_RailingCommon`, which Bonsai's tools created with them. Look at what they hold before adding values.
 
 !!! tip "Units"
-    **ThermalTransmittance** is the U-value, in W/(m²·K) in an SI project. Bonsai shows the number only. The unit comes from the project's units ([Chapter 7](../part-2-project-setup/07-schemas-units-templates.md)), so a receiving program reads it correctly.
+    **ThermalTransmittance** is the U-value, in W/(m²·K) in an SI project. Bonsai shows the number only. The unit comes from the project's units ([Chapter 7](../../part-2-project-setup/07-schemas-units-templates.md)), so a receiving program reads it correctly.
 
 ## Override a value on one occurrence
 
@@ -93,7 +97,7 @@ Say the fire engineer asks for REI 120 on one external wall, the one nearest the
 
 The wall now shows `Pset_WallCommon` twice: its own copy under **Occurrence Properties**, with one value, and the type's under **Inherited Type Properties**, with five. Any program reading the wall gets REI 120 for **FireRating** and the type's values for the rest.
 
-![Screenshot 22-03 · EW-340.003 overrides FireRating and keeps the type's other values](images/22-03-occurrence-override.png){ width="610" }
+![Screenshot 22-03 · EW-340.003 overrides FireRating and keeps the type's other values](../images/22-03-occurrence-override.png){ width="610" }
 
 !!! warning "Only fill in what's different"
     If you fill in all five properties on the occurrence, they'll stay fixed even when someone later updates the type. Copy only the values that genuinely differ.
@@ -107,7 +111,7 @@ The office wants handover data that no standard set covers: a cost group, a supp
 3. At the bottom of the set are a name box and a value box. Type **CostGroup** and **331**, then click **+** to add the property. Add **Supplier** with **TBC** and **Warranty** with **5** the same way.
 4. Save.
 
-![Screenshot 22-04 · Building KMU_Handover by hand: two properties added, Warranty about to be](images/22-04-custom-pset.png){ width="610" }
+![Screenshot 22-04 · Building KMU_Handover by hand: two properties added, Warranty about to be](../images/22-04-custom-pset.png){ width="610" }
 
 Bonsai guesses each property's data type from what you type: whole numbers become integers, decimals become real numbers, `true` and `false` become booleans, and everything else becomes text. So **Warranty** is saved as an integer, which is reasonable, but so is **CostGroup**, though `331` is a code, not a quantity. The next wall someone does by hand may get `0331` as text, or `WarrantyYears` instead of `Warranty`. A template prevents both.
 
@@ -143,11 +147,11 @@ The reference template is in the repository as [`project/templates/kmu-psets.ifc
 
 Select another external wall. Its **Property Sets** drop-down now lists `KMU_Handover` alongside the standard sets. Choose it, click **+**, and the set opens with its three properties already there, each with the right kind of field.
 
-![Screenshot 22-05 · KMU_Handover added from the template: named fields, Warranty as a number](images/22-05-pset-from-template.png){ width="610" }
+![Screenshot 22-05 · KMU_Handover added from the template: named fields, Warranty as a number](../images/22-05-pset-from-template.png){ width="610" }
 
 Fill in 331, TBC and 5, and save. **CostGroup** is now text, whatever you type.
 
-Now fix the first wall. Select `EW-340.003`, remove its hand-built `KMU_Handover` with the **cross** in the set's header, and add it again from the template. Every `KMU_Handover` in the model now has the same names and data types, which is what [Chapter 25](25-ids-validation.md) will check automatically.
+Now fix the first wall. Select `EW-340.003`, remove its hand-built `KMU_Handover` with the **cross** in the set's header, and add it again from the template. Every `KMU_Handover` in the model now has the same names and data types, which is what [Chapter 25](../25-ids-validation.md) will check automatically.
 
 !!! tip "Save an existing set as a template"
     A set with no template shows a **Save Pset As Template** icon in its header. Once a template file exists, that's a quicker way to start: it copies the set's properties into the file, and you only have to correct the data types.
@@ -180,7 +184,7 @@ Every change is written straight to the template file.
 **The add row.** The drop-down lists, in this order:
 
 - **Custom Pset**, for a set with no template.
-- Once you've ticked dictionaries in the bSDD panel, **All Data Dictionaries** and one *bSDD:* entry for each ticked dictionary. Choosing one swaps the **+** for a bSDD property search, described in [Chapter 23](23-classification-and-bsdd.md#add-properties-from-the-bsdd).
+- Once you've ticked dictionaries in the bSDD panel, **All Data Dictionaries** and one *bSDD:* entry for each ticked dictionary. Choosing one swaps the **+** for a bSDD property search, described in [Chapter 23](../23-classification-and-bsdd.md#add-properties-from-the-bsdd).
 - Every standard set and template whose applicable classes include the selected element. Sets the element already has are left out.
 
 **+** (**Add Pset**) opens the chosen set for editing. Nothing is written to the file until you save it.
@@ -218,11 +222,11 @@ For a set without a template, a name box, a value box and **+** (**Add Proposed 
 
 | Panel | Where | For |
 | --- | --- | --- |
-| **Material Property Sets** | Under *Materials*, while a material is being edited | A material ([Chapter 21](21-materials-layers-profiles.md)) |
+| **Material Property Sets** | Under *Materials*, while a material is being edited | A material ([Chapter 21](../21-materials-layers-profiles.md)) |
 | **Material Set Item Property Sets** | Under *Object Materials* | One layer, profile or constituent while it's being edited. Otherwise it reads **No Material Set Item Edited.** |
 | **Profile Property Sets** | Under *Profiles* | A profile |
 | **Group Property Sets** and **Group Quantity Sets** | Under *Groups* | A group |
-| **Zone Property Sets** | Under *Zones* | A zone ([Chapter 18](../part-3-building-elements/18-spaces-and-zones/index.md)) |
+| **Zone Property Sets** | Under *Zones* | A zone ([Chapter 18](../../part-3-building-elements/18-spaces-and-zones/index.md)) |
 | **Resource Property Sets** and **Resource Quantity Sets** | Under *Resources* | A construction resource |
 | **Work Schedule Property Sets** and **Task Quantity Sets** | Under *Work Schedules* | A schedule or a task |
 
@@ -232,11 +236,11 @@ The two material panels don't appear in IFC2X3 projects. The quantity panels in 
 
 - **Copy to selected.** While editing a set, the **copy** icon at the right of a property copies that property's value to every other selected element. Select several walls, make the active one editable, and click it.
 - **Shared sets.** When one set is reused by several elements, a number appears in its header. Click it to give the active element its own copy before you edit it.
-- **Bulk editing.** For more than a handful of elements, use the **Bulk Property Editor**, covered in [Chapter 24](24-bulk-editing.md).
+- **Bulk editing.** For more than a handful of elements, use the **Bulk Property Editor**, covered in [Chapter 24](../24-bulk-editing.md).
 
 ## Quantity sets
 
-`Qto_` sets work the same way, but you'll rarely type into them. They hold measured quantities, such as a wall's length, side area and volume, and [Chapter 18](../part-3-building-elements/18-spaces-and-zones/index.md) showed how **Perform Quantity Take-off** fills them from the geometry. Re-run it after geometry changes, because quantities don't update themselves.
+`Qto_` sets work the same way, but you'll rarely type into them. They hold measured quantities, such as a wall's length, side area and volume, and [Chapter 18](../../part-3-building-elements/18-spaces-and-zones/index.md) showed how **Perform Quantity Take-off** fills them from the geometry. Re-run it after geometry changes, because quantities don't update themselves.
 
 The *Quantity Sets* panel sits just below *Property Sets*. It has the same search box, add row and set boxes, with sets listed under **Occurrence Quantities**, **Type Quantities** and **Inherited Type Quantities**. At its foot are three controls:
 
@@ -244,7 +248,7 @@ The *Quantity Sets* panel sits just below *Property Sets*. It has the same searc
 - a round toggle, **Fallback To Other Calculators**, which tries the other calculator when the chosen one can't measure something,
 - **Perform Quantity Take-off**, which measures the selected elements.
 
-[Chapter 31](../part-6-analysis/31-quantity-takeoff.md) covers these in depth.
+[Chapter 31](../../part-6-analysis/31-quantity-takeoff.md) covers these in depth.
 
 ## Common problems
 
@@ -266,4 +270,4 @@ The *Quantity Sets* panel sits just below *Property Sets*. It has the same searc
 
 ## Next
 
-[Chapter 23](23-classification-and-bsdd.md) adds classification codes, and shows how the buildingSMART Data Dictionary can supply property definitions for you.
+[22.1 Groups](1-groups.md) gathers elements into named sets of your own. Then [Chapter 23](../23-classification-and-bsdd.md) adds classification codes, and shows how the buildingSMART Data Dictionary can supply property definitions for you.

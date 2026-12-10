@@ -11,7 +11,7 @@ Each chapter starts from the previous chapter's checkpoint and ends with its own
 
 - [20. Types and occurrences](20-types-and-occurrences.md)
 - [21. Materials, layers and profiles](21-materials-layers-profiles.md)
-- [22. Property sets and templates](22-property-sets.md)
+- [22. Property sets and templates](22-property-sets/index.md)
 - [23. Classification and the bSDD](23-classification-and-bsdd.md)
 - [24. Editing data in bulk](24-bulk-editing.md)
 - [25. Validating with IDS](25-ids-validation.md)

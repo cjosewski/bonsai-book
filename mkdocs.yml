@@ -120,7 +120,8 @@ nav:
       - part-4-data/index.md
       - part-4-data/20-types-and-occurrences.md
       - part-4-data/21-materials-layers-profiles.md
-      - part-4-data/22-property-sets.md
+      - part-4-data/22-property-sets/index.md
+      - part-4-data/22-property-sets/1-groups.md
       - part-4-data/23-classification-and-bsdd.md
       - part-4-data/24-bulk-editing.md
       - part-4-data/25-ids-validation.md

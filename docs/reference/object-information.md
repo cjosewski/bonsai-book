@@ -235,7 +235,7 @@ Described in [Chapter 16: Stairs, ramps and railings › Ramps](../part-3-buildi
 
 *Object Information › Object › Property Sets*
 
-Described in [Chapter 22: Property sets and templates › The Property Sets panel in full](../part-4-data/22-property-sets.md#the-property-sets-panel-in-full); [Chapter 1: BIM and IFC: what Bonsai works with › Where each of these lives in Bonsai](../part-1-foundations/01-bim-and-ifc.md#where-each-of-these-lives-in-bonsai); [Chapter 27: Annotation › Dimension the plan](../part-5-documentation/27-annotation.md#dimension-the-plan).
+Described in [Chapter 22: Property sets and templates › The Property Sets panel in full](../part-4-data/22-property-sets/index.md#the-property-sets-panel-in-full); [Chapter 1: BIM and IFC: what Bonsai works with › Where each of these lives in Bonsai](../part-1-foundations/01-bim-and-ifc.md#where-each-of-these-lives-in-bonsai); [Chapter 27: Annotation › Dimension the plan](../part-5-documentation/27-annotation.md#dimension-the-plan).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |
@@ -279,7 +279,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 
 *Object Information › Object › Quantity Sets*
 
-Described in [Chapter 22: Property sets and templates › Quantity sets](../part-4-data/22-property-sets.md#quantity-sets); [Chapter 18: Spaces and zones › Measure the spaces](../part-3-building-elements/18-spaces-and-zones/index.md#measure-the-spaces); [Chapter 31: Quantity take-off › Run the take-off](../part-6-analysis/31-quantity-takeoff.md#run-the-take-off).
+Described in [Chapter 22: Property sets and templates › Quantity sets](../part-4-data/22-property-sets/index.md#quantity-sets); [Chapter 18: Spaces and zones › Measure the spaces](../part-3-building-elements/18-spaces-and-zones/index.md#measure-the-spaces); [Chapter 31: Quantity take-off › Run the take-off](../part-6-analysis/31-quantity-takeoff.md#run-the-take-off).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |

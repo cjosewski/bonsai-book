@@ -190,4 +190,4 @@ Sometimes a property belongs to one *use* of a material, not to the material in 
 
 ## Next
 
-[Chapter 22](22-property-sets.md) adds properties to the elements and types themselves.
+[Chapter 22](22-property-sets/index.md) adds properties to the elements and types themselves.

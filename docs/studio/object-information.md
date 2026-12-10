@@ -247,7 +247,7 @@ Ports on services elements are nested too, but they aren't counted or listed her
 
 ### Property Sets
 
-The element's property sets, and its type's. See [Chapter 22](../part-4-data/22-property-sets.md) for what property sets are and how to use them.
+The element's property sets, and its type's. See [Chapter 22](../part-4-data/22-property-sets/index.md) for what property sets are and how to use them.
 
 ![Screenshot oi-18 · A door's property sets](images/oi-18-property-sets.png){ width="610" }
 

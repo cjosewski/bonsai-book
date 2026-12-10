@@ -84,7 +84,7 @@ Where drawing files go and how drawings look, for projects that don't set their 
 
 | Setting | What it does |
 | --- | --- |
-| **Default Psets Directory** | Property set templates ([Chapter 22](../part-4-data/22-property-sets.md)) |
+| **Default Psets Directory** | Property set templates ([Chapter 22](../part-4-data/22-property-sets/index.md)) |
 | **Default Sheets Directory**, **Layouts**, **Titleblocks**, **Drawings** | Where sheets, their layouts, title blocks and drawings are saved |
 | **Default Stylesheet**, **Default Stylesheet for Schedules** | The CSS files that style drawings and schedules |
 | **Default Markers**, **Symbols**, **Patterns** | The SVG files of arrowheads, symbols and hatch patterns |

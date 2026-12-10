@@ -28,7 +28,7 @@ An IDS states requirements; it doesn't fix anything. It's the written version of
 
 ### IfcTester
 
-Bonsai runs IDS files with **IfcTester**, part of IfcOpenShell. It reads property sets, materials and classifications the same way Bonsai shows them, so values inherited from a type count. You met that in [Chapter 22](22-property-sets.md#check-an-occurrence).
+Bonsai runs IDS files with **IfcTester**, part of IfcOpenShell. It reads property sets, materials and classifications the same way Bonsai shows them, so values inherited from a type count. You met that in [Chapter 22](22-property-sets/index.md#check-an-occurrence).
 
 ## The reference project's IDS
 
@@ -66,7 +66,7 @@ Here's the core of the last one, trimmed. You don't need to write XML by hand, b
 The file was generated with a short IfcTester script, [`project/ids/make_ids.py`](https://github.com/cjosewski/bonsai-book/blob/main/project/ids/make_ids.py), which is easier to keep correct than hand-written XML.
 
 !!! note "The data type is part of the rule"
-    The requirement says `IFCCOUNTMEASURE`, so a **Warranty** stored as an integer fails even though it reads 5. That's exactly the inconsistency the template in [Chapter 22](22-property-sets.md#turn-the-custom-set-into-a-template) prevents.
+    The requirement says `IFCCOUNTMEASURE`, so a **Warranty** stored as an integer fails even though it reads 5. That's exactly the inconsistency the template in [Chapter 22](22-property-sets/index.md#turn-the-custom-set-into-a-template) prevents.
 
 ## Run the IDS
 

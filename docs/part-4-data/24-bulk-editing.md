@@ -18,7 +18,7 @@ reads as "walls, whose `Pset_WallCommon.FireRating` is `REI 120`". You don't hav
 
 ### Bulk editing writes to occurrences
 
-The Bulk Property Editor changes every *selected element*. Types are hidden in the Viewport, so they're never part of a Viewport selection. That means bulk edits land on occurrences, and an occurrence value overrides its type ([Chapter 22](22-property-sets.md#override-a-value-on-one-occurrence)). Keep that in mind before you bulk-edit a standard set that's already on the type.
+The Bulk Property Editor changes every *selected element*. Types are hidden in the Viewport, so they're never part of a Viewport selection. That means bulk edits land on occurrences, and an occurrence value overrides its type ([Chapter 22](22-property-sets/index.md#override-a-value-on-one-occurrence)). Keep that in mind before you bulk-edit a standard set that's already on the type.
 
 ## Search for elements
 
@@ -86,7 +86,7 @@ Click **Reset Colours** when you're done. Colouring only changes how Blender dra
 
 ## Edit properties in bulk
 
-Every external wall should carry the office's handover data. Two walls already have `KMU_Handover` from [Chapter 22](22-property-sets.md); the other ten don't.
+Every external wall should carry the office's handover data. Two walls already have `KMU_Handover` from [Chapter 22](22-property-sets/index.md); the other ten don't.
 
 1. Select all twelve external walls. A search for `IfcWall` with `Pset_WallCommon` `IsExternal` *equal to* `True` does it.
 2. In *Object Information*, scroll to the bottom and open *Misc › Bulk Property Editor › Bulk Add / Edit Custom Properties*.

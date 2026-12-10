@@ -59,7 +59,7 @@ The window tags from [Chapter 27](../part-5-documentation/27-annotation.md) show
 
 ### Add manufacturer and warranty data
 
-COBie's Type sheet has columns for the manufacturer, model number and warranty. Bonsai fills them from standard property sets on the types. With [Chapter 22](../part-4-data/22-property-sets.md)'s property set tools, add to the door and window types:
+COBie's Type sheet has columns for the manufacturer, model number and warranty. Bonsai fills them from standard property sets on the types. With [Chapter 22](../part-4-data/22-property-sets/index.md)'s property set tools, add to the door and window types:
 
 | Type | `Pset_ManufacturerTypeInformation` | | `Pset_Warranty` |
 | --- | --- | --- | --- |

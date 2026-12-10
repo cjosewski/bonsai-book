@@ -545,7 +545,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 
 *Project Overview › Project Setup › Property Set Templates* · starts closed
 
-Described in [Chapter 22: Property sets and templates › The Property Set Templates panel in full](../part-4-data/22-property-sets.md#the-property-set-templates-panel-in-full); [Chapter 22: Property sets and templates › Turn the custom set into a template](../part-4-data/22-property-sets.md#turn-the-custom-set-into-a-template).
+Described in [Chapter 22: Property sets and templates › The Property Set Templates panel in full](../part-4-data/22-property-sets/index.md#the-property-set-templates-panel-in-full); [Chapter 22: Property sets and templates › Turn the custom set into a template](../part-4-data/22-property-sets/index.md#turn-the-custom-set-into-a-template).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |

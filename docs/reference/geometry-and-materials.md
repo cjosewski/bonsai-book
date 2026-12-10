@@ -504,7 +504,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 
 *Geometry and Materials › Object Materials › Object Material › Material Set Item Property Sets* · starts closed
 
-Described in [Chapter 22: Property sets and templates › The Property Sets panel in full](../part-4-data/22-property-sets.md#the-property-sets-panel-in-full); [Chapter 21: Materials, layers and profiles › Properties on layers and profiles](../part-4-data/21-materials-layers-profiles.md#properties-on-layers-and-profiles).
+Described in [Chapter 22: Property sets and templates › The Property Sets panel in full](../part-4-data/22-property-sets/index.md#the-property-sets-panel-in-full); [Chapter 21: Materials, layers and profiles › Properties on layers and profiles](../part-4-data/21-materials-layers-profiles.md#properties-on-layers-and-profiles).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |
@@ -578,7 +578,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 
 *Geometry and Materials › Materials › Materials › Material Property Sets*
 
-Described in [Chapter 22: Property sets and templates › The Property Sets panel in full](../part-4-data/22-property-sets.md#the-property-sets-panel-in-full); [Chapter 21: Materials, layers and profiles › Add physical properties](../part-4-data/21-materials-layers-profiles.md#add-physical-properties).
+Described in [Chapter 22: Property sets and templates › The Property Sets panel in full](../part-4-data/22-property-sets/index.md#the-property-sets-panel-in-full); [Chapter 21: Materials, layers and profiles › Add physical properties](../part-4-data/21-materials-layers-profiles.md#add-physical-properties).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |
@@ -720,7 +720,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 
 *Geometry and Materials › Profiles › Profiles › Profile Property Sets* · starts closed
 
-Described in [Chapter 22: Property sets and templates › The Property Sets panel in full](../part-4-data/22-property-sets.md#the-property-sets-panel-in-full).
+Described in [Chapter 22: Property sets and templates › The Property Sets panel in full](../part-4-data/22-property-sets/index.md#the-property-sets-panel-in-full).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |

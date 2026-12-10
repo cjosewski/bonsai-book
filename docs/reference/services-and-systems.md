@@ -121,7 +121,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 
 *Services and Systems › Zones › Zones › Zone Property Sets* · starts closed
 
-Described in [Chapter 22: Property sets and templates › The Property Sets panel in full](../part-4-data/22-property-sets.md#the-property-sets-panel-in-full).
+Described in [Chapter 22: Property sets and templates › The Property Sets panel in full](../part-4-data/22-property-sets/index.md#the-property-sets-panel-in-full).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |
