@@ -128,7 +128,7 @@ The reference project uses these typical design values:
 
 ## The Object Materials panel in full
 
-[Chapter 5](../part-1-foundations/05-exploring-a-model.md) showed how to read *Properties › Geometry and Materials › Object Materials*, and Part 3 used it to build layer and profile sets. This section lists every state and button the panel has.
+[Chapter 5](../part-1-foundations/05-exploring-a-model/index.md) showed how to read *Properties › Geometry and Materials › Object Materials*, and Part 3 used it to build layer and profile sets. This section lists every state and button the panel has.
 
 **When nothing is assigned.** The panel shows two drop-downs and a **+**:
 

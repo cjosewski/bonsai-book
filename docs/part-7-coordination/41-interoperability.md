@@ -89,7 +89,7 @@ The recipient should *link* or *reference* the IFC, not open and edit it, for th
 
 ## Bonsai's import and export menus
 
-Besides **File › Open IFC Project** (its options are in [Chapter 5](../part-1-foundations/05-exploring-a-model.md)), Bonsai adds these to Blender's **File** menu:
+Besides **File › Open IFC Project** (its options are in [Chapter 5](../part-1-foundations/05-exploring-a-model/index.md)), Bonsai adds these to Blender's **File** menu:
 
 | Menu | Item | Reads or writes | Chapter |
 | --- | --- | --- | --- |

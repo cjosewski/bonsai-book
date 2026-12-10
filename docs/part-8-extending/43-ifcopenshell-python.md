@@ -54,7 +54,7 @@ The pieces you'll use most:
 | `E.get_material(element)` | The material, layer set or profile set |
 | `ifcopenshell.util.selector.filter_elements(model, query)` | Elements matching a selector query, the same syntax as the search in [Chapter 24](../part-4-data/24-bulk-editing.md#selector-syntax) |
 
-Spaces are *aggregated* into a storey, not contained in it, so `E.get_container(space)` returns `None` and `E.get_aggregate(space)` returns the storey. The [spatial structure](../part-2-project-setup/08-spatial-structure.md) decides which call you need.
+Spaces are *aggregated* into a storey, not contained in it, so `E.get_container(space)` returns `None` and `E.get_aggregate(space)` returns the storey. The [spatial structure](../part-2-project-setup/08-spatial-structure/index.md) decides which call you need.
 
 ## A report, outside Blender
 

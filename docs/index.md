@@ -29,8 +29,8 @@ Bonsai is three free, open-source applications from the IfcOpenShell project:
 | --- | --- |
 | New to BIM and IFC | [Part 1 · Foundations](part-1-foundations/index.md), from the first chapter |
 | A Revit, Archicad or AutoCAD user | [BIM and IFC](part-1-foundations/01-bim-and-ifc.md), then [Blender essentials for CAD users](part-1-foundations/04-blender-for-cad-users.md) |
-| A Blender user new to BIM | [BIM and IFC](part-1-foundations/01-bim-and-ifc.md), then [Exploring an IFC model](part-1-foundations/05-exploring-a-model.md) |
-| A coordinator who receives models from others | [Bonsai Viewer](part-1-foundations/02-installation/1-bonsai-viewer.md), then [Exploring an IFC model](part-1-foundations/05-exploring-a-model.md) and Part 7 · Coordination |
+| A Blender user new to BIM | [BIM and IFC](part-1-foundations/01-bim-and-ifc.md), then [Exploring an IFC model](part-1-foundations/05-exploring-a-model/index.md) |
+| A coordinator who receives models from others | [Bonsai Viewer](part-1-foundations/02-installation/1-bonsai-viewer.md), then [Exploring an IFC model](part-1-foundations/05-exploring-a-model/index.md) and Part 7 · Coordination |
 | A developer | Part 8 · Extending Bonsai |
 | Looking up a panel, button or menu you don't recognise | [Studio in full](studio/index.md), with a screenshot of every panel, or the [Reference](reference/index.md) |
 
