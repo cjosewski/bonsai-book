@@ -244,13 +244,13 @@ shots:
     bpy.ops.bim.new_project(preset="metric_m")
 ---
 
+# 19.2 Booleans and representation items
+
 <!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->
 <div class="tested-on" markdown>
 **Tested on** Bonsai 0.9.0post1 · Blender 5.2 · Windows, macOS and Linux · checked 2026-12-10.
 Using a newer release? Steps may differ; see [This edition](../../about/edition.md).
 </div>
-
-# 19.2 Booleans and representation items
 
 An element's shape in IFC isn't one mesh. It's a list of **representation items**, each a piece of geometry of a particular kind: an extrusion of a profile, a set of faces, a curve. A **boolean** combines two items into one: one cuts another, adds to it, or keeps only where they overlap. A wall trimmed under a sloping roof, a column with a notch, a slab with a chamfered edge are all booleans.
 

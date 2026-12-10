@@ -1,9 +1,9 @@
+# 2.1 Bonsai Viewer
+
 <div class="tested-on" markdown>
 **Tested on** Bonsai Viewer 0.9.0post1 · Windows, macOS and Linux · checked against the `bonsaiviewer-0.9.0post1` source, 2026-12-09.
 Using a newer release? The Viewer is moving fast; see [This edition](../../about/edition.md).
 </div>
-
-# 2.1 Bonsai Viewer
 
 Bonsai is three applications, not one. This chapter introduces all three and then covers the one most people meet second: **Bonsai Viewer**, a desktop program for opening, combining and reviewing IFC models without Blender. By the end you'll be able to install it, open several models as one project, find your way around them, and measure, section and inspect what you see.
 

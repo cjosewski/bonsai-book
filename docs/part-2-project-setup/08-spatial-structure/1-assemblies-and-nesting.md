@@ -83,13 +83,13 @@ shots:
     bpy.ops.bim.new_project(preset="metric_m")
 ---
 
+# 8.1 Assemblies and nesting
+
 <!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->
 <div class="tested-on" markdown>
 **Tested on** Bonsai 0.9.0post1 · Blender 5.2 · Windows, macOS and Linux · checked 2026-12-10.
 Using a newer release? Steps may differ; see [This edition](../../about/edition.md).
 </div>
-
-# 8.1 Assemblies and nesting
 
 Chapter 8 built the spatial structure: the site, the building and its storeys, each the *whole* of the level below it. IFC uses the same whole-and-part relationship, called **aggregation**, for physical things too: a stair made of flights and landings, a roof made of slabs and rafters, a steel frame made of columns and beams, a prefabricated bathroom pod made of panels and fittings. A second relationship, **nesting**, attaches parts that belong *to* an element rather than make it up, such as the ports of a pipe.
 

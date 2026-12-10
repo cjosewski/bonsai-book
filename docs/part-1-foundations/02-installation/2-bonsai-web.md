@@ -1,8 +1,8 @@
+# 2.2 Bonsai Web
+
 <div class="tested-on" markdown>
 **Status** Bonsai Web is announced but not released. This chapter describes the plans published on 2026-12-09 and the browser engine in the Bonsai Viewer 0.9.0post1 source. It's a preview, and it will be rewritten when the app is out.
 </div>
-
-# 2.2 Bonsai Web
 
 **Bonsai Web** is the third Bonsai application ([Chapter 2.1](1-bonsai-viewer.md#three-applications)): an IFC viewer that runs in a web browser. This short chapter says what it's for, how it's built, where it stands and how to follow it, so you know what to expect and what to plan around.
 

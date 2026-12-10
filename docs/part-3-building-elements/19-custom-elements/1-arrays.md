@@ -136,13 +136,13 @@ shots:
     bpy.ops.bim.new_project(preset="metric_m")
 ---
 
+# 19.1 Arrays
+
 <!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->
 <div class="tested-on" markdown>
 **Tested on** Bonsai 0.9.0post1 · Blender 5.2 · Windows, macOS and Linux · checked 2026-12-10.
 Using a newer release? Steps may differ; see [This edition](../../about/edition.md).
 </div>
-
-# 19.1 Arrays
 
 Buildings repeat things at regular spacings: windows along a facade, columns along a grid line, fins on a sun screen, bays in a car park. An **array** makes the copies for you from one original and keeps them in step with it. Change the spacing or the count and Bonsai moves, adds or removes the copies; move the original and they follow.
 

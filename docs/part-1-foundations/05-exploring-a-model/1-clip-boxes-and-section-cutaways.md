@@ -162,13 +162,13 @@ shots:
     C.restore_panels()
 ---
 
+# 5.1 Clip boxes and section cutaways
+
 <!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->
 <div class="tested-on" markdown>
 **Tested on** Bonsai 0.9.0post1 · Blender 5.2 · Windows, macOS and Linux · checked 2026-12-10.
 Using a newer release? Steps may differ; see [This edition](../../about/edition.md).
 </div>
-
-# 5.1 Clip boxes and section cutaways
 
 A building is a box with everything interesting inside it. Hiding storeys in the Outliner (Chapter 5) works, but often you want to cut the model open: look down into one floor with the walls cut at a set height, or slice the house in half to see how the floors and roof meet. Bonsai has three ways to do it, all of which change only the view, never the IFC file:
 

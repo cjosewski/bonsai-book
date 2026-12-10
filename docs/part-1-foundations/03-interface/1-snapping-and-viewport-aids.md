@@ -442,13 +442,13 @@ shots:
     ViewportData.is_loaded = False
 ---
 
+# 3.1 Snapping and viewport aids
+
 <!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->
 <div class="tested-on" markdown>
 **Tested on** Bonsai 0.9.0post1 · Blender 5.2 · Windows, macOS and Linux · checked 2026-12-10.
 Using a newer release? Steps may differ; see [This edition](../../about/edition.md).
 </div>
-
-# 3.1 Snapping and viewport aids
 
 Chapter 3 named the snap settings, decorators and modes that Bonsai adds to the Viewport. This sub-chapter shows how to use them. You'll measure the reference building corner to corner, see how Bonsai picks what to snap to and how to steer it, switch on the decorators that draw extra information over the model, and look at an element in IFC Item Mode.
 
