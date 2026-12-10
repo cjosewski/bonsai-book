@@ -84,10 +84,7 @@ GPU settings, such as enabling OptiX or CUDA under **System › Cycles Render De
 
 Bonsai has its own preferences page as well. Open **Edit › Preferences › Add-ons**, find **Bonsai** in the list and click the arrow beside it to expand it. Most settings can stay at their defaults while you learn. This section lists them all, so you know what's there when a later chapter sends you back.
 
-!!! screenshot "Screenshot 02-07 · Bonsai's preferences"
-    **File:** `images/02-07-bonsai-preferences.png`  
-    **Setup:** Edit › Preferences › Add-ons, Bonsai expanded, with the Interface section open.  
-    **Frame:** The four Visit buttons, the file-association buttons and the section headers down to Extras.
+![Screenshot 02-07 · Bonsai's preferences: the four Visit buttons, the file-association buttons and the section headers](../images/02-07-bonsai-preferences.png){ width="610" }
 
 At the top are four buttons that open Bonsai's websites in your browser: **Visit Homepage**, **Visit Documentation**, **Visit Wiki** and **Visit Community**.
 

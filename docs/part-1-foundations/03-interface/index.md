@@ -72,10 +72,7 @@ When you choose **Open IFC Project**, Blender's file browser has Bonsai's option
 - **Upgrade to IFC4** or **Upgrade to IFC4X3.** If the highlighted `.ifc` file is in an older schema (IFC2X3 or IFC4), a button offers to upgrade it. It writes a *new* file next to the original, with `-IFC4` or `-IFC4X3` added to the name. The original isn't touched.
 - **Use Relative Path.** Stores the path to the IFC relative to the `.blend` file, so you can move both together. It's only offered once the `.blend` file has been saved. Otherwise the sidebar says *Save the .blend file first to use relative paths for .ifc.*
 
-!!! screenshot "Screenshot 03-07 · The Open IFC Project file browser"
-    **File:** `images/03-07-open-ifc-project-file-browser.png`  
-    **Setup:** File › Open IFC Project, then click (don't double-click) an IFC2X3 sample file once.  
-    **Frame:** The right-hand sidebar with *IFC Header Specifications* filled in and the **Upgrade to IFC4** button.
+![Screenshot 03-07 · The Open IFC Project file browser with an IFC2X3 file highlighted: its header, and Upgrade to IFC4](../images/03-07-open-ifc-project-file-browser.png){ width="614" }
 
 ### File › Import and File › Export
 
@@ -336,10 +333,9 @@ While you're in IFC Edit Mode, a **Discard Changes** button sits beside it. It l
 | **Object**, **Polyline**, **Measure** (under *Bonsai Target Selection*) | What it snaps against: other objects, the line you're drawing, and measurements |
 | **Use GPU Snapping** | Works out snaps to objects on the graphics card instead of the processor |
 
-!!! screenshot "Screenshot 03-08 · The IFC mode menu, Bonsai Decorators and Bonsai Snap Target"
-    **File:** `images/03-08-viewport-header-bonsai-additions.png`  
-    **Setup:** FZK-Haus open, a wall selected, Overlays drop-down open; a second capture with the Snapping drop-down open.  
-    **Frame:** The IFC mode drop-down in the header, and the Bonsai sections at the bottom of both drop-downs.
+![Screenshot 03-08a · The IFC mode drop-down in the Viewport header, with a slab selected](../images/03-08-ifc-mode-menu.png){ width="390" }
+![Screenshot 03-08b · Bonsai Decorators at the bottom of the Overlays drop-down](../images/03-08-bonsai-decorators.png){ width="439" }
+![Screenshot 03-08c · Bonsai Snap Target at the bottom of the Snapping drop-down](../images/03-08-bonsai-snap-target.png){ width="321" }
 
 At the top right of the Viewport are the **navigation gizmo**, the viewport shading buttons (wireframe, solid, material preview, rendered) and the **X-Ray** toggle. [Chapter 4](../04-blender-for-cad-users.md) covers navigation.
 
@@ -397,10 +393,9 @@ Right-click a material name button and Bonsai adds **Rename Material**.
 
 It's the quickest way to find out what a field means. Try it on any property in *Object Information › Property Sets*.
 
-!!! screenshot "Screenshot 03-09 · Right-click menu on a property, with IFC Description"
-    **File:** `images/03-09-right-click-ifc-description.png`  
-    **Setup:** FZK-Haus open, a wall selected, *Pset_WallCommon* expanded, right-click on *LoadBearing*.  
-    **Frame:** The context menu with **IFC Description** and **Copy Attribute Name** at the bottom.
+The values in the Property Sets panel are plain text until you click a set's pencil to edit it; the menu appears on the fields in edit mode.
+
+![Screenshot 03-09 · Right-click on LoadBearing in Pset_WallCommon, being edited: IFC Description and Copy Attribute Name at the bottom](../images/03-09-right-click-ifc-description.png){ width="376" }
 
 ## Warnings at the top of Properties
 
