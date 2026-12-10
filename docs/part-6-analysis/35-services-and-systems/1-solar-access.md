@@ -316,4 +316,4 @@ The panel shows shadows; it doesn't measure them. There's no figure for hours of
 
 **The Viewport stays rendered after the study.** Click **No Shadows**: it switches the Viewport back to *Solid*.
 
-Next: [Chapter 36](../36-facility-management.md) hands the building over to its operators: asset data, COBie, and maintenance.
+Next: [Chapter 36](../36-facility-management/index.md) hands the building over to its operators: asset data, COBie, and maintenance.

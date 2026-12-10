@@ -15,7 +15,7 @@ The *Facility Management* tab of the Properties editor, in Bonsai's own order: e
 
 *Facility Management › Handover › Facility Management*
 
-Described in [Chapter 36: Facility management › The Facility Management panel in full](../part-6-analysis/36-facility-management.md#the-facility-management-panel-in-full); [Chapter 36: Facility management › Export COBie](../part-6-analysis/36-facility-management.md#export-cobie).
+Described in [Chapter 36: Facility management › The Facility Management panel in full](../part-6-analysis/36-facility-management/index.md#the-facility-management-panel-in-full); [Chapter 36: Facility management › Export COBie](../part-6-analysis/36-facility-management/index.md#export-cobie).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |

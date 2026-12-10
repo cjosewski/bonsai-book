@@ -754,7 +754,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 
 *Project Overview › Stakeholders › People* · starts closed
 
-Described in [Chapter 36: Facility management › Add a contact](../part-6-analysis/36-facility-management.md#add-a-contact).
+Described in [Chapter 36: Facility management › Add a contact](../part-6-analysis/36-facility-management/index.md#add-a-contact).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |
@@ -793,7 +793,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 
 *Project Overview › Stakeholders › Organisations* · starts closed
 
-Described in [Chapter 36: Facility management › Add a contact](../part-6-analysis/36-facility-management.md#add-a-contact).
+Described in [Chapter 36: Facility management › Add a contact](../part-6-analysis/36-facility-management/index.md#add-a-contact).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |
@@ -830,7 +830,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 
 *Project Overview › Stakeholders › Owner History* · starts closed
 
-Described in [Chapter 36: Facility management › Add a contact](../part-6-analysis/36-facility-management.md#add-a-contact).
+Described in [Chapter 36: Facility management › Add a contact](../part-6-analysis/36-facility-management/index.md#add-a-contact).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |

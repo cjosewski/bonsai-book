@@ -11,7 +11,7 @@ Each chapter starts from the previous chapter's checkpoint and ends with its own
 - [33. Work schedules and 4D](33-work-schedules-4d/index.md)
 - [34. Structural analysis models](34-structural-analysis.md)
 - [35. Services and systems (MEP)](35-services-and-systems/index.md)
-- [36. Facility management](36-facility-management.md)
+- [36. Facility management](36-facility-management/index.md)
 
 ## Checkpoints
 

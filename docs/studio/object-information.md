@@ -439,7 +439,7 @@ The groups this element belongs to: zones, systems, drawing groups, structural l
 
 ### Actor
 
-The people and organisations responsible for the element, as IFC actors: an owner, a facilities manager, a maintenance contractor. Actors are set up in *Project Overview › Stakeholders › Actors* ([Chapter 36](../part-6-analysis/36-facility-management.md)). Appears whenever a project is open.
+The people and organisations responsible for the element, as IFC actors: an owner, a facilities manager, a maintenance contractor. Actors are set up in *Project Overview › Stakeholders › Actors* ([Chapter 36](../part-6-analysis/36-facility-management/index.md)). Appears whenever a project is open.
 
 With no actors in the project, the panel just says *No Actors Found*:
 

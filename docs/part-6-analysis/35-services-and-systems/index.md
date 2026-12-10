@@ -162,4 +162,4 @@ Each listed element has an **X** to unassign it and an arrow to select it.
 
 ## Next
 
-[35.1 Solar access](1-solar-access.md) places the sun for a date and time and shows the building's shadows. Then [Chapter 36](../36-facility-management.md) hands the building over to its operators: asset data, COBie, and maintenance.
+[35.1 Solar access](1-solar-access.md) places the sun for a date and time and shows the building's shadows. Then [Chapter 36](../36-facility-management/index.md) hands the building over to its operators: asset data, COBie, and maintenance.

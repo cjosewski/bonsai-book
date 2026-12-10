@@ -1,6 +1,10 @@
 # 36. Facility management
 
---8<-- "tested-on.md"
+<!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->
+<div class="tested-on" markdown>
+**Tested on** Bonsai 0.9.0post1 · Blender 5.2 · Windows, macOS and Linux · checked 2026-12-04.
+Using a newer release? Steps may differ; see [This edition](../../about/edition.md).
+</div>
 
 A building is designed for a few years and operated for decades. At handover, the owner's facility managers want to know what they've got: which spaces, which maintainable assets, who made them, how long their warranties run. In this chapter you'll prepare the reference building's handover data and export it as **COBie**, the spreadsheet format many owners ask for.
 
@@ -55,11 +59,11 @@ for element_type in model.by_type("IfcWindowType") + model.by_type("IfcCoveringT
         tool.Ifc.get_object(element).name = f"{element.is_a()}/{element.Name}"
 ```
 
-The window tags from [Chapter 27](../part-5-documentation/27-annotation.md) show the *type* name, so the drawings don't change. The door and roof covering are single, and keep their names.
+The window tags from [Chapter 27](../../part-5-documentation/27-annotation.md) show the *type* name, so the drawings don't change. The door and roof covering are single, and keep their names.
 
 ### Add manufacturer and warranty data
 
-COBie's Type sheet has columns for the manufacturer, model number and warranty. Bonsai fills them from standard property sets on the types. With [Chapter 22](../part-4-data/22-property-sets/index.md)'s property set tools, add to the door and window types:
+COBie's Type sheet has columns for the manufacturer, model number and warranty. Bonsai fills them from standard property sets on the types. With [Chapter 22](../../part-4-data/22-property-sets/index.md)'s property set tools, add to the door and window types:
 
 | Type | `Pset_ManufacturerTypeInformation` | | `Pset_Warranty` |
 | --- | --- | --- | --- |
@@ -86,9 +90,9 @@ COBie's Contact sheet lists the people and companies responsible for the data. I
 4. Click **Convert To Spreadsheet** and save as `fm/kmu-cobie.xlsx`.
 
 !!! bug "Use the legacy COBie engine"
-    The **COBie 2.4** engine (the newer one) fails on any model with spaces: `TypeError: can only concatenate list (not "tuple") to list`. The legacy engine produces the same sheets. Listed as [E-14](../appendices/upstream-errata.md).
+    The **COBie 2.4** engine (the newer one) fails on any model with spaces: `TypeError: can only concatenate list (not "tuple") to list`. The legacy engine produces the same sheets. Listed as [E-14](../../appendices/upstream-errata.md).
 
-![Screenshot 36-01 · The Type sheet, showing five of its columns](images/36-01-cobie-type.png)
+![Screenshot 36-01 · The Type sheet, showing five of its columns](../images/36-01-cobie-type.png)
 
 The export for the reference building:
 
@@ -115,7 +119,7 @@ The file is in the repository as [`kmu-cobie.xlsx`](https://github.com/cjosewski
 - **`n/a` everywhere else.** Serial numbers, installation dates and replacement costs are blank because the model doesn't have them yet. They're usually added by the contractor at the end of construction, in the same property sets.
 - **CreatedBy is `n/a` for most rows.** Once a person and organisation exist, Bonsai records who created each new element, in its owner history. Everything modelled before that has none.
 
-Owners usually specify which COBie fields they require. Write those as an IDS ([Chapter 25](../part-4-data/25-ids-validation.md)) and check the model before exporting.
+Owners usually specify which COBie fields they require. Write those as an IDS ([Chapter 25](../../part-4-data/25-ids-validation.md)) and check the model before exporting.
 
 ### Other engines
 
@@ -154,4 +158,4 @@ The **IFC Basic** engine writes a simpler spreadsheet: facilities, storeys, spac
 
 ## Next
 
-That completes Part 6. [Part 7](../part-7-coordination/index.md) takes the model out into the project team: federation, clash detection and BCF.
+[36.1 Brick](1-brick.md) describes the building's equipment, sensors and systems for building management software. That completes Part 6. [Part 7](../../part-7-coordination/index.md) takes the model out into the project team: federation, clash detection and BCF.

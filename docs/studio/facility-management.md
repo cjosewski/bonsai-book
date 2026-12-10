@@ -11,7 +11,7 @@ To open the tab, click its icon (a stack of boxes, eighth in the row) at the top
 
 ![Screenshot fm-01 · The tab, with no Brick project open](images/fm-01-facility-management-tab.png){ width="610" }
 
-The tab has two groups. **Handover** has one panel, for the spreadsheets. **Operations** has the **Brickschema Project** panel, with five panels inside it. [Chapter 36](../part-6-analysis/36-facility-management.md) prepares the KMU building's data and exports COBie with the first panel.
+The tab has two groups. **Handover** has one panel, for the spreadsheets. **Operations** has the **Brickschema Project** panel, with five panels inside it. [Chapter 36](../part-6-analysis/36-facility-management/index.md) prepares the KMU building's data and exports COBie with the first panel.
 
 ## Handover
 

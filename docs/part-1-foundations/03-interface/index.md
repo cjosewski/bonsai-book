@@ -217,7 +217,7 @@ These panels describe the **active object**: the one you clicked last, shown wit
 
 | Sub-tab | Panels | What it's for |
 | --- | --- | --- |
-| **Handover** | Facility Management | Producing handover data, such as COBie, for the building's operators. [Chapter 36](../../part-6-analysis/36-facility-management.md) |
+| **Handover** | Facility Management | Producing handover data, such as COBie, for the building's operators. [Chapter 36](../../part-6-analysis/36-facility-management/index.md) |
 | **Operations** | Brickschema Project (Project Info, Namespaces, Create Entity, Viewport, Brickschema References) | Linking the model to Brickschema data about building systems and sensors |
 
 ### Quality and Coordination
