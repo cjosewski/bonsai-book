@@ -8,7 +8,7 @@ Each chapter starts from the previous chapter's checkpoint and ends with its own
 
 - [31. Quantity take-off](31-quantity-takeoff.md)
 - [32. Cost schedules](32-cost-schedules.md)
-- [33. Work schedules and 4D](33-work-schedules-4d.md)
+- [33. Work schedules and 4D](33-work-schedules-4d/index.md)
 - [34. Structural analysis models](34-structural-analysis.md)
 - [35. Services and systems (MEP)](35-services-and-systems.md)
 - [36. Facility management](36-facility-management.md)

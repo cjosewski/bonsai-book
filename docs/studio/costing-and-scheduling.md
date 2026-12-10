@@ -19,7 +19,7 @@ The tab has five groups of panels:
 - **Cost**: cost schedules, their items, quantities and rates.
 - **Construction Scheduling**: work plans, work schedules and their tasks, calendars, and 4D animation.
 
-Apart from **Status** and **Quantity Take-off**, the panels don't appear in an IFC2X3 project. [Chapter 31](../part-6-analysis/31-quantity-takeoff.md), [Chapter 32](../part-6-analysis/32-cost-schedules.md) and [Chapter 33](../part-6-analysis/33-work-schedules-4d.md) build the quantities, cost plan and programme shown on this page.
+Apart from **Status** and **Quantity Take-off**, the panels don't appear in an IFC2X3 project. [Chapter 31](../part-6-analysis/31-quantity-takeoff.md), [Chapter 32](../part-6-analysis/32-cost-schedules.md) and [Chapter 33](../part-6-analysis/33-work-schedules-4d/index.md) build the quantities, cost plan and programme shown on this page.
 
 ## Status
 
@@ -188,7 +188,7 @@ The resource's time data, its `IfcResourceTime`. Fields left empty stay unset.
 | # | Control | What it does |
 | --- | --- | --- |
 | 1 | **Resource Tools** | Shows the tools. They work for labour and equipment only; other resources show *Resource type cannot have productivity data* |
-| 2 | *Schedule Work* | The resource's work. With none stored, the value worked out from its productivity and its tasks, marked with an asterisk and *(Derived)* |
+| 2 | *Schedule Work* | The resource's work. With none stored, it's marked *(Derived)* with an asterisk: for a crew, the total of the work stored on the resources in it, in hours; for anything else, *None h\** |
 | 3 | **Schedule Usage** | How many are needed, as in the list |
 | 4 | **Calculate Resource Work**, **Calculate Resource Usage** | Work out the work from the productivity and the quantities its tasks build, or the usage from the work and the task's duration |
 | 5 | Lock | **Constrain Resource Work**: locks the value, so calculating leaves it as it is. Click the closed lock to unlock it |

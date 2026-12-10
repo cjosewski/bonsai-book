@@ -32,7 +32,7 @@ Blender's own **New**, **Open** and **Save** below them deal with `.blend` files
 | --- | --- |
 | **IFC (Geometry Only)** | Brings an IFC file's shapes in as plain Blender objects, with no IFC data: for using a model as a backdrop or for rendering, not for editing as BIM |
 | **Cost Schedule (.csv)** | Imports a cost schedule from a spreadsheet ([Chapter 32](../part-6-analysis/32-cost-schedules.md)) |
-| **Work Schedule (.csv)**, **P6 (.xml)**, **P6 (.xer)**, **Powerproject (.pp)**, **Microsoft Project (.xml)** | Import a work schedule from those programs ([Chapter 33](../part-6-analysis/33-work-schedules-4d.md)). File › Export has **P6 (.xml)** and **Microsoft Project (.xml)** too |
+| **Work Schedule (.csv)**, **P6 (.xml)**, **P6 (.xer)**, **Powerproject (.pp)**, **Microsoft Project (.xml)** | Import a work schedule from those programs ([Chapter 33](../part-6-analysis/33-work-schedules-4d/index.md)). File › Export has **P6 (.xml)** and **Microsoft Project (.xml)** too |
 | **Alignment (.csv)** | Imports a road or rail alignment. Greyed out here: it needs an IFC4X3 project |
 
 ## The Add menu

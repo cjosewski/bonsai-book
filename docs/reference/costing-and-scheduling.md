@@ -15,7 +15,7 @@ The *Costing and Scheduling* tab of the Properties editor, in Bonsai's own order
 
 *Costing and Scheduling › Status › Status* · no header
 
-Described in [Chapter 33: Work schedules and 4D › Status](../part-6-analysis/33-work-schedules-4d.md#status).
+Described in [Chapter 33: Work schedules and 4D › Status](../part-6-analysis/33-work-schedules-4d/index.md#status).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |
@@ -390,7 +390,7 @@ Described in [Chapter 32: Cost schedules › 5D Tools](../part-6-analysis/32-cos
 
 *Costing and Scheduling › Construction Scheduling › Work Plans* · starts closed
 
-Described in [Chapter 33: Work schedules and 4D › Work Plans](../part-6-analysis/33-work-schedules-4d.md#work-plans).
+Described in [Chapter 33: Work schedules and 4D › Work Plans](../part-6-analysis/33-work-schedules-4d/index.md#work-plans).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |
@@ -417,7 +417,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 
 *Costing and Scheduling › Construction Scheduling › Work Schedules*
 
-Described in [Chapter 33: Work schedules and 4D › Work Schedules](../part-6-analysis/33-work-schedules-4d.md#work-schedules); [Chapter 33: Work schedules and 4D › Create the schedule](../part-6-analysis/33-work-schedules-4d.md#create-the-schedule).
+Described in [Chapter 33: Work schedules and 4D › Work Schedules](../part-6-analysis/33-work-schedules-4d/index.md#work-schedules); [Chapter 33: Work schedules and 4D › Create the schedule](../part-6-analysis/33-work-schedules-4d/index.md#create-the-schedule).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |
@@ -492,7 +492,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 
 *Costing and Scheduling › Construction Scheduling › Work Schedules › Task ICOM* · starts closed
 
-Described in [Chapter 33: Work schedules and 4D › Task ICOM](../part-6-analysis/33-work-schedules-4d.md#task-icom); [Chapter 33: Work schedules and 4D › Assign the outputs](../part-6-analysis/33-work-schedules-4d.md#assign-the-outputs).
+Described in [Chapter 33: Work schedules and 4D › Task ICOM](../part-6-analysis/33-work-schedules-4d/index.md#task-icom); [Chapter 33: Work schedules and 4D › Assign the outputs](../part-6-analysis/33-work-schedules-4d/index.md#assign-the-outputs).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |
@@ -581,7 +581,7 @@ Described in [Chapter 33: Work schedules and 4D › Task ICOM](../part-6-analysi
 
 *Costing and Scheduling › Construction Scheduling › Work Schedules › Animation Tools* · starts closed
 
-Described in [Chapter 33: Work schedules and 4D › Animation Tools](../part-6-analysis/33-work-schedules-4d.md#animation-tools); [Chapter 33: Work schedules and 4D › Snapshot](../part-6-analysis/33-work-schedules-4d.md#snapshot).
+Described in [Chapter 33: Work schedules and 4D › Animation Tools](../part-6-analysis/33-work-schedules-4d/index.md#animation-tools); [Chapter 33: Work schedules and 4D › Snapshot](../part-6-analysis/33-work-schedules-4d/index.md#snapshot).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |
@@ -616,7 +616,7 @@ Described in [Chapter 33: Work schedules and 4D › Animation Tools](../part-6-a
 
 *Costing and Scheduling › Construction Scheduling › Work Calendars* · starts closed
 
-Described in [Chapter 33: Work schedules and 4D › Work Calendars](../part-6-analysis/33-work-schedules-4d.md#work-calendars); [Chapter 33: Work schedules and 4D › Set up the calendar](../part-6-analysis/33-work-schedules-4d.md#set-up-the-calendar).
+Described in [Chapter 33: Work schedules and 4D › Work Calendars](../part-6-analysis/33-work-schedules-4d/index.md#work-calendars); [Chapter 33: Work schedules and 4D › Set up the calendar](../part-6-analysis/33-work-schedules-4d/index.md#set-up-the-calendar).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |
@@ -657,7 +657,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 
 *Costing and Scheduling › Construction Scheduling › Animation Color Scheme* · starts closed
 
-Described in [Chapter 33: Work schedules and 4D › Animation Color Scheme](../part-6-analysis/33-work-schedules-4d.md#animation-color-scheme).
+Described in [Chapter 33: Work schedules and 4D › Animation Color Scheme](../part-6-analysis/33-work-schedules-4d/index.md#animation-color-scheme).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |
@@ -672,7 +672,7 @@ Described in [Chapter 33: Work schedules and 4D › Animation Color Scheme](../p
 
 *Costing and Scheduling › Construction Scheduling › 4D Tools* · starts closed
 
-Described in [Chapter 33: Work schedules and 4D › 4D Tools](../part-6-analysis/33-work-schedules-4d.md#4d-tools).
+Described in [Chapter 33: Work schedules and 4D › 4D Tools](../part-6-analysis/33-work-schedules-4d/index.md#4d-tools).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |

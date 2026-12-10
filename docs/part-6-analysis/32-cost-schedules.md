@@ -196,7 +196,7 @@ While a schedule is open, the panel shows *Currently editing: name[type]*, a cro
 Opens below the list for the highlighted item, with three columns:
 
 - **Elements (n)**: the arrow selects them. With elements selected: the quantity-name drop-down and the **properties** icon assign them with that quantity; **+** assigns them as a count; minus removes them. **Show nested** includes the elements of child items. **Clear assignments** removes them all.
-- **Tasks (n)**: the same for the task highlighted in *Work Schedules* ([Chapter 33](33-work-schedules-4d.md)).
+- **Tasks (n)**: the same for the task highlighted in *Work Schedules* ([Chapter 33](33-work-schedules-4d/index.md)).
 - **Resources (n)**: the same for the resource highlighted in *Resources*. The **disc** icon (**Calculate Cost Item Resource Value**) replaces the item's values with a value calculated from its resources.
 
 Each assigned row shows the element and its quantity, with an arrow to select it and an **X** to unassign it.
@@ -233,4 +233,4 @@ Replaces *Cost Item Quantities* when the open schedule is a schedule of rates. A
 
 ## Next
 
-[Chapter 33](33-work-schedules-4d.md) adds time: a construction schedule whose tasks build the model step by step.
+[Chapter 33](33-work-schedules-4d/index.md) adds time: a construction schedule whose tasks build the model step by step.

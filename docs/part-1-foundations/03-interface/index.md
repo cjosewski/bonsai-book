@@ -83,7 +83,7 @@ When you choose **Open IFC Project**, Blender's file browser has Bonsai's option
 | --- | --- | --- |
 | Import | **IFC (Geometry Only) (.ifc/.ifczip/.ifcxml)** | Shapes only, as plain Blender objects, with no IFC data behind them. See the warning below |
 | Import | **Cost Schedule (.csv)** | A cost schedule from a spreadsheet. [Chapter 32](../../part-6-analysis/32-cost-schedules.md) |
-| Import | **Work Schedule (.csv)** | A work schedule from a spreadsheet. [Chapter 33](../../part-6-analysis/33-work-schedules-4d.md) |
+| Import | **Work Schedule (.csv)** | A work schedule from a spreadsheet. [Chapter 33](../../part-6-analysis/33-work-schedules-4d/index.md) |
 | Import | **P6 (.xml)** and **P6 (.xer)** | A schedule from Oracle Primavera P6 |
 | Import | **Powerproject (.pp)** | A schedule from Elecosoft Powerproject |
 | Import | **Microsoft Project (.xml)** | A schedule from Microsoft Project |
@@ -211,7 +211,7 @@ These panels describe the **active object**: the one you clicked last, shown wit
 | **Quantity Take-off** | Quantity Take-off; Manual Quantification; Simple Quantity Calculator; Parametric Cost Relationships | Calculating lengths, areas and volumes. [Chapter 31](../../part-6-analysis/31-quantity-takeoff.md) |
 | **Resources** | Resources (Resource Quantity Sets, Resource Property Sets) | Labour, equipment and materials used to build |
 | **Cost** | Cost Schedules (Cost Item Quantities, Cost Item Types, Cost Item Rates, Cost Item Classifications); 5D Tools | Cost plans and estimates. [Chapter 32](../../part-6-analysis/32-cost-schedules.md) |
-| **Construction Scheduling** | Work Plans; Work Schedules (Task ICOM, Task Quantity Sets, Work Schedule Property Sets, Animation Tools); Work Calendars; Animation Color Scheme; 4D Tools | Construction programmes and 4D animation. [Chapter 33](../../part-6-analysis/33-work-schedules-4d.md) |
+| **Construction Scheduling** | Work Plans; Work Schedules (Task ICOM, Task Quantity Sets, Work Schedule Property Sets, Animation Tools); Work Calendars; Animation Color Scheme; 4D Tools | Construction programmes and 4D animation. [Chapter 33](../../part-6-analysis/33-work-schedules-4d/index.md) |
 
 ### Facility Management
 

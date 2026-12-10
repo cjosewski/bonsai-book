@@ -1,6 +1,10 @@
 # 33. Work schedules and 4D
 
---8<-- "tested-on.md"
+<!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->
+<div class="tested-on" markdown>
+**Tested on** Bonsai 0.9.0post1 · Blender 5.2 · Windows, macOS and Linux · checked 2026-12-04.
+Using a newer release? Steps may differ; see [This edition](../../about/edition.md).
+</div>
 
 A construction programme says *when*; the model says *what*. Link the two and every task knows which elements it builds, every element knows when it appears, and you can watch the building go up. In this chapter you'll write a shell-and-core programme for the reference building, calculate its dates and critical path, view it as a Gantt chart and as a 4D snapshot and animation, and export it for Microsoft Project.
 
@@ -67,10 +71,10 @@ The durations are illustrative.
 For each task:
 
 1. Select the task in the list.
-2. Select its elements in the viewport. Searches from [Chapter 24](../part-4-data/24-bulk-editing.md) help: `IfcWall` on the *Ground Floor* storey, or `IfcWindow + IfcDoor`.
+2. Select its elements in the viewport. Searches from [Chapter 24](../../part-4-data/24-bulk-editing.md) help: `IfcWall` on the *Ground Floor* storey, or `IfcWindow + IfcDoor`.
 3. Open **Task ICOM** below the task list and click the **+** next to **Outputs**.
 
-![Screenshot 33-01 · Task ICOM: the outputs of the ground floor walls and frame task](images/33-01-task-outputs.png){ width="610" }
+![Screenshot 33-01 · Task ICOM: the outputs of the ground floor walls and frame task](../images/33-01-task-outputs.png){ width="610" }
 
 The furniture, spaces and grid aren't built by any task: the counter is fit-out, and spaces and grids aren't physical. Use **Schedule tools › Select Unassigned** to find elements that no task outputs, and decide for each whether it should be.
 
@@ -86,7 +90,7 @@ The default relationship is **finish-to-start** with no lag: the second task sta
 
 Click **Schedule tools › Re-calculate Schedule**. Bonsai works forward from A10's start through the dependencies, skipping weekends with the calendar, and marks the critical path:
 
-![Screenshot 33-02 · The task list with calculated dates](images/33-02-task-list.png){ width="610" }
+![Screenshot 33-02 · The task list with calculated dates](../images/33-02-task-list.png){ width="610" }
 
 | ID | Start | Finish |
 | --- | --- | --- |
@@ -110,7 +114,7 @@ The summary task spans 70 working days, 1 March to 4 June. Every task is **criti
 
 Click **Schedule tools › Generate Gantt**. Bonsai starts its local web interface and opens the chart in your browser:
 
-![Screenshot 33-03 · The programme as a Gantt chart in Bonsai's web interface](images/33-03-gantt.png)
+![Screenshot 33-03 · The programme as a Gantt chart in Bonsai's web interface](../images/33-03-gantt.png)
 
 Bars of critical tasks are red; in this programme, all of them. Switch between day, week and month views at the top, and use **Print** at the bottom for a PDF. The chart is a view of the IFC data: edit the programme in Blender and generate it again.
 
@@ -121,7 +125,7 @@ Bars of critical tasks are red; in this programme, all of them. Switch between d
 1. Open **Animation Tools** and expand **Snapshot Settings**.
 2. Set the date of the snapshot to `2027-04-21`, and click **Create SnapShot**.
 
-![Screenshot 33-04 · The model on 21 April 2027: the Level 2 slab under construction](images/33-04-snapshot.png){ width="560" }
+![Screenshot 33-04 · The model on 21 April 2027: the Level 2 slab under construction](../images/33-04-snapshot.png){ width="560" }
 
 Elements of tasks that haven't started are hidden, elements under construction are orange, and completed ones green. On 21 April the ground floor and Level 1 are done, and the Level 2 slab (A50) is being built. Elements outside the schedule stay white; the snapshot above hides the spaces and grid for clarity.
 
@@ -252,4 +256,4 @@ The **Status** panel, in the same tab, filters the Viewport by construction stat
 
 ## Next
 
-[Chapter 34](34-structural-analysis.md) derives a structural analysis model from the building's columns, beams, walls and slabs.
+[33.1 Resources and crews](1-resources-and-crews.md) works out a task's duration from a crew's productivity instead of typing it. Then [Chapter 34](../34-structural-analysis.md) derives a structural analysis model from the building's columns, beams, walls and slabs.
