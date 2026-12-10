@@ -7,7 +7,11 @@ hide:
 
 What changed in each update of this edition, newest first.
 
-## 2026-12-10: Release 1.5, five sub-chapters
+## 2026-12-10: Release numbers
+
+- The releases are renumbered 1.1, 1.2, 1.3, … : 1.25 is now 1.1 and 1.5 is now 1.2, with the same content. The GitHub releases and tags were renamed to match.
+
+## 2026-12-10: Release 1.2, five sub-chapters
 
 - New sub-chapter [3.1, *Snapping and viewport aids*](../part-1-foundations/03-interface/1-snapping-and-viewport-aids.md): Bonsai's snapping, the Measure tool and its readouts, polyline measurements, the wall axis, bounding-box dimensions and Item Mode.
 - New sub-chapter [5.1, *Clip boxes and section cutaways*](../part-1-foundations/05-exploring-a-model/1-clip-boxes-and-section-cutaways.md): clip boxes from a storey or a selection, their panel, clipping planes, and temporary section cutaways.
@@ -18,13 +22,13 @@ What changed in each update of this edition, newest first.
 - Chapters 3, 5, 8 and 19 are now folders with these sub-pages; their addresses don't change.
 - Fixed in *Studio in full*: an array's **Count** includes the original, and the Aggregate Decorator draws a box, a cross and a line rather than lines to each part.
 
-## 2026-12-10: Release 1.25, Studio in full
+## 2026-12-10: Release 1.1, Studio in full
 
 - New part, [*Studio in full*](../studio/index.md): every tab of the Properties editor panel by panel, in Bonsai's own order, then the toolbar tools, what Bonsai adds to the Viewport and to Blender's menus, and Bonsai's preferences. 12 pages and 313 screenshots, every panel shown in each of its states with its buttons, fields and lists numbered and explained, all checked against the Bonsai 0.9.0post1 source.
 - The screenshots are taken by script from the KMU reference building as the book's second edition builds it. Two places differ from this edition's model, and the Studio pages say where: the stair arrow from Chapter 27 and the members of Chapter 34's analysis model.
 - Bugs found along the way are noted on the pages, among them **Add Ceiling From Cursor** failing when anything is selected, and Brick relation types missing from their list.
 - Each [Reference](../reference/index.md) page now links to its *Studio in full* page.
-- This book now has release numbers. 1.25 is the first; [This edition](edition.md#releases) lists what 1.5 and 1.75 add.
+- This book now has release numbers. 1.1 is the first; [This edition](edition.md#releases) lists what 1.2 and 1.3 add.
 - Fixed: two Part 2 screenshots, 07-04 and 08-03, were missing since the chapters were reworked.
 
 ## 2026-12-09: Bonsai Viewer and Bonsai Web

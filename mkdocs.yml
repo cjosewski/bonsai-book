@@ -39,7 +39,7 @@ extra:
   # Cloudflare Web Analytics site token (public; it ends up in every page). Empty: off.
   cloudflare_web_analytics: "5f2ca1381ed5420c970b0c54998bc32a"
   edition:
-    release: "1.5"
+    release: "1.2"
     bonsai: "0.9.0post1"
     blender: "5.2"
     blender_supported: "5.1 or 5.2"
