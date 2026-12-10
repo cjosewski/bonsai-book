@@ -62,7 +62,7 @@ The **New IFC Project** submenu has five entries:
 | **New Demo Project** | An IFC4 project in millimetres, started from Bonsai's demo template, which comes with ready-made types to model with |
 | **New Project Wizard** | Starts a fresh session and opens *Project Overview › New Project Wizard*, where you choose the schema, units and template yourself |
 
-[Chapter 6](../06-first-project.md) starts a project from the metric preset, and [Chapter 7](../../part-2-project-setup/07-schemas-units-templates.md) explains when to use the wizard instead.
+[Chapter 6](../06-first-project.md) starts a project from the metric preset, and [Chapter 7](../../part-2-project-setup/07-schemas-units-templates/index.md) explains when to use the wizard instead.
 
 ### The Open IFC Project file browser
 
@@ -154,7 +154,7 @@ The sections below list every sub-tab and panel in the order Bonsai shows them. 
 | **Spatial** | Spatial Decomposition; Grids | The spatial tree (site, building, storeys, spaces) and the elements in each, and the project's grids. Chapters [8](../../part-2-project-setup/08-spatial-structure/index.md) and [9](../../part-2-project-setup/09-grids-and-levels.md) |
 | **Grouping and Filtering** | Search; Filter Selection; Colour By Property; Select Similar; Groups (Group Property Sets, Group Quantity Sets) | Finding and selecting elements by their data, colouring the model by a property, and keeping named groups. [Chapter 24](../../part-4-data/24-bulk-editing.md) |
 | **Project Setup** | Project Library; Links; buildingSMART Data Dictionary; Explorer; Classifications; Libraries; Constraints; Documents; Property Set Templates | Things the project draws on: type libraries, linked models, classification systems, external libraries and documents, and custom property set definitions |
-| **Geometry** | Units; Georeferencing (Blender Coordinates, World Coordinate System, True North, Georeferencing Calculator); Geometric Representation Contexts; Space Boundaries | Units, where the model sits on Earth, and the contexts that geometry is stored in. Chapters [7](../../part-2-project-setup/07-schemas-units-templates.md) and [10](../../part-2-project-setup/10-georeferencing.md) |
+| **Geometry** | Units; Georeferencing (Blender Coordinates, World Coordinate System, True North, Georeferencing Calculator); Geometric Representation Contexts; Space Boundaries | Units, where the model sits on Earth, and the contexts that geometry is stored in. Chapters [7](../../part-2-project-setup/07-schemas-units-templates/index.md) and [10](../../part-2-project-setup/10-georeferencing.md) |
 | **Stakeholders** | People; Organisations; Owner History; Actors; Applications | Who made the model and who is responsible for what |
 
 ### Object Information

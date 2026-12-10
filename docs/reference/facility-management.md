@@ -45,7 +45,7 @@ Draws its content from other panels or from data only; it has no buttons of its 
 
 *Facility Management › Operations › Brickschema Project › Project Info*
 
-Described in [Chapter 7: Schemas, units and templates › Fill in the file header](../part-2-project-setup/07-schemas-units-templates.md#fill-in-the-file-header); [Chapter 45: Git and revision tracking › Start a repository](../part-8-extending/45-git-and-revisions.md#start-a-repository).
+Described in [Chapter 7: Schemas, units and templates › Fill in the file header](../part-2-project-setup/07-schemas-units-templates/index.md#fill-in-the-file-header); [Chapter 45: Git and revision tracking › Start a repository](../part-8-extending/45-git-and-revisions.md#start-a-repository).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |

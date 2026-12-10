@@ -1,8 +1,12 @@
 # 7. Schemas, units and templates
 
---8<-- "tested-on.md"
+<!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->
+<div class="tested-on" markdown>
+**Tested on** Bonsai 0.9.0post1 · Blender 5.2 · Windows, macOS and Linux · checked 2026-12-04.
+Using a newer release? Steps may differ; see [This edition](../../about/edition.md).
+</div>
 
-In [Chapter 6](../part-1-foundations/06-first-project.md) you took the quick route: one click, a metric project, done. This chapter takes the deliberate route for the reference building. You'll choose the schema and units in the New Project Wizard, fill in who wrote the file, and give the project a proper name.
+In [Chapter 6](../../part-1-foundations/06-first-project.md) you took the quick route: one click, a metric project, done. This chapter takes the deliberate route for the reference building. You'll choose the schema and units in the New Project Wizard, fill in who wrote the file, and give the project a proper name.
 
 ## Choosing a schema
 
@@ -11,7 +15,7 @@ The schema is the version of IFC the file follows. It decides which classes and 
 | Schema | Use it for |
 | --- | --- |
 | **IFC4** | Buildings. This is the default and the one this book uses. Current software reads it well, and it supports georeferencing, the newer element classes and a cleaner geometry model. |
-| **IFC2X3** | Only when someone downstream can't read anything newer. It's older and smaller: for example, it can only store a map location through a property-set workaround (see [Chapter 10](10-georeferencing.md#georeferencing-in-ifc2x3)). |
+| **IFC2X3** | Only when someone downstream can't read anything newer. It's older and smaller: for example, it can only store a map location through a property-set workaround (see [Chapter 10](../10-georeferencing.md#georeferencing-in-ifc2x3)). |
 | **IFC4X3** | Infrastructure: roads, railways, bridges, ports, and alignments. It's IFC4 extended for civil works. The wizard lists it as **IFC4X3**; the file says `IFC4X3_ADD2`. |
 
 !!! note "Why the schema is hard to change later"
@@ -42,15 +46,15 @@ Changing units after modelling has started is possible, and covered at the end o
     - **Template**: Blank Project
 5. Click **Create Project**.
 
-![Screenshot 07-01 · The New Project Wizard set up for the reference building](images/07-01-new-project-wizard.png){ width="612" }
+![Screenshot 07-01 · The New Project Wizard set up for the reference building](../images/07-01-new-project-wizard.png){ width="612" }
 
-Bonsai creates the same starting structure you saw in Chapter 6: a project, a site, a building and one storey, called *My Project*, *My Site*, *My Building* and *My Storey*. You'll rename them in [Chapter 8](08-spatial-structure/index.md).
+Bonsai creates the same starting structure you saw in Chapter 6: a project, a site, a building and one storey, called *My Project*, *My Site*, *My Building* and *My Storey*. You'll rename them in [Chapter 8](../08-spatial-structure/index.md).
 
 ### Blank project or template?
 
 The **Template** list has two entries for each schema: **Blank Project** and a demo template (**IFC4 Demo Template** for IFC4). The demo template starts the project with ready-made element types and materials, which is handy for experimenting.
 
-For real work, start blank and bring in exactly the types you want from a library ([Chapter 11](11-libraries.md)). Types you didn't choose tend to end up in models and schedules by accident.
+For real work, start blank and bring in exactly the types you want from a library ([Chapter 11](../11-libraries.md)). Types you didn't choose tend to end up in models and schedules by accident.
 
 ## Fill in the file header
 
@@ -64,7 +68,7 @@ Every IFC file starts with a header that records who made it, with which softwar
     - **Authoriser**: the person who signs off the file. On a small project that's often you again.
 3. Click the **tick** to save.
 
-![Screenshot 07-02 · Editing the file header in Project Info](images/07-02-editing-the-file-header.png){ width="612" }
+![Screenshot 07-02 · Editing the file header in Project Info](../images/07-02-editing-the-file-header.png){ width="612" }
 
 The screenshot uses placeholder names. Use real ones: when a model comes back to you months later with a question in it, the header is how people find you.
 
@@ -81,7 +85,7 @@ The project's default name, *My Project*, will appear in every file you export a
     - **Phase**: `Design`.
 5. Click **Save Attributes**.
 
-![Screenshot 07-03 · Naming the project in Object Attributes](images/07-03-naming-the-project.png){ width="612" }
+![Screenshot 07-03 · Naming the project in Object Attributes](../images/07-03-naming-the-project.png){ width="612" }
 
 The circle beside each attribute shows whether it has a value. A filled circle means it's set. A highlighted, empty circle means it's empty (*null* in IFC terms). Clicking the circle switches between the two.
 
@@ -111,7 +115,7 @@ Above the list, a drop-down and **+** add a new unit. Choose the kind of unit fi
 
 - **IfcSIUnit**: a metric unit, such as millimetres or kilograms. Pick which quantity it measures.
 - **IfcConversionBasedUnit**: a unit defined by conversion from an SI unit, such as feet, inches, square feet or degrees. Pick it from the second list.
-- **IfcMonetaryUnit**: a currency, for cost schedules ([Chapter 32](../part-6-analysis/32-cost-schedules.md)).
+- **IfcMonetaryUnit**: a currency, for cost schedules ([Chapter 32](../../part-6-analysis/32-cost-schedules.md)).
 - **IfcContextDependentUnit**: a unit that only makes sense on this project, such as "pallets".
 
 The cross on the summary row closes the full list.
@@ -121,7 +125,7 @@ The cross on the summary row closes the full list.
 
 ## Representation contexts
 
-IFC can store several shapes for one element: a 3D body, a centre line, a 2D plan symbol and so on ([Chapter 1](../part-1-foundations/01-bim-and-ifc.md#representations-and-contexts)). Each shape belongs to a **representation context**, which says what kind of shape it is. A new Bonsai project starts with the contexts most projects need. You'll see them in *Project Overview › Geometry › Geometric Representation Contexts*.
+IFC can store several shapes for one element: a 3D body, a centre line, a 2D plan symbol and so on ([Chapter 1](../../part-1-foundations/01-bim-and-ifc.md#representations-and-contexts)). Each shape belongs to a **representation context**, which says what kind of shape it is. A new Bonsai project starts with the contexts most projects need. You'll see them in *Project Overview › Geometry › Geometric Representation Contexts*.
 
 There are two top-level contexts, each in a box of its own:
 
@@ -148,11 +152,11 @@ Choose **File › Save IFC Project** (++ctrl+s++) and save as `07-project-setup.
 
 ## Changing the schema or units later
 
-Sometimes you have to change them after all. A consultant sends a model in IFC2X3 and millimetres, or a client asks for your model in millimetres. Bonsai runs two IfcOpenShell recipes for this from the **Patch** panel: **Migrate** changes the schema, and **ConvertLengthUnit** changes the length unit. [Chapter 38](../part-7-coordination/38-merging-and-patching.md) covers the Patch panel in full; this section uses only these two recipes.
+Sometimes you have to change them after all. A consultant sends a model in IFC2X3 and millimetres, or a client asks for your model in millimetres. Bonsai runs two IfcOpenShell recipes for this from the **Patch** panel: **Migrate** changes the schema, and **ConvertLengthUnit** changes the length unit. [Chapter 38](../../part-7-coordination/38-merging-and-patching.md) covers the Patch panel in full; this section uses only these two recipes.
 
 Try them on a file you won't need afterwards, such as `bike-shed-ifc2x3.ifc`: a bike shed at the back of the plot as older software exports it, in IFC2X3, with lengths in millimetres and four brick walls. It isn't part of the reference building, and nothing here changes `07-project-setup.ifc`.
 
-[Download bike-shed-ifc2x3.ifc](../downloads/bike-shed-ifc2x3.ifc){ .md-button .md-button--primary download="bike-shed-ifc2x3.ifc" }
+[Download bike-shed-ifc2x3.ifc](../../downloads/bike-shed-ifc2x3.ifc){ .md-button .md-button--primary download="bike-shed-ifc2x3.ifc" }
 
 ### The Patch panel
 
@@ -175,7 +179,7 @@ The **Patch** panel is in *Properties › Quality and Coordination › Quality C
 3. Set **IFC Patch Input IFC** to `bike-shed-ifc2x3.ifc`, and **IFC Patch Output IFC** to a new file, `bike-shed-ifc4.ifc`. Never write over the input.
 4. Set **Schema** to **IFC4** and click **Execute IFCPatch**.
 
-![Screenshot 07-04 · The Patch panel set to migrate the bike shed to IFC4](images/07-04-patch-migrate.png){ width="612" }
+![Screenshot 07-04 · The Patch panel set to migrate the bike shed to IFC4](../images/07-04-patch-migrate.png){ width="612" }
 
 The status bar reports *Migrate patch executed successfully*. The system console lists attributes it couldn't fill, such as *Unable to find equivalent attribute of Category*: those are attributes IFC4 added, left empty because IFC2X3 had nothing to put in them. They're information, not errors.
 
@@ -190,7 +194,7 @@ The status bar reports *Migrate patch executed successfully*. The system console
 
 ### What to check after a conversion
 
-- **ConvertLengthUnit rewrites every length**: geometry, placements, storey elevations, layer thicknesses and length quantities. Areas and volumes have their own units and are left alone. With a map conversion ([Chapter 10](10-georeferencing.md)), it adjusts the scale between the model and the map, so the model stays in the right place. If the model has drawings, regenerate them and check their scales before you issue anything.
+- **ConvertLengthUnit rewrites every length**: geometry, placements, storey elevations, layer thicknesses and length quantities. Areas and volumes have their own units and are left alone. With a map conversion ([Chapter 10](../10-georeferencing.md)), it adjusts the scale between the model and the map, so the model stays in the right place. If the model has drawings, regenerate them and check their scales before you issue anything.
 - **Don't change the unit itself to convert.** As the [Units panel](#check-the-units-the-units-panel) section warns, that only relabels the numbers. Use ConvertLengthUnit, which rescales them.
 - **Upgrading is safe, downgrading isn't.** IFC2X3 to IFC4 maps everything, because IFC4 has an equivalent for nearly everything in IFC2X3. The other way round loses what IFC2X3 can't hold. Migrating the reference building from Chapter 16 to IFC2X3 stops with a list of what couldn't be converted: the column and beam profile sets and the map conversion. Keep your own model in IFC4, and if someone insists on IFC2X3, deliver a migrated copy and check it in their software.
 - **Check the result.** Open it, and validate it with *Quality and Coordination › Debug › Validate IFC File* before you rely on it. Both files in this section validate without errors.
@@ -215,4 +219,4 @@ The status bar reports *Migrate patch executed successfully*. The system console
 
 ## Next
 
-[Chapter 8](08-spatial-structure/index.md) builds the spatial structure: the site, the building and four storeys.
+[7.1 Project metadata](1-project-metadata.md) records the organisations, people and roles on the project, and who changed what. Then [Chapter 8](../08-spatial-structure/index.md) builds the spatial structure: the site, the building and four storeys.

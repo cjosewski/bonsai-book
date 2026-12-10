@@ -50,7 +50,7 @@ D01 starts as a single-swing door, 0.9 m × 2.0 m. You'll change that once there
 | **Featured Object** | Only for openings and other features: the element the feature belongs to |
 | **Representation** | The shape to start with, listed below |
 | **Object** or **Profile** | For **Tessellation From Object**, the Blender object to copy the shape from. For **Extruded Profile**, the profile to use |
-| **Contexts** | Which representation context the shape is stored in ([Chapter 7](../part-2-project-setup/07-schemas-units-templates.md#representation-contexts)) |
+| **Contexts** | Which representation context the shape is stored in ([Chapter 7](../part-2-project-setup/07-schemas-units-templates/index.md#representation-contexts)) |
 
 The **Representation** choices depend on the class:
 

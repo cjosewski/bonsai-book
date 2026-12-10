@@ -101,7 +101,7 @@ Described in [Chapter 45: Git and revision tracking › Diff](../part-8-extendin
 
 *Quality and Coordination › Quality Control › Patch* · starts closed
 
-Described in [Chapter 7: Schemas, units and templates › Changing the schema or units later](../part-2-project-setup/07-schemas-units-templates.md#changing-the-schema-or-units-later); [Chapter 38: Merging and patching › The Patch panel](../part-7-coordination/38-merging-and-patching.md#the-patch-panel); [Chapter 44: IfcPatch recipes › From Bonsai](../part-8-extending/44-ifcpatch-recipes.md#from-bonsai).
+Described in [Chapter 7: Schemas, units and templates › Changing the schema or units later](../part-2-project-setup/07-schemas-units-templates/index.md#changing-the-schema-or-units-later); [Chapter 38: Merging and patching › The Patch panel](../part-7-coordination/38-merging-and-patching.md#the-patch-panel); [Chapter 44: IfcPatch recipes › From Bonsai](../part-8-extending/44-ifcpatch-recipes.md#from-bonsai).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |

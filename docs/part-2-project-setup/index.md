@@ -6,7 +6,7 @@ None of this is glamorous, and all of it is hard to fix later. A storey at the w
 
 ## Chapters
 
-- [7. Schemas, units and templates](07-schemas-units-templates.md)
+- [7. Schemas, units and templates](07-schemas-units-templates/index.md)
 - [8. The spatial structure](08-spatial-structure/index.md)
 - [9. Grids and levels](09-grids-and-levels.md)
 - [10. Georeferencing](10-georeferencing.md)

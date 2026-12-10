@@ -34,7 +34,7 @@ The first panel, with no header of its own. It describes the open IFC file.
 | --- | --- | --- |
 | 1 | File name | The IFC file that's open |
 | 2 | **Enable Editing Header** (pencil) | Edits the file header (below) |
-| 3 | **IFC Schema** | The schema the file is written in: `IFC2X3`, `IFC4` or `IFC4X3_ADD2`. It can't be changed here; see [Chapter 7](../part-2-project-setup/07-schemas-units-templates.md) |
+| 3 | **IFC Schema** | The schema the file is written in: `IFC2X3`, `IFC4` or `IFC4X3_ADD2`. It can't be changed here; see [Chapter 7](../part-2-project-setup/07-schemas-units-templates/index.md) |
 | 4 | **MVD** | The model view definition named in the header, such as `DesignTransferView` |
 | 5 | Header fields | Author, author email, organisation, organisation email and authoriser, each shown only when it has a value |
 | 6 | **Saved** | When the file was last saved. *Saved\** means there are changes since |
@@ -104,7 +104,7 @@ When the saved file differs from the last commit, the panel adds a warning, **Sh
 
 ### With no project open
 
-With no project open, the tab shows only the **New Project Wizard**. It's what **File > New > IFC Project > Wizard** opens, and [Chapter 7](../part-2-project-setup/07-schemas-units-templates.md) explains when to use it:
+With no project open, the tab shows only the **New Project Wizard**. It's what **File > New > IFC Project > Wizard** opens, and [Chapter 7](../part-2-project-setup/07-schemas-units-templates/index.md) explains when to use it:
 
 ![Screenshot po-45 · The New Project Wizard](images/po-45-new-project-wizard.png){ width="610" }
 
@@ -481,7 +481,7 @@ The project's units: what a length, an area, a volume, an angle and so on are me
 | 3 | Attributes | The unit's attributes, which depend on its class. For an SI unit: its **UnitType**, a **Prefix** such as `MILLI`, and its **Name** such as `METRE`. A prefix that's switched off (the round button highlighted, as here) isn't used, whatever the drop-down shows |
 
 !!! warning "Changing units in a project that has geometry"
-    Changing a unit here relabels the numbers, it doesn't convert them: a 6 m wall becomes a 6 mm wall. To convert a model to another length unit, see [Chapter 7](../part-2-project-setup/07-schemas-units-templates.md#convert-the-length-unit).
+    Changing a unit here relabels the numbers, it doesn't convert them: a 6 m wall becomes a 6 mm wall. To convert a model to another length unit, see [Chapter 7](../part-2-project-setup/07-schemas-units-templates/index.md#convert-the-length-unit).
 
 ### Georeferencing
 
@@ -611,7 +611,7 @@ The people and organisations involved in the project. An IFC file records them o
 
 ### Owner History
 
-A user, in IFC, is a person working for an organisation. This panel makes users and picks the active one: the one Bonsai records as the author when you add or change elements. IFC2X3 files must record this owner history for every element. In IFC4 it's optional, and Bonsai only records it once you set an active user.
+A user, in IFC, is a person working for an organisation. This panel makes users and picks the active one, meant to be the one Bonsai records as the author when you add or change elements. At this version Bonsai records the first user in the file instead, whichever is active (E-29 in the upstream errata). IFC2X3 files must record this owner history for every element. In IFC4 it's optional, and Bonsai records it once the file has a user.
 
 ![Screenshot po-40 · Users, with none active](images/po-40-owner-history.png){ width="610" }
 

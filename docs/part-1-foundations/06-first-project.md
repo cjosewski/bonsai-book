@@ -30,7 +30,7 @@ Choose **New Metric (m) Project**.
     The File menu prints *Ctrl N* next to Blender's own **New**, not next to **New IFC Project**. With Bonsai installed, the key is reassigned: ++ctrl+n++ opens the New IFC Project menu and ++ctrl+s++ saves the IFC.
 
 !!! note "Metres or millimetres?"
-    Both are valid IFC, and other software converts between them. Many architectural offices work in millimetres. This book uses metres because the numbers are easier to read in Blender's interface. [Chapter 7](../part-2-project-setup/07-schemas-units-templates.md) covers the choice properly.
+    Both are valid IFC, and other software converts between them. Many architectural offices work in millimetres. This book uses metres because the numbers are easier to read in Blender's interface. [Chapter 7](../part-2-project-setup/07-schemas-units-templates/index.md) covers the choice properly.
 
 ??? info "What's in the New Project Wizard"
     You won't use the wizard in this chapter, but it's worth knowing what's in it. Each field sets something the presets decide for you:
@@ -43,7 +43,7 @@ Choose **New Metric (m) Project**.
     | **Template** | An IFC file to start from, such as the demo template, instead of an empty project |
     | **Create Project** | Makes the project with these settings |
 
-    If Git is installed on your computer, a box below offers **Clone a remote Git repository**: type a **Remote URL** and a **Local Folder** and click **Clone repository** to fetch a project someone else has shared ([Chapter 45](../part-8-extending/45-git-and-revisions.md)). [Chapter 7](../part-2-project-setup/07-schemas-units-templates.md) explains how to choose each setting.
+    If Git is installed on your computer, a box below offers **Clone a remote Git repository**: type a **Remote URL** and a **Local Folder** and click **Clone repository** to fetch a project someone else has shared ([Chapter 45](../part-8-extending/45-git-and-revisions.md)). [Chapter 7](../part-2-project-setup/07-schemas-units-templates/index.md) explains how to choose each setting.
 
 Bonsai creates the project and a starting spatial structure. Open *Project Overview › Spatial Decomposition* to see it:
 

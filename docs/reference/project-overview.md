@@ -15,7 +15,7 @@ The *Project Overview* tab of the Properties editor, in Bonsai's own order: each
 
 *Project Overview › New Project Wizard › New Project Wizard* · no header
 
-Described in [Chapter 6: Your first native IFC project › Create the project](../part-1-foundations/06-first-project.md#create-the-project); [Chapter 7: Schemas, units and templates › Create the project with the wizard](../part-2-project-setup/07-schemas-units-templates.md#create-the-project-with-the-wizard).
+Described in [Chapter 6: Your first native IFC project › Create the project](../part-1-foundations/06-first-project.md#create-the-project); [Chapter 7: Schemas, units and templates › Create the project with the wizard](../part-2-project-setup/07-schemas-units-templates/index.md#create-the-project-with-the-wizard).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |
@@ -585,7 +585,7 @@ Described in [Chapter 22: Property sets and templates › The Property Set Templ
 
 *Project Overview › Geometry › Units* · starts closed
 
-Described in [Chapter 7: Schemas, units and templates › Units](../part-2-project-setup/07-schemas-units-templates.md#units); [Chapter 7: Schemas, units and templates › Check the units: the Units panel](../part-2-project-setup/07-schemas-units-templates.md#check-the-units-the-units-panel); [Chapter 21: Materials, layers and profiles › Add physical properties](../part-4-data/21-materials-layers-profiles.md#add-physical-properties).
+Described in [Chapter 7: Schemas, units and templates › Units](../part-2-project-setup/07-schemas-units-templates/index.md#units); [Chapter 7: Schemas, units and templates › Check the units: the Units panel](../part-2-project-setup/07-schemas-units-templates/index.md#check-the-units-the-units-panel); [Chapter 21: Materials, layers and profiles › Add physical properties](../part-4-data/21-materials-layers-profiles.md#add-physical-properties).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |
@@ -715,7 +715,7 @@ Described in [Chapter 10: Georeferencing › Georeferencing Calculator](../part-
 
 *Project Overview › Geometry › Geometric Representation Contexts* · starts closed
 
-Described in [Chapter 1: BIM and IFC: what Bonsai works with › Where each of these lives in Bonsai](../part-1-foundations/01-bim-and-ifc.md#where-each-of-these-lives-in-bonsai); [Chapter 7: Schemas, units and templates › Representation contexts](../part-2-project-setup/07-schemas-units-templates.md#representation-contexts).
+Described in [Chapter 1: BIM and IFC: what Bonsai works with › Where each of these lives in Bonsai](../part-1-foundations/01-bim-and-ifc.md#where-each-of-these-lives-in-bonsai); [Chapter 7: Schemas, units and templates › Representation contexts](../part-2-project-setup/07-schemas-units-templates/index.md#representation-contexts).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |

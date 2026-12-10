@@ -146,7 +146,7 @@ Three versions of the IFC schema are in common use:
 | **IFC4** | Buildings. This is the default for every new project in Bonsai and the best-supported choice for exchanging building models today. |
 | **IFC4X3** | Infrastructure (roads, rail, bridges, ports) and projects that need its new features. It's the latest published standard (ISO 16739-1:2024), but support in other software is still uneven. |
 
-**This book uses IFC4.** If you've read elsewhere that you should always choose IFC4X3 because it's newest, that's reasonable for infrastructure. For a building model you'll exchange with other tools, IFC4 is the safer choice today and is what Bonsai itself defaults to. [Chapter 7](../part-2-project-setup/07-schemas-units-templates.md) covers the trade-offs in depth. A further version, IFC5, is in development at buildingSMART, but it isn't a published standard yet.
+**This book uses IFC4.** If you've read elsewhere that you should always choose IFC4X3 because it's newest, that's reasonable for infrastructure. For a building model you'll exchange with other tools, IFC4 is the safer choice today and is what Bonsai itself defaults to. [Chapter 7](../part-2-project-setup/07-schemas-units-templates/index.md) covers the trade-offs in depth. A further version, IFC5, is in development at buildingSMART, but it isn't a published standard yet.
 
 ## Bonsai is three applications
 

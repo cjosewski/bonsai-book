@@ -124,7 +124,7 @@ The reference project uses these typical design values:
     These are generic textbook values, chosen to be plausible. Thermal conductivity in particular varies a lot between products and is usually set by national standards and declared values. Take real values from the product's declaration of performance or your national tables.
 
 !!! note "Units"
-    The values above are in SI units. The reference project has no mass unit, because [Chapter 7](../part-2-project-setup/07-schemas-units-templates.md) left **Mass Unit** at *None*. If another program misreads the densities, add kilograms in *Project Overview › Geometry › Units*.
+    The values above are in SI units. The reference project has no mass unit, because [Chapter 7](../part-2-project-setup/07-schemas-units-templates/index.md) left **Mass Unit** at *None*. If another program misreads the densities, add kilograms in *Project Overview › Geometry › Units*.
 
 ## The Object Materials panel in full
 

@@ -89,7 +89,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 
 *Object Information › Object › Object Attributes*
 
-Described in [Chapter 1: BIM and IFC: what Bonsai works with › Where each of these lives in Bonsai](../part-1-foundations/01-bim-and-ifc.md#where-each-of-these-lives-in-bonsai); [Chapter 6: Your first native IFC project › Make an IFC element](../part-1-foundations/06-first-project.md#make-an-ifc-element); [Chapter 7: Schemas, units and templates › Name the project](../part-2-project-setup/07-schemas-units-templates.md#name-the-project).
+Described in [Chapter 1: BIM and IFC: what Bonsai works with › Where each of these lives in Bonsai](../part-1-foundations/01-bim-and-ifc.md#where-each-of-these-lives-in-bonsai); [Chapter 6: Your first native IFC project › Make an IFC element](../part-1-foundations/06-first-project.md#make-an-ifc-element); [Chapter 7: Schemas, units and templates › Name the project](../part-2-project-setup/07-schemas-units-templates/index.md#name-the-project).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |

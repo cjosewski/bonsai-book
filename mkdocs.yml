@@ -96,7 +96,8 @@ nav:
       - part-1-foundations/06-first-project.md
   - "2 · Setup":
       - part-2-project-setup/index.md
-      - part-2-project-setup/07-schemas-units-templates.md
+      - part-2-project-setup/07-schemas-units-templates/index.md
+      - part-2-project-setup/07-schemas-units-templates/1-project-metadata.md
       - part-2-project-setup/08-spatial-structure/index.md
       - part-2-project-setup/08-spatial-structure/1-assemblies-and-nesting.md
       - part-2-project-setup/09-grids-and-levels.md

@@ -44,7 +44,7 @@ Names and long names in the list are editable in place: double-click one, type, 
 
 Renaming in the list writes straight to the IFC. The Outliner updates to match, so the building becomes **IfcBuilding/Building A**.
 
-To give the building a long name, select it in the Outliner and edit **LongName** in *Object Information › Object Attributes*, as you did for the project in [Chapter 7](../07-schemas-units-templates.md#name-the-project). The reference building uses `Karlsruhe mixed-use building`, the same as the project.
+To give the building a long name, select it in the Outliner and edit **LongName** in *Object Information › Object Attributes*, as you did for the project in [Chapter 7](../07-schemas-units-templates/index.md#name-the-project). The reference building uses `Karlsruhe mixed-use building`, the same as the project.
 
 ## Add three storeys
 

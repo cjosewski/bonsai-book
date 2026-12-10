@@ -85,7 +85,7 @@ Repeat for the other types. The reference project uses these values:
 The stair and railing types already have `Pset_StairFlightCommon` and `Pset_RailingCommon`, which Bonsai's tools created with them. Look at what they hold before adding values.
 
 !!! tip "Units"
-    **ThermalTransmittance** is the U-value, in W/(m²·K) in an SI project. Bonsai shows the number only. The unit comes from the project's units ([Chapter 7](../../part-2-project-setup/07-schemas-units-templates.md)), so a receiving program reads it correctly.
+    **ThermalTransmittance** is the U-value, in W/(m²·K) in an SI project. Bonsai shows the number only. The unit comes from the project's units ([Chapter 7](../../part-2-project-setup/07-schemas-units-templates/index.md)), so a receiving program reads it correctly.
 
 ## Override a value on one occurrence
 
