@@ -104,7 +104,8 @@ nav:
       - part-2-project-setup/11-libraries.md
   - "3 · Elements":
       - part-3-building-elements/index.md
-      - part-3-building-elements/12-walls.md
+      - part-3-building-elements/12-walls/index.md
+      - part-3-building-elements/12-walls/1-wall-connections.md
       - part-3-building-elements/13-slabs-and-roofs.md
       - part-3-building-elements/14-columns-and-beams.md
       - part-3-building-elements/15-openings-doors-windows.md

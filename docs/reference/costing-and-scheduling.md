@@ -39,7 +39,7 @@ Described in [Chapter 33: Work schedules and 4D › Status](../part-6-analysis/3
 
 *Costing and Scheduling › Quantity Take-off › Quantity Take-off* · no header
 
-Described in [Chapter 31: Quantity take-off › Quantity Take-off](../part-6-analysis/31-quantity-takeoff.md#quantity-take-off); [Chapter 12: Walls › Wall Edit Tools in full](../part-3-building-elements/12-walls.md#wall-edit-tools-in-full); [Chapter 31: Quantity take-off › Run the take-off](../part-6-analysis/31-quantity-takeoff.md#run-the-take-off).
+Described in [Chapter 31: Quantity take-off › Quantity Take-off](../part-6-analysis/31-quantity-takeoff.md#quantity-take-off); [Chapter 12: Walls › Wall Edit Tools in full](../part-3-building-elements/12-walls/index.md#wall-edit-tools-in-full); [Chapter 31: Quantity take-off › Run the take-off](../part-6-analysis/31-quantity-takeoff.md#run-the-take-off).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |

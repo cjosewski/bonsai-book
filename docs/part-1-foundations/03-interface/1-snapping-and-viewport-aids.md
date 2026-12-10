@@ -517,7 +517,7 @@ Try **Polyline**: click the same two corners, then the top of the north-east cor
 
 ### Steer the line while you measure or draw
 
-These keys work in the Measure tool and in every tool that draws a polyline: walls, slabs and profiles ([Chapter 12](../../part-3-building-elements/12-walls.md)).
+These keys work in the Measure tool and in every tool that draws a polyline: walls, slabs and profiles ([Chapter 12](../../part-3-building-elements/12-walls/index.md)).
 
 | Key | What it does |
 | --- | --- |

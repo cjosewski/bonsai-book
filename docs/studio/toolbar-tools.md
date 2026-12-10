@@ -47,7 +47,7 @@ The **Multi Object Tool** creates and edits elements of any class. Each of the e
 | 8 | **Height** | How high to make it |
 | 9 | **Slope** | How far it leans |
 
-Press ++shift+a++ to add a wall at the 3D cursor, or click points in the Viewport to draw a run of walls ([Chapter 12](../part-3-building-elements/12-walls.md)).
+Press ++shift+a++ to add a wall at the 3D cursor, or click points in the Viewport to draw a run of walls ([Chapter 12](../part-3-building-elements/12-walls/index.md)).
 
 ### With elements selected
 

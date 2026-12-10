@@ -35,7 +35,7 @@ The duct runs east along the north of the office floor, 3 m from the north wall,
 | Corner | 15.00 | 9.00 |
 | End | 15.00 | 3.00 |
 
-1. Hover over the Viewport and press ++shift+a++. The polyline tool starts, as it did for walls in [Chapter 12](../part-3-building-elements/12-walls.md).
+1. Hover over the Viewport and press ++shift+a++. The polyline tool starts, as it did for walls in [Chapter 12](../part-3-building-elements/12-walls/index.md).
 2. Type the first point by coordinates: press ++tab++ twice to reach **X**, type `2`, press ++tab++, type `9`, and press ++enter++.
 3. Type `13`, press ++tab++, type `0`, and press ++enter++: 13 m east.
 4. Type `6`, press ++tab++, type `90`, and press ++enter++: a right turn, 6 m south.

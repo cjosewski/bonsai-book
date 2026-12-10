@@ -541,7 +541,7 @@ Described in [Chapter 22: Property sets and templates › The Property Sets pane
 
 *Geometry and Materials › Materials › Materials* · no header
 
-Described in [Chapter 12: Walls › Add the materials](../part-3-building-elements/12-walls.md#add-the-materials); [Chapter 13: Slabs and roofs › Make the slab type](../part-3-building-elements/13-slabs-and-roofs.md#make-the-slab-type); [Chapter 17: Coverings and finishes › Make the covering types](../part-3-building-elements/17-coverings-and-finishes.md#make-the-covering-types).
+Described in [Chapter 12: Walls › Add the materials](../part-3-building-elements/12-walls/index.md#add-the-materials); [Chapter 13: Slabs and roofs › Make the slab type](../part-3-building-elements/13-slabs-and-roofs.md#make-the-slab-type); [Chapter 17: Coverings and finishes › Make the covering types](../part-3-building-elements/17-coverings-and-finishes.md#make-the-covering-types).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |

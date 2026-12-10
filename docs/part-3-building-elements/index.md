@@ -11,7 +11,7 @@ Each chapter starts from the previous chapter's checkpoint and ends with its own
 
 ## Chapters
 
-- [12. Walls](12-walls.md)
+- [12. Walls](12-walls/index.md)
 - [13. Slabs and roofs](13-slabs-and-roofs.md)
 - [14. Columns and beams](14-columns-and-beams.md)
 - [15. Openings, doors and windows](15-openings-doors-windows.md)

@@ -33,12 +33,12 @@ If you're starting here, open [`12-walls.ifc`](https://github.com/cjosewski/bons
 
 1. In *Geometry and Materials › Materials*, add a material called `Reinforced concrete`, with the category `concrete`.
 2. In the Viewport toolbar, click the **Slab Tool** (the flat green slab icon).
-3. In the sidebar's **Tool** tab, click **Launch Type Manager**. Use the gear on the **FLR200** card to **Duplicate Type**, then rename the copy `SL-220`. This is the same procedure as for walls in [Chapter 12](12-walls.md#duplicate-a-type).
+3. In the sidebar's **Tool** tab, click **Launch Type Manager**. Use the gear on the **FLR200** card to **Duplicate Type**, then rename the copy `SL-220`. This is the same procedure as for walls in [Chapter 12](12-walls/index.md#duplicate-a-type).
 4. Close the Type Manager. Check that **SL-220** is the active type.
 
 ## The Slab Tool's settings
 
-With nothing selected, the Slab Tool's settings in the tool header and the sidebar's **Tool** tab are the same as the Wall Tool's ([Chapter 12](12-walls.md#the-wall-tools-settings)), with one setting of its own:
+With nothing selected, the Slab Tool's settings in the tool header and the sidebar's **Tool** tab are the same as the Wall Tool's ([Chapter 12](12-walls/index.md#the-wall-tools-settings)), with one setting of its own:
 
 | Setting | What it does |
 | --- | --- |
@@ -186,7 +186,7 @@ When parametric handles are on ([Chapter 2](../part-1-foundations/02-installatio
 ## Common problems
 
 **++shift+a++ starts a polyline instead of tracing the walls.**
-: No walls were selected, or the selection wasn't a closed loop of joined walls. Bonsai warns: "Please select a closed loop of walls". Check the corners are joined: see [Chapter 12](12-walls.md#join-the-copied-corners).
+: No walls were selected, or the selection wasn't a closed loop of joined walls. Bonsai warns: "Please select a closed loop of walls". Check the corners are joined: see [Chapter 12](12-walls/index.md#join-the-copied-corners).
 
 **The slab is in the wrong storey.**
 : The slab goes into the default container, not the storey of the walls you selected. Set the default container first.

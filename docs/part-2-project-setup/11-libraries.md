@@ -109,4 +109,4 @@ That's the reference project set up: schema and units, a named project, a spatia
 
 ## Next
 
-[Part 3 · Building elements](../part-3-building-elements/index.md) starts with [Chapter 12](../part-3-building-elements/12-walls.md): the exterior walls.
+[Part 3 · Building elements](../part-3-building-elements/index.md) starts with [Chapter 12](../part-3-building-elements/12-walls/index.md): the exterior walls.

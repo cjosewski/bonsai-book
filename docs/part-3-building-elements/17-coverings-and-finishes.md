@@ -12,7 +12,7 @@ There are two ways to model a finish:
 
 | Approach | How | Good for |
 | --- | --- | --- |
-| **In the element** | Add the finish as a layer in the wall or slab type, as you did with render and plaster in [Chapter 12](12-walls.md) | Finishes that always go with that element, are built by the same trade, and that you won't count separately |
+| **In the element** | Add the finish as a layer in the wall or slab type, as you did with render and plaster in [Chapter 12](12-walls/index.md) | Finishes that always go with that element, are built by the same trade, and that you won't count separately |
 | **Separate covering** | Model an `IfcCovering` over the element, with its own type and layers | Finishes that vary from room to room, are installed by a different trade or at a different time, or that you need to quantify on their own |
 
 The reference building uses both: wall render and plaster are layers of EW-340, and the floor finishes and roof build-up are coverings. The tiles in the shop and the offices are laid by a fit-out contractor after the shell is finished, and they're priced per square metre. As separate coverings, they come out of the model as their own line in a quantity take-off.

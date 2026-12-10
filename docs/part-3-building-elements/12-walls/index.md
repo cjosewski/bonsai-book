@@ -1,6 +1,10 @@
 # 12. Walls
 
---8<-- "tested-on.md"
+<!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->
+<div class="tested-on" markdown>
+**Tested on** Bonsai 0.9.0post1 · Blender 5.2 · Windows, macOS and Linux · checked 2026-12-04.
+Using a newer release? Steps may differ; see [This edition](../../about/edition.md).
+</div>
 
 Walls are where most models start, and where Bonsai's way of working shows most clearly: you don't draw a wall's thickness, you choose a wall *type* that carries it. In this chapter you'll create the reference building's exterior wall type with real material layers, draw the ground-floor walls around the grid, and copy them up to the two office floors.
 
@@ -48,20 +52,20 @@ The reference building's exterior walls are a typical central European build-up:
 2. Click the **load** icon on the right to show the project's materials, grouped by category.
 3. Click **+** and enter the **Name** and, optionally, a **Category**. Add the four materials in the table. The reference project gives *Calcium silicate masonry* the category `block` and *Gypsum plaster* the category `gypsum`. These are among the category names IFC recommends, which other software can recognise. It leaves the other two uncategorised.
 
-![Screenshot 12-06 · The Materials panel, grouped by category](images/12-06-materials-panel.png){ width="612" }
+![Screenshot 12-06 · The Materials panel, grouped by category](../images/12-06-materials-panel.png){ width="612" }
 
 ### Duplicate a type
 
-The quickest way to a new wall type is to copy one you already have. WAL200, from [Chapter 11](../part-2-project-setup/11-libraries.md), is a single 200 mm layer: a good blank to start from.
+The quickest way to a new wall type is to copy one you already have. WAL200, from [Chapter 11](../../part-2-project-setup/11-libraries.md), is a single 200 mm layer: a good blank to start from.
 
 1. In the toolbar on the left of the 3D Viewport, click the **Wall Tool** (the green wall icon).
 2. Press ++n++ to open the Viewport sidebar, and click its **Tool** tab. The **Active Tool** panel shows the wall type drop-down, the wall height, and **Launch Type Manager**.
 3. Click **Launch Type Manager**. It shows one card per wall type.
 4. Click the **gear** on the WAL200 card, and choose **Duplicate Type**.
 
-![Screenshot 12-01 · The Type Manager, with the gear on the WAL200 card highlighted](images/12-01-type-manager.png){ width="848" }
+![Screenshot 12-01 · The Type Manager, with the gear on the WAL200 card highlighted](../images/12-01-type-manager.png){ width="848" }
 
-![Screenshot 12-02 · The type menu](images/12-02-type-menu.png){ width="510" }
+![Screenshot 12-02 · The type menu](../images/12-02-type-menu.png){ width="510" }
 
 Bonsai adds a copy called *Unnamed* and makes it the active type. Click the gear on the new card, choose **Rename Type**, and name it `EW-340` (exterior wall, 340 mm). Click **Close**.
 
@@ -132,9 +136,9 @@ The walls go round the outside of the grid, from A/01 to A/04, C/04, C/01 and ba
 9. Press ++c++ to close the polyline back to the first point.
 10. Press ++enter++ to create the walls.
 
-![Screenshot 12-03 · The closed polyline before the walls are created](images/12-03-drawing-the-polyline.png){ width="850" }
+![Screenshot 12-03 · The closed polyline before the walls are created](../images/12-03-drawing-the-polyline.png){ width="850" }
 
-![Screenshot 12-04 · The keys the polyline tool accepts, from the status bar](images/12-04-polyline-status-bar.png)
+![Screenshot 12-04 · The keys the polyline tool accepts, from the status bar](../images/12-04-polyline-status-bar.png)
 
 !!! note "How the angle works"
     For the first segment, the angle is measured from the X axis. For every segment after that, it's measured from the previous one. In this edition, `270` turns left and `90` turns right. Bonsai then labels a left turn as −90° on screen. Watch the preview before you press ++enter++: if the line points the wrong way, press ++backspace++ to remove the last point and type it again.
@@ -154,13 +158,13 @@ Bonsai creates four walls on the Ground Floor and joins them at the corners. Bec
 6. In **LayerSetName**, type `EW-340`.
 7. Click the **tick** at the top of the panel to save.
 
-![Screenshot 12-05 · EW-340's four layers, from exterior to interior](images/12-05-material-layers.png){ width="612" }
+![Screenshot 12-05 · EW-340's four layers, from exterior to interior](../images/12-05-material-layers.png){ width="612" }
 
 All four walls grow from 200 mm to 340 mm at once, and the corners still meet, because they're all occurrences of EW-340.
 
 The arrows on each layer row move it up or down. The copy icon duplicates a layer, and the **×** removes it.
 
-![Screenshot 12-07 · The ground-floor walls](images/12-07-ground-floor-walls.png){ width="700" }
+![Screenshot 12-07 · The ground-floor walls](../images/12-07-ground-floor-walls.png){ width="700" }
 
 ## Copy the walls to the upper floors
 
@@ -180,7 +184,7 @@ The copies are still 4 m high, but the office floors are 3.2 m floor-to-floor.
 1. Select the eight upper walls.
 2. With the **Wall Tool** active, the sidebar shows **Wall Edit Tools**. Set **Height** to `3.2` m and click the **refresh** icon next to it.
 
-![Screenshot 12-08 · Wall Edit Tools for the selected walls](images/12-08-wall-edit-tools.png){ width="365" }
+![Screenshot 12-08 · Wall Edit Tools for the selected walls](../images/12-08-wall-edit-tools.png){ width="365" }
 
 ### Join the copied corners
 
@@ -188,7 +192,7 @@ The copies are still 4 m high, but the office floors are 3.2 m floor-to-floor.
 
 To join them again, select two walls that meet at a corner and press ++shift+t++ (**Trim** in the Wall Edit Tools panel). Do this for each of the four corners on both floors.
 
-![Screenshot 12-09 · Exterior walls on all three storeys](images/12-09-walls-on-three-storeys.png){ width="480" }
+![Screenshot 12-09 · Exterior walls on all three storeys](../images/12-09-walls-on-three-storeys.png){ width="480" }
 
 ## Wall Edit Tools in full
 
@@ -217,7 +221,7 @@ Select a wall and the Wall Tool's settings change to **Wall Edit Tools**. The sa
 | **Add From Closed Loop** | ++shift+a++ | Only when a slab type is active: makes a slab from a closed ring of selected walls |
 | **Flip** | ++shift+f++ | Flips the wall so its layers face the other way |
 | **Regen** | ++shift+g++ | Rebuilds the wall's geometry from its type and joins |
-| **Add Void** | ++shift+o++ | Adds an opening to the wall. With a second object selected, **Apply Void** cuts that object's shape out of the wall instead ([Chapter 15](15-openings-doors-windows.md)) |
+| **Add Void** | ++shift+o++ | Adds an opening to the wall. With a second object selected, **Apply Void** cuts that object's shape out of the wall instead ([Chapter 15](../15-openings-doors-windows.md)) |
 
 **Align.** Moves the selected walls so the chosen face lines up with the active wall:
 
@@ -228,9 +232,9 @@ Select a wall and the Wall Tool's settings change to **Wall Edit Tools**. The sa
 | **Interior** | ++shift+v++ |
 | **Mirror** | ++shift+m++, when **Merge** doesn't apply |
 
-**Aggregation.** **Assign** (++ctrl+p++) makes the active element the whole that the other selected elements are part of. **Unassign** (++alt+p++) takes them out again. [Chapter 8](../part-2-project-setup/08-spatial-structure/index.md#fixing-a-spatial-tree-youve-received) describes the same thing in the Aggregates panel.
+**Aggregation.** **Assign** (++ctrl+p++) makes the active element the whole that the other selected elements are part of. **Unassign** (++alt+p++) takes them out again. [Chapter 8](../../part-2-project-setup/08-spatial-structure/index.md#fixing-a-spatial-tree-youve-received) describes the same thing in the Aggregates panel.
 
-**Quantity Take-off.** **Perform Quantity Take-off** (++shift+q++) calculates the selected walls' quantities ([Chapter 31](../part-6-analysis/31-quantity-takeoff.md)).
+**Quantity Take-off.** **Perform Quantity Take-off** (++shift+q++) calculates the selected walls' quantities ([Chapter 31](../../part-6-analysis/31-quantity-takeoff.md)).
 
 **Mode.** **Toggle Openings** (++alt+o++) shows or hides the walls' openings for editing. **Decomposition** (++alt+d++) selects everything the wall is made of or contains.
 
@@ -248,7 +252,7 @@ Part 3 uses more of these as the model grows. Interior walls follow the same pro
 : You drew clockwise, so the layers built outward. Undo with ++ctrl+z++ and draw counter-clockwise, or press ++f++ while drawing to flip the side.
 
 **A layer thickness reads 0.009999999776 in the file.**
-: The layer editor stores single precision, as the storey elevation did in [Chapter 8](../part-2-project-setup/08-spatial-structure/index.md#common-problems). You can ignore the difference.
+: The layer editor stores single precision, as the storey elevation did in [Chapter 8](../../part-2-project-setup/08-spatial-structure/index.md#common-problems). You can ignore the difference.
 
 ## Checkpoint
 
@@ -256,4 +260,4 @@ Part 3 uses more of these as the model grows. Interior walls follow the same pro
 
 ## Next
 
-[Chapter 13](13-slabs-and-roofs.md) adds the floor slabs and the roof.
+[12.1 Wall connections](1-wall-connections.md) looks closer at joins: L and T junctions, the icons on selected walls, and rounded corners. Then [Chapter 13](../13-slabs-and-roofs.md) adds the floor slabs and the roof.
