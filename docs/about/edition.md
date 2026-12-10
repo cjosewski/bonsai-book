@@ -4,7 +4,7 @@
 
 | Component | Version |
 | --- | --- |
-| This book | Release 1.2 (2026-12-10) |
+| This book | Release 1.3 (2026-12-10) |
 | Bonsai | 0.9.0post1 (current stable at the time of writing; 0.9.1 exists only as daily alpha builds) |
 | Blender | 5.2 (Bonsai 0.9.0post1 supports Blender 5.1 or 5.2 with Python 3.13) |
 | Upstream documentation checked against | IfcOpenShell tag `bonsai-0.9.0post1`, commit `2744f842` |
@@ -36,7 +36,7 @@ The first edition is published in stages:
 | --- | --- |
 | 1.1 | *Studio in full*: every Properties tab, the toolbar tools, the Viewport's panels and menus, and the preferences, with screenshots |
 | 1.2 | Sub-chapters on snapping, clip boxes and section cutaways, assemblies and nesting, arrays, and booleans and representation items |
-| 1.3 | Further sub-chapters, on topics the chapters touch on only briefly |
+| 1.3 | Eleven more sub-chapters: project metadata, wall connections, space boundaries, groups, presentation layers, resources and crews, solar access, Brick, smart clash grouping, CityJSON and Radiance |
 
 ## Privacy
 

@@ -7,6 +7,25 @@ hide:
 
 What changed in each update of this edition, newest first.
 
+## 2026-12-10: Release 1.3, eleven sub-chapters
+
+- [7.1 Project metadata](../part-2-project-setup/07-schemas-units-templates/1-project-metadata.md): organisations, people, users and owner history, actors and applications.
+- [12.1 Wall connections](../part-3-building-elements/12-walls/1-wall-connections.md): what a join is, L and T junctions, the icons on two selected walls, the Connections panel, and rounded corners.
+- [18.1 Space boundaries](../part-3-building-elements/18-spaces-and-zones/1-space-boundaries.md): generating 2nd level boundaries for the shop, showing and editing them.
+- [22.1 Groups](../part-4-data/22-property-sets/1-groups.md): groups and subgroups, and using them to isolate and filter.
+- [26.1 Presentation layers](../part-5-documentation/26-drawings-and-views/1-presentation-layers.md): CAD-style layers in IFC, and what Bonsai does and doesn't do with them.
+- [33.1 Resources and crews](../part-6-analysis/33-work-schedules-4d/1-resources-and-crews.md): a task's duration worked out from a crew's productivity.
+- [35.1 Solar access](../part-6-analysis/35-services-and-systems/1-solar-access.md): the sun for Karlsruhe on any date and time, shadows, and the view from the sun.
+- [36.1 Brick](../part-6-analysis/36-facility-management/1-brick.md): a Brick model of the building's equipment, sensors and systems, linked to the IFC model.
+- [39.1 Smart clash grouping](../part-7-coordination/39-clash-detection/1-smart-clash-grouping.md): how grouping works, installing scikit-learn, and the clearance clashes in five groups.
+- [41.1 CityJSON](../part-7-coordination/41-interoperability/1-cityjson.md): converting a city model to IFC and linking the neighbours. The example files are in `project/city`.
+- [46.1 Radiance](../part-8-extending/46-visualization-in-cycles/1-radiance.md): mapping materials and rendering with physically measured light.
+- 39 new screenshots and a Radiance render.
+- Chapters 7, 12, 18, 22, 26, 33, 35, 36, 39, 41 and 46 are now folders; their addresses don't change.
+- Seven new upstream errata, E-24 to E-30, each with a workaround that was tested: smart grouping and one-clash sets, Radiance and pyradiance 1.3, two CityJSON conversion bugs, two owner history bugs, and Brick relation types.
+- Fixed: every sub-chapter's browser tab now shows its real title.
+- Fixed in *Studio in full*: what Schedule Work (Derived) shows, what the CityJSON Identifier field is, and which user Owner History records.
+
 ## 2026-12-10: Release numbers
 
 - The releases are renumbered 1.1, 1.2, 1.3, … : 1.25 is now 1.1 and 1.5 is now 1.2, with the same content. The GitHub releases and tags were renamed to match.
