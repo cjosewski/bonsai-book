@@ -122,7 +122,7 @@ Because the SVG carries a copy of the stylesheet, you can experiment without Ble
 
 ## EPset_Drawing in full
 
-Every drawing's settings live in its `EPset_Drawing`. Most are set by the *Active Drawing* panel ([Chapter 26](26-drawings-and-views.md#active-drawing)), but you can edit any of them on the camera's property set:
+Every drawing's settings live in its `EPset_Drawing`. Most are set by the *Active Drawing* panel ([Chapter 26](26-drawings-and-views/index.md#active-drawing)), but you can edit any of them on the camera's property set:
 
 | Property | Set by | What it holds |
 | --- | --- | --- |

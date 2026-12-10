@@ -2,7 +2,7 @@
 
 --8<-- "tested-on.md"
 
-The drawings from [Chapter 26](26-drawings-and-views.md) show the building, but don't yet explain it. In this chapter you'll add the annotation a general arrangement plan needs: a room label with its area, door and window tags, a stair arrow and dimensions. You'll also tidy the grid and level marks on the elevation and section. Every label is read from the model, so it stays right when the model changes.
+The drawings from [Chapter 26](26-drawings-and-views/index.md) show the building, but don't yet explain it. In this chapter you'll add the annotation a general arrangement plan needs: a room label with its area, door and window tags, a stair arrow and dimensions. You'll also tidy the grid and level marks on the elevation and section. Every label is read from the model, so it stays right when the model changes.
 
 ## Concepts
 

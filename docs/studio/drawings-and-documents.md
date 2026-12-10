@@ -91,7 +91,7 @@ Unlike most of Bonsai, these panels don't depend on what's selected. They do dep
 | 15 | **Activate Drawing** (camera) | Makes this drawing active: the viewport looks through its camera, shows only what the drawing shows, and loads its annotations. A filled camera marks the one that's active. Hover for the ++alt++, ++shift++ and ++ctrl++ variations, such as keeping the viewport where it is |
 | 16 | **Show Only Drawings on Sheets** | Hides drawings that aren't on any sheet, and groups that would be empty |
 
-[Chapter 26](../part-5-documentation/26-drawings-and-views.md) makes each kind of drawing and generates it.
+[Chapter 26](../part-5-documentation/26-drawings-and-views/index.md) makes each kind of drawing and generates it.
 
 ### Active Drawing
 
@@ -131,7 +131,7 @@ The settings of the active drawing: the one the viewport is looking through. Mos
 | 3 | **Render Flush** | Draws edges between faces that turn by less than either angle, such as the seams of a curved surface. Off by default |
 | 4 | **DPI** | With **Underlay** on: the resolution of the rendered image. When the image would be over 50 megapixels with the Eevee render engine, a warning box appears here: the render may crash if the graphics card runs out of memory |
 
-[Chapter 26](../part-5-documentation/26-drawings-and-views.md#active-drawing) sets these for a plan; [Chapter 28](../part-5-documentation/28-drawing-styles.md#epset_drawing-in-full) lists every `EPset_Drawing` property they write.
+[Chapter 26](../part-5-documentation/26-drawings-and-views/index.md#active-drawing) sets these for a plan; [Chapter 28](../part-5-documentation/28-drawing-styles.md#epset_drawing-in-full) lists every `EPset_Drawing` property they write.
 
 ### Element Filters
 

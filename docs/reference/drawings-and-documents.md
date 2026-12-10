@@ -50,7 +50,7 @@ Described in [Chapter 29: Sheets and title blocks › The Sheets panel in full](
 
 *Drawings and Documents › Drawings › Drawings* · no header
 
-Described in [Chapter 26: Drawings and views › Drawings](../part-5-documentation/26-drawings-and-views.md#drawings).
+Described in [Chapter 26: Drawings and views › Drawings](../part-5-documentation/26-drawings-and-views/index.md#drawings).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |
@@ -80,7 +80,7 @@ Described in [Chapter 26: Drawings and views › Drawings](../part-5-documentati
 
 *Drawings and Documents › Drawings › Active Drawing*
 
-Described in [Chapter 26: Drawings and views › Active Drawing](../part-5-documentation/26-drawings-and-views.md#active-drawing); [Chapter 28: Drawing styles › EPset_Drawing in full](../part-5-documentation/28-drawing-styles.md#epset_drawing-in-full).
+Described in [Chapter 26: Drawings and views › Active Drawing](../part-5-documentation/26-drawings-and-views/index.md#active-drawing); [Chapter 28: Drawing styles › EPset_Drawing in full](../part-5-documentation/28-drawing-styles.md#epset_drawing-in-full).
 
 | Setting | Tooltip | Choices |
 | --- | --- | --- |
@@ -122,7 +122,7 @@ Described in [Chapter 26: Drawings and views › Active Drawing](../part-5-docum
 
 *Drawings and Documents › Drawings › Active Drawing › Element Filters* · starts closed
 
-Described in [Chapter 26: Drawings and views › Element Filters](../part-5-documentation/26-drawings-and-views.md#element-filters); [Chapter 26: Drawings and views › Create the drawing](../part-5-documentation/26-drawings-and-views.md#create-the-drawing).
+Described in [Chapter 26: Drawings and views › Element Filters](../part-5-documentation/26-drawings-and-views/index.md#element-filters); [Chapter 26: Drawings and views › Create the drawing](../part-5-documentation/26-drawings-and-views/index.md#create-the-drawing).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |
@@ -136,7 +136,7 @@ Described in [Chapter 26: Drawings and views › Element Filters](../part-5-docu
 
 *Drawings and Documents › Drawings › Active Drawing › Drawing Underlay* · starts closed
 
-Described in [Chapter 26: Drawings and views › Drawing Underlay](../part-5-documentation/26-drawings-and-views.md#drawing-underlay).
+Described in [Chapter 26: Drawings and views › Drawing Underlay](../part-5-documentation/26-drawings-and-views/index.md#drawing-underlay).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |

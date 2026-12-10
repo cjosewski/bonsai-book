@@ -1,6 +1,10 @@
 # 26. Drawings and views
 
---8<-- "tested-on.md"
+<!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->
+<div class="tested-on" markdown>
+**Tested on** Bonsai 0.9.0post1 · Blender 5.2 · Windows, macOS and Linux · checked 2026-12-04.
+Using a newer release? Steps may differ; see [This edition](../../about/edition.md).
+</div>
 
 Up to now the reference building has existed only as a 3D model. Contractors still build from drawings. In this chapter you'll set up the building's first drawings: two floor plans, a reflected ceiling plan, an elevation and a section. You'll generate each one as a scale drawing, and learn what to do when the model changes.
 
@@ -12,7 +16,7 @@ In Bonsai, a drawing isn't a separate file you draw on. It's a **view of the mod
 
 - Each drawing is an `IfcAnnotation` with the object type `DRAWING`. In Blender it appears as a **camera**, placed and pointed where the drawing looks.
 - Its settings (target view, scale, stylesheet, filters) are in the property set `EPset_Drawing` on that annotation.
-- Annotations you add to it later, such as dimensions and tags ([Chapter 27](27-annotation.md)), are also `IfcAnnotation` elements, grouped with the drawing.
+- Annotations you add to it later, such as dimensions and tags ([Chapter 27](../27-annotation.md)), are also `IfcAnnotation` elements, grouped with the drawing.
 
 Because drawings are in the IFC file, anyone who opens your model gets your drawing setup with it.
 
@@ -53,7 +57,7 @@ Drawings need a saved IFC file, because the SVGs are written next to it. If you'
 
 Bonsai creates `GROUND FLOOR PLAN`, activates it, and switches the Viewport to look through its camera.
 
-![Screenshot 26-01 · The Drawings panel: drawings grouped by target view](images/26-01-drawings-panel.png){ width="610" }
+![Screenshot 26-01 · The Drawings panel: drawings grouped by target view](../images/26-01-drawings-panel.png){ width="610" }
 
 Drawings are grouped by target view. The **camera** icon on a row activates that drawing. The tick boxes select drawings for batch operations.
 
@@ -61,7 +65,7 @@ Drawings are grouped by target view. The **camera** icon on a row activates that
 
 Scroll down to **Active Drawing**:
 
-![Screenshot 26-02 · Active Drawing settings for the ground floor plan](images/26-02-active-drawing.png){ width="610" }
+![Screenshot 26-02 · Active Drawing settings for the ground floor plan](../images/26-02-active-drawing.png){ width="610" }
 
 | Setting | Reference value | What it does |
 | --- | --- | --- |
@@ -72,7 +76,7 @@ Scroll down to **Active Drawing**:
 
 To move the drawing, select its camera like any object and move it in X and Y (++g++, then ++x++ or ++y++), or type its **Location** in the sidebar's **Item** tab. Don't change its Z: for a plan, the camera height *is* the cut height, 1.6 m above the storey's elevation.
 
-![Screenshot 26-03 · The ground floor plan in the Viewport, seen through the drawing's camera](images/26-03-plan-in-viewport.png){ width="550" }
+![Screenshot 26-03 · The ground floor plan in the Viewport, seen through the drawing's camera](../images/26-03-plan-in-viewport.png){ width="550" }
 
 The Viewport shows the drawing area as the camera frame, with the grid bubbles and the door swings already in place. Click the **3D Viewport** icon in the Drawings panel (**Activate Model**) to get back to the normal view.
 
@@ -80,20 +84,20 @@ The Viewport shows the drawing area as the camera frame, with the grid bubbles a
 
 In the Drawings panel, click **Create Drawing** (the printer icon). Bonsai writes `drawings/GROUND FLOOR PLAN.svg` next to your IFC file and opens it in your system's SVG viewer, usually a web browser. Creation takes under a second for the reference building.
 
-![Screenshot 26-04 · GROUND FLOOR PLAN.svg as generated, at 1:100](images/26-04-ground-floor-plan.png){ width="560" }
+![Screenshot 26-04 · GROUND FLOOR PLAN.svg as generated, at 1:100](../images/26-04-ground-floor-plan.png){ width="560" }
 
 The first time, Bonsai also creates `drawings/assets/` with the default stylesheet, markers, symbols and hatch patterns, copied from its own installation. You'll customise those in Chapter 28.
 
 You get a lot for free: cut walls filled black, the grid with bubbles at both ends, the columns, the door and its swing, the windows, the counter, and the stair in projection.
 
 !!! warning "Floor finishes hide door swings"
-    The first time you create this plan, the door swing is missing. The swing is a 2D line on the floor, at the storey's elevation. The floor covering from [Chapter 17](../part-3-building-elements/17-coverings-and-finishes.md) sits 80 mm above it, and hides it, as it should hide anything beneath. Most offices draw finishes separately anyway, so exclude coverings from general plans:
+    The first time you create this plan, the door swing is missing. The swing is a 2D line on the floor, at the storey's elevation. The floor covering from [Chapter 17](../../part-3-building-elements/17-coverings-and-finishes.md) sits 80 mm above it, and hides it, as it should hide anything beneath. Most offices draw finishes separately anyway, so exclude coverings from general plans:
 
     1. Open **Active Drawing › Element Filters**, and click **+** next to *No Exclude Filter Found*.
     2. Click **Add Search Group**, then **Add Filter** with **Class** selected, and type `IfcCovering`.
     3. Click **Save Exclude Filter**, then **Create Drawing** again.
 
-    The filter uses the search syntax from [Chapter 24](../part-4-data/24-bulk-editing.md#selector-queries), so it can exclude anything a search can find.
+    The filter uses the search syntax from [Chapter 24](../../part-4-data/24-bulk-editing.md#selector-queries), so it can exclude anything a search can find.
 
 ## Add the other views
 
@@ -108,7 +112,7 @@ Repeat the steps for **Plan › Level 1**, with the same width, height and exclu
 3. Set **Width** 28 m, **Height** 20 m and **Depth** 20 m, so the camera sees right through the building.
 4. Click **Create Drawing**.
 
-![Screenshot 26-05 · SOUTH ELEVATION.svg: facade, storey levels and grid lines](images/26-05-south-elevation.png){ width="560" }
+![Screenshot 26-05 · SOUTH ELEVATION.svg: facade, storey levels and grid lines](../images/26-05-south-elevation.png){ width="560" }
 
 ### Section through the stair
 
@@ -117,12 +121,12 @@ Repeat the steps for **Plan › Level 1**, with the same width, height and exclu
 3. Set **Width** 26 m, **Height** 20 m and **Depth** 4 m. The short depth keeps the drawing to what's just behind the cut.
 4. Click **Create Drawing**.
 
-![Screenshot 26-06 · EAST SECTION.svg: slabs, walls, the beam and the stair opening, cut](images/26-06-east-section.png){ width="520" }
+![Screenshot 26-06 · EAST SECTION.svg: slabs, walls, the beam and the stair opening, cut](../images/26-06-east-section.png){ width="520" }
 
-Look back at the plans and the elevation: Bonsai has added section and elevation marks to them automatically, pointing the way each view looks. Their labels read `-` until the drawings are placed on sheets ([Chapter 29](29-sheets-and-titleblocks.md)), which gives them drawing and sheet numbers.
+Look back at the plans and the elevation: Bonsai has added section and elevation marks to them automatically, pointing the way each view looks. Their labels read `-` until the drawings are placed on sheets ([Chapter 29](../29-sheets-and-titleblocks.md)), which gives them drawing and sheet numbers.
 
 !!! note "Half bubbles at the edges"
-    In elevations and sections, the grid lines and level lines run the full height and width of the view, so their bubbles and labels sit on the edge and get cut in half. [Chapter 27](27-annotation.md) shows how to trim them.
+    In elevations and sections, the grid lines and level lines run the full height and width of the view, so their bubbles and labels sit on the edge and get cut in half. [Chapter 27](../27-annotation.md) shows how to trim them.
 
 ## Update drawings after model changes
 
@@ -163,7 +167,7 @@ The SVGs are overwritten each time, so don't edit them by hand: anything you cha
 - ++shift++-click loads a quick preview of the view.
 - ++shift+ctrl++-click loads the annotations of every ticked drawing without switching views, and selects their cameras. Add ++alt++ to select the annotations too.
 
-**Show Only Drawings on Sheets** hides drawings not yet placed on a sheet ([Chapter 29](29-sheets-and-titleblocks.md)).
+**Show Only Drawings on Sheets** hides drawings not yet placed on a sheet ([Chapter 29](../29-sheets-and-titleblocks.md)).
 
 ### Active Drawing
 
@@ -172,7 +176,7 @@ The SVGs are overwritten each time, so don't edit them by hand: anything you cha
 | Setting | What it does |
 | --- | --- |
 | **Underlay**, **Linework**, **Annotation** | Turn the drawing's three layers on and off. The refresh icon beside each reuses the last result instead of recomputing it, for all drawings. Leave them off unless a drawing is slow and you know that layer hasn't changed |
-| **Draw Linked Projects** | Includes linked IFC models ([Chapter 37](../part-7-coordination/37-federation.md)) in every drawing. When on, a *Linked Projects to Draw* list lets you leave individual links out |
+| **Draw Linked Projects** | Includes linked IFC models ([Chapter 37](../../part-7-coordination/37-federation.md)) in every drawing. When on, a *Linked Projects to Draw* list lets you leave individual links out |
 | **Target View** | Changes the kind of view after the drawing exists |
 | **Camera Type** | Model views only: **Orthographic** or **Perspective**. A perspective view also has **Camera Shift X/Y**, and supports only Freestyle linework and the underlay |
 | **Linework Mode** | **OpenCASCADE** (default: slower, more accurate, supports fills) or **Freestyle** (faster, no fills) |
@@ -193,7 +197,7 @@ With the underlay on, a warning appears if the render would be over 50 megapixel
 - **Include Filter** (or *No Include Filter Found*): only matching elements are drawn.
 - **Exclude Filter** (or *No Exclude Filter Found*): matching elements are left out.
 
-The **+** or **pencil** on a row opens the same search editor as *Search* ([Chapter 24](../part-4-data/24-bulk-editing.md#search)), with **Save Include Filter** or **Save Exclude Filter** to keep it. The minus on the exclude row (**Exclude Annotation**) removes the selected automatic annotations, such as a grid line or a section mark, from this drawing only.
+The **+** or **pencil** on a row opens the same search editor as *Search* ([Chapter 24](../../part-4-data/24-bulk-editing.md#search)), with **Save Include Filter** or **Save Exclude Filter** to keep it. The minus on the exclude row (**Exclude Annotation**) removes the selected automatic annotations, such as a grid line or a section mark, from this drawing only.
 
 ### Drawing Underlay
 
@@ -219,4 +223,4 @@ The **+** or **pencil** on a row opens the same search editor as *Search* ([Chap
 
 ## Next
 
-[Chapter 27](27-annotation.md) adds what a drawing needs beyond linework: dimensions, room labels, door and window tags, and tidy grid and level marks.
+[26.1 Presentation layers](1-presentation-layers.md) covers IFC's CAD-style layers, for models going to software that uses them. Then [Chapter 27](../27-annotation.md) adds what a drawing needs beyond linework: dimensions, room labels, door and window tags, and tidy grid and level marks.

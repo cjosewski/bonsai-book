@@ -78,7 +78,7 @@ The colours of Bonsai's decorations in the Viewport: the lines and points drawn 
 
 ## Drawing
 
-Where drawing files go and how drawings look, for projects that don't set their own ([Chapter 26](../part-5-documentation/26-drawings-and-views.md)). The folders and files are relative to the IFC file's folder.
+Where drawing files go and how drawings look, for projects that don't set their own ([Chapter 26](../part-5-documentation/26-drawings-and-views/index.md)). The folders and files are relative to the IFC file's folder.
 
 ![Screenshot pr-07 · Drawing](images/pr-07-drawing.png){ width="610" }
 

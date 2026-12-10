@@ -184,7 +184,7 @@ These panels describe the **active object**: the one you clicked last, shown wit
 | Sub-tab | Panels | What it's for |
 | --- | --- | --- |
 | **Sheets** | Sheets | Drawing sheets with title blocks. [Chapter 29](../../part-5-documentation/29-sheets-and-titleblocks.md) |
-| **Drawings** | Drawings; Active Drawing (Element Filters, Drawing Underlay) | Plans, sections and elevations, and the settings of the one you're working on. [Chapter 26](../../part-5-documentation/26-drawings-and-views.md) |
+| **Drawings** | Drawings; Active Drawing (Element Filters, Drawing Underlay) | Plans, sections and elevations, and the settings of the one you're working on. [Chapter 26](../../part-5-documentation/26-drawings-and-views/index.md) |
 | **Schedules** | Schedules | Tables such as door schedules, placed on sheets. [Chapter 30](../../part-5-documentation/30-schedules.md) |
 | **References** | References | External documents placed on sheets |
 

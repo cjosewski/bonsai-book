@@ -227,7 +227,7 @@ The arrow beside **Add Clip Box** fits a box around any of these:
 | **Clip Type** | Every occurrence of one type |
 | **Clip Material** | Every element with one material |
 | **Clip Profile** | Every element using one profile |
-| **Clip Drawing Extents** | What a drawing shows: its camera's width, height and depth ([Chapter 26](../../part-5-documentation/26-drawings-and-views.md)) |
+| **Clip Drawing Extents** | What a drawing shows: its camera's width, height and depth ([Chapter 26](../../part-5-documentation/26-drawings-and-views/index.md)) |
 | **Clip by Status** | Every element with one status, such as *New* or *Existing* |
 | **Clip by System**, **Clip by Group**, **Clip by Zone** | Every element in one system, group or zone |
 

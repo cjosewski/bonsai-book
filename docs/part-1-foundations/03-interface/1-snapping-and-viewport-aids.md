@@ -557,7 +557,7 @@ Each selected wall now shows its axis, the line the wall is drawn from, as a lin
 | **Element Paths** | Starting from the selection, the walls joined to it, wall to wall, or the duct and pipe segments connected through their fittings | A wall, or a segment |
 | **System Decorations** | The flow direction and connections of distribution systems ([Chapter 35](../../part-6-analysis/35-services-and-systems.md)) | Nothing |
 | **Bounding Box Dimensions** | The width, depth and height of the box around the selection, below | Any elements |
-| **Cut Decorator**, **Fill Cut Decorator** | While a drawing is active, where its cut plane passes through elements, outlined and filled ([Chapter 26](../../part-5-documentation/26-drawings-and-views.md)). On by default | Nothing |
+| **Cut Decorator**, **Fill Cut Decorator** | While a drawing is active, where its cut plane passes through elements, outlined and filled ([Chapter 26](../../part-5-documentation/26-drawings-and-views/index.md)). On by default | Nothing |
 | **Enable Clipping**, **Show Caps** | The clip box switches ([Chapter 5.1](../05-exploring-a-model/1-clip-boxes-and-section-cutaways.md)), greyed out until there's a clip box | Nothing |
 
 ### How big is it?

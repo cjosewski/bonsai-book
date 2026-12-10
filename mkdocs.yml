@@ -127,7 +127,8 @@ nav:
       - part-4-data/25-ids-validation.md
   - "5 · Drawings":
       - part-5-documentation/index.md
-      - part-5-documentation/26-drawings-and-views.md
+      - part-5-documentation/26-drawings-and-views/index.md
+      - part-5-documentation/26-drawings-and-views/1-presentation-layers.md
       - part-5-documentation/27-annotation.md
       - part-5-documentation/28-drawing-styles.md
       - part-5-documentation/29-sheets-and-titleblocks.md

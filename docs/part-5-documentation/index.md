@@ -9,7 +9,7 @@ Each chapter starts from the previous chapter's checkpoint and ends with its own
 
 ## Chapters
 
-- [26. Drawings and views](26-drawings-and-views.md)
+- [26. Drawings and views](26-drawings-and-views/index.md)
 - [27. Annotation](27-annotation.md)
 - [28. Drawing styles](28-drawing-styles.md)
 - [29. Sheets and title blocks](29-sheets-and-titleblocks.md)
