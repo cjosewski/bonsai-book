@@ -150,7 +150,8 @@ nav:
       - part-7-coordination/39-clash-detection/index.md
       - part-7-coordination/39-clash-detection/1-smart-clash-grouping.md
       - part-7-coordination/40-bcf.md
-      - part-7-coordination/41-interoperability.md
+      - part-7-coordination/41-interoperability/index.md
+      - part-7-coordination/41-interoperability/1-cityjson.md
       - part-7-coordination/42-large-models.md
   - "8 · Extending":
       - part-8-extending/index.md

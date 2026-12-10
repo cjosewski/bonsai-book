@@ -12,7 +12,7 @@ Alongside Studio, coordination has its own Bonsai application: **Bonsai Viewer**
 - [38. Merging and patching](38-merging-and-patching.md)
 - [39. Clash detection](39-clash-detection/index.md)
 - [40. BCF issue management](40-bcf.md)
-- [41. Interoperability](41-interoperability.md)
+- [41. Interoperability](41-interoperability/index.md)
 - [42. Working with large models](42-large-models.md)
 
 ## Checkpoints

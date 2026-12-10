@@ -421,7 +421,7 @@ Converts a CityJSON file, a city model such as surrounding buildings, into IFC.
 | 3 | **Find LODs in CityJSON File** | Reads which levels of detail it has |
 | 4 | **IFC Output** | Where to save the IFC |
 | 5 | Folder | Picks it |
-| 6 | **Identifier** | A name for the project |
+| 6 | **Identifier** | The CityJSON attribute to name the IFC elements by, such as `name`. Empty, each is named with its city object's ID |
 | 7 | **Should Split LOD** | Puts each level of detail in its own representation |
 | 8 | **Load After Converting** | Opens the IFC when it's done |
 | 9 | **LOD** | Which level of detail to convert, once found. Greyed out until then |

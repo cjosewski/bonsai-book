@@ -137,4 +137,4 @@ No model changes. The issues are in [`project/bcf/kmu-coordination.bcf`](https:/
 
 ## Next
 
-[Chapter 41](41-interoperability.md) looks at exchanging models with Revit, Archicad and other tools: what IFC carries between them, and what it doesn't.
+[Chapter 41](41-interoperability/index.md) looks at exchanging models with Revit, Archicad and other tools: what IFC carries between them, and what it doesn't.

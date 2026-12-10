@@ -17,7 +17,7 @@ A recipe takes an input IFC and some arguments, and writes an output IFC. It's a
 | **OffsetObjectPlacements**, **SetFalseOrigin**, **ResetAbsoluteCoordinates** | Move a model's coordinates | Models delivered in the wrong place, or with huge coordinates |
 | **MergeDuplicateTypes**, **MergeStyles** | Clean up duplicated types and styles | Models from other software |
 | **PurgeData** | Strips everything but geometry: properties, materials, types, classifications, owner data | Sharing geometry without the data, for confidentiality |
-| **Migrate** | Convert between IFC versions | Delivering IFC2X3 ([Chapter 41](41-interoperability.md)) |
+| **Migrate** | Convert between IFC versions | Delivering IFC2X3 ([Chapter 41](41-interoperability/index.md)) |
 | **Fix…** recipes | Repair known faults from specific software | Revit and Archicad exports |
 
 The full list, with each recipe's arguments, is in the recipe dropdown and the [IfcPatch documentation](https://docs.ifcopenshell.org/ifcpatch.html).

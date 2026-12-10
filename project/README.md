@@ -67,6 +67,7 @@ Naming: `NN-short-description.ifc`, where `NN` is the chapter number. Every chec
 | `clash/kmu-clash-sets.json` | Chapter 39: the two clash sets, services against structure and clearance |
 | `bcf/kmu-coordination.bcf` | Chapter 40: two coordination topics for the services consultant, BCF 2.1 |
 | `scripts/make_tower.py` | Chapter 42: generates the 20-storey test tower (not committed; about 5 MB) |
+| `city/kmu-neighbours.city.json`, `city/kmu-neighbours.ifc` | 41.1: three made-up neighbouring buildings as CityJSON, and converted to IFC (LoD 1) |
 | `43-scripted.ifc` | Chapter 43: the KMU_Daylight property set on the three spaces |
 | `scripts/window_report.py`, `scripts/wall_volumes.py`, `scripts/daylight.py` | Chapter 43: a CSV report, a geometry check and the daylight script |
 | `recipes/DaylightCheck.py` | Chapter 44: the daylight script as an IfcPatch recipe |

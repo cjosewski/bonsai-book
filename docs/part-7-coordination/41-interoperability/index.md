@@ -1,6 +1,10 @@
 # 41. Interoperability
 
---8<-- "tested-on.md"
+<!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->
+<div class="tested-on" markdown>
+**Tested on** Bonsai 0.9.0post1 · Blender 5.2 · Windows, macOS and Linux · checked 2026-12-04.
+Using a newer release? Steps may differ; see [This edition](../../about/edition.md).
+</div>
 
 IFC is the common language, but every tool speaks it with an accent. A model exported from SketchUp, Revit or Archicad arrives in Bonsai as valid IFC that still looks and behaves differently from one you modelled yourself, and a Bonsai model arriving in those tools loses some of what made it useful. This chapter is about knowing what to expect in each direction, and the checks that save you from surprises.
 
@@ -24,7 +28,7 @@ buildingSMART publishes small test models exported from real tools. The *Simple-
 
 Open the IFC4 one with **File › Open IFC Project**. It loads in a fraction of a second:
 
-![Screenshot 41-01 · buildingSMART's SketchUp sample house in Bonsai](images/41-01-sample-house.png){ width="480" }
+![Screenshot 41-01 · buildingSMART's SketchUp sample house in Bonsai](../images/41-01-sample-house.png){ width="480" }
 
 Now look at what you've got. The same house in its two versions:
 
@@ -39,22 +43,22 @@ Things to notice:
 
 - **Classes depend on the schema.** IFC2X3 has no `IfcChimney`, so the exporter wrote a proxy. Migrating the IFC2X3 file to IFC4 later doesn't bring the chimney back: a proxy stays a proxy.
 - **The walls aren't Bonsai walls.** They have a material but no layer set usage, and their geometry is a mesh. In Bonsai you can edit them as meshes (++tab++), but the Wall Tool's thickness, extend and join commands don't apply.
-- **Units are the sender's.** Bonsai converts on the fly; the file keeps millimetres. Mixed units only matter when you merge ([Chapter 38](38-merging-and-patching.md)), which converts the second model to the first's units.
+- **Units are the sender's.** Bonsai converts on the fly; the file keeps millimetres. Mixed units only matter when you merge ([Chapter 38](../38-merging-and-patching.md)), which converts the second model to the first's units.
 
 ### A checklist for incoming models
 
-1. **Coordinates**: link it ([Chapter 37](37-federation.md)) and check it lands where your model is.
+1. **Coordinates**: link it ([Chapter 37](../37-federation.md)) and check it lands where your model is.
 2. **Classes**: count the proxies. Many proxies means the exporter's class mapping needs work; ask the sender to fix it at source.
-3. **Data**: check the property sets you need are there, with an IDS ([Chapter 25](../part-4-data/25-ids-validation.md)).
-4. **Validity**: run *Debug › Validate IFC File* ([Chapter 38](38-merging-and-patching.md#check-your-own-model-first)).
-5. **GlobalIds**: ask the sender to keep them stable between versions. Without that, clash and BCF history breaks ([Chapter 40](40-bcf.md)).
+3. **Data**: check the property sets you need are there, with an IDS ([Chapter 25](../../part-4-data/25-ids-validation.md)).
+4. **Validity**: run *Debug › Validate IFC File* ([Chapter 38](../38-merging-and-patching.md#check-your-own-model-first)).
+5. **GlobalIds**: ask the sender to keep them stable between versions. Without that, clash and BCF history breaks ([Chapter 40](../40-bcf.md)).
 
 ### Geometry only
 
 For a visualisation, or a backdrop you'll never query, **File › Import › IFC (Geometry Only)** brings a model in as plain Blender objects, without its IFC data.
 
 !!! danger "Not with your project open"
-    The import converts the **whole scene** to plain Blender objects, not just the imported model. With the reference model open, its objects lose their IFC data and the project closes. Undo doesn't bring it back; reopen the IFC file. See [erratum E-20](../appendices/upstream-errata.md).
+    The import converts the **whole scene** to plain Blender objects, not just the imported model. With the reference model open, its objects lose their IFC data and the project closes. Undo doesn't bring it back; reopen the IFC file. See [erratum E-20](../../appendices/upstream-errata.md).
 
     Import into a new, empty Blender file, save that as a `.blend`, and append its objects (**File › Append**) where you need them.
 
@@ -64,7 +68,7 @@ The reference model is IFC4, and that's what to send: Revit, Archicad, Tekla, Ve
 
 ### IFC2X3
 
-Some recipients still ask for IFC2X3. The **Migrate** patch recipe converts between versions ([Chapter 38](38-merging-and-patching.md)), and Bonsai warns that downgrading is lossy. For the reference model at this version, it doesn't get that far:
+Some recipients still ask for IFC2X3. The **Migrate** patch recipe converts between versions ([Chapter 38](../38-merging-and-patching.md)), and Bonsai warns that downgrading is lossy. For the reference model at this version, it doesn't get that far:
 
 | Migration | Result |
 | --- | --- |
@@ -85,17 +89,17 @@ Whatever tool opens a Bonsai IFC, expect:
 - **Your property sets and classifications**, if their importer maps them.
 - **No drawings.** Sheets and drawings stay in Bonsai; send PDFs or SVGs separately (Part 5).
 
-The recipient should *link* or *reference* the IFC, not open and edit it, for the reasons in [Chapter 37](37-federation.md).
+The recipient should *link* or *reference* the IFC, not open and edit it, for the reasons in [Chapter 37](../37-federation.md).
 
 ## Bonsai's import and export menus
 
-Besides **File › Open IFC Project** (its options are in [Chapter 5](../part-1-foundations/05-exploring-a-model/index.md)), Bonsai adds these to Blender's **File** menu:
+Besides **File › Open IFC Project** (its options are in [Chapter 5](../../part-1-foundations/05-exploring-a-model/index.md)), Bonsai adds these to Blender's **File** menu:
 
 | Menu | Item | Reads or writes | Chapter |
 | --- | --- | --- | --- |
 | **File › Import** | **IFC (Geometry Only)** | An IFC model as plain Blender objects | This chapter |
-| | **Cost Schedule (.csv)** | A cost schedule from a CSV of items, rates and queries | [32](../part-6-analysis/32-cost-schedules.md#import-a-schedule-from-csv) |
-| | **Work Schedule (.csv)** | A work schedule from a CSV of tasks | [33](../part-6-analysis/33-work-schedules-4d/index.md#exchange-with-scheduling-software) |
+| | **Cost Schedule (.csv)** | A cost schedule from a CSV of items, rates and queries | [32](../../part-6-analysis/32-cost-schedules.md#import-a-schedule-from-csv) |
+| | **Work Schedule (.csv)** | A work schedule from a CSV of tasks | [33](../../part-6-analysis/33-work-schedules-4d/index.md#exchange-with-scheduling-software) |
 | | **P6 (.xml)**, **P6 (.xer)** | A Primavera P6 programme | 33 |
 | | **Powerproject (.pp)** | An Asta Powerproject programme | 33 |
 | | **Microsoft Project (.xml)** | A Microsoft Project programme | 33 |
@@ -110,7 +114,7 @@ Everything else leaves Bonsai as IFC, or through the panels for drawings (SVG, D
 : The exporter's class mapping is missing. Ask the sender to map their categories to IFC classes and export again.
 
 **The model arrives far away from mine.**
-: Different coordinate systems or origins. See [Chapter 37](37-federation.md#true-coordinates).
+: Different coordinate systems or origins. See [Chapter 37](../37-federation.md#true-coordinates).
 
 **Migrate stops with a list of entities.**
 : The target schema can't express them. Send IFC4, or remove what can't be migrated first.
@@ -121,4 +125,4 @@ No model changes in this chapter.
 
 ## Next
 
-[Chapter 42](42-large-models.md) covers working with models far bigger than the reference building.
+[41.1 CityJSON](1-cityjson.md) brings the neighbouring buildings in from a city model. Then [Chapter 42](../42-large-models.md) covers working with models far bigger than the reference building.
