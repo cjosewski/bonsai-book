@@ -157,4 +157,4 @@ Use Optimise for files that only need to be viewed, such as an archive copy or a
 
 ## Next
 
-[Chapter 39](39-clash-detection.md) finds where the services model and the building collide.
+[Chapter 39](39-clash-detection/index.md) finds where the services model and the building collide.

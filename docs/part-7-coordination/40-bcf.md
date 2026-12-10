@@ -19,7 +19,7 @@ Two versions are in use: **BCF 2.1**, the most widely supported, and **BCF 3.0**
 
 ## Clashes to topics
 
-If you're starting here, open [`38-validated.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/38-validated.ifc), link the services model, and set up the clash sets from [Chapter 39](39-clash-detection.md).
+If you're starting here, open [`38-validated.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/38-validated.ifc), link the services model, and set up the clash sets from [Chapter 39](39-clash-detection/index.md).
 
 1. In *Clash Detection › Clash Sets*, tick **Create Snapshots**.
 2. Set **Export Path** to `clash/kmu-clashes.bcf`, and click **Execute IFC Clash**.

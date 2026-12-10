@@ -1,6 +1,10 @@
 # 39. Clash detection
 
---8<-- "tested-on.md"
+<!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->
+<div class="tested-on" markdown>
+**Tested on** Bonsai 0.9.0post1 · Blender 5.2 · Windows, macOS and Linux · checked 2026-12-04.
+Using a newer release? Steps may differ; see [This edition](../../about/edition.md).
+</div>
 
 Two models that each look right can still collide: a duct through a beam, a pipe through a column, a cable tray too close to a slab to install. **Clash detection** finds those places automatically. In this chapter you'll check the services model against the building's structure, both for hard clashes and for clearance, and review the results.
 
@@ -24,7 +28,7 @@ Clash sources are **files on disk**. IfcClash reads them fresh, so save your mod
 
 ## Set up the clash sets
 
-If you're starting here, open [`38-validated.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/38-validated.ifc) and link `disciplines/kmu-mep.ifc` ([Chapter 37](37-federation.md)).
+If you're starting here, open [`38-validated.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/38-validated.ifc) and link `disciplines/kmu-mep.ifc` ([Chapter 37](../37-federation.md)).
 
 Open **Quality and Coordination › Clash Detection › Clash Sets**.
 
@@ -32,10 +36,10 @@ Open **Quality and Coordination › Clash Detection › Clash Sets**.
 
 1. Click **Add Clash Set**. Name it `Services vs structure`, with mode **Intersection** and **Tolerance** `0.002` m.
 2. Next to **Group A**, click **+**. Choose `38-validated.ifc` with the folder icon, and set the mode to **Include**.
-3. Expand **Filter** and add a filter for the classes `IfcBeam, IfcColumn, IfcSlab, IfcWall`, as you would in a search ([Chapter 24](../part-4-data/24-bulk-editing.md)).
+3. Expand **Filter** and add a filter for the classes `IfcBeam, IfcColumn, IfcSlab, IfcWall`, as you would in a search ([Chapter 24](../../part-4-data/24-bulk-editing.md)).
 4. Next to **Group B**, click **+**, choose `disciplines/kmu-mep.ifc`, and leave it on **All Elements**.
 
-![Screenshot 39-01 · The intersection clash set: structure in group A, the services model in group B](images/39-01-clash-set.png){ width="610" }
+![Screenshot 39-01 · The intersection clash set: structure in group A, the services model in group B](../images/39-01-clash-set.png){ width="610" }
 
 **Include** keeps only the filtered elements; **Exclude** keeps everything except them. Without a filter, furniture, coverings and spaces would clash too: the duct passes through the ceiling void of the office space, which is exactly where it should be.
 
@@ -57,7 +61,7 @@ Both sets run in a fraction of a second for the reference building. Bonsai saves
 | Services vs structure | 1 | The SA-02 branch through beam BE-300x500: a pierce of 200 mm |
 | Services clearance | 6 | Every duct run is 80 mm below a slab, less than 100 mm: SA-01's two segments and bend under the Level 2 slab, SA-02's main run and branch under the Level 1 slab. And the branch passes through the beam |
 
-![Screenshot 39-02 · The clearance results under Clash Sets](images/39-02-clash-results.png)
+![Screenshot 39-02 · The clearance results under Clash Sets](../images/39-02-clash-results.png)
 
 The clearance result is the more useful one here. The consultant ran the ducts as high as possible, which is usually right, but left no room for hangers. Either the ducts drop by 20 mm, or the team agrees that 80 mm is enough for this duct size.
 
@@ -69,13 +73,13 @@ In *Clash Sets*, highlight the clash set, select a clash in the results list, an
 - the clash type and depth are drawn in the Viewport, here *Pierce 200mm*;
 - the linked model is selected as a whole, because its elements aren't separate objects.
 
-![Screenshot 39-03 · Select Clash on the beam and the SA-02 branch, in X-ray](images/39-03-clash-in-view.png){ width="560" }
+![Screenshot 39-03 · Select Clash on the beam and the SA-02 branch, in X-ray](../images/39-03-clash-in-view.png){ width="560" }
 
 The icon next to **Select Clash** hides the clash marker again. The tick box on each row is a reviewed flag for your own use: it isn't saved in the results.
 
 ### Grouping
 
-On a real project, one duct run can cause hundreds of clashes. **Smart Clash Manager**, in the *Clash Manager* panel, groups nearby clashes into one issue each. At this version it needs the Python package *scikit-learn*, which isn't installed with Bonsai, and fails with `No module named 'sklearn'` without it. Listed as [E-18](../appendices/upstream-errata.md).
+On a real project, one duct run can cause hundreds of clashes. **Smart Clash Manager**, in the *Clash Manager* panel, groups nearby clashes into one issue each. At this version it needs the Python package *scikit-learn*, which isn't installed with Bonsai, and fails with `No module named 'sklearn'` without it. Listed as [E-18](../../appendices/upstream-errata.md). [39.1 Smart clash grouping](1-smart-clash-grouping.md) shows how to install it, and what the grouping makes of the reference building's clashes.
 
 ### Saving the setup
 
@@ -83,7 +87,7 @@ The import and export icons next to **Add Clash Set** save the clash sets themse
 
 ## From clashes to issues
 
-A clash list says *where*; it doesn't say *who* or *what next*. Choose a **.bcf** file instead of **.json** as the export path, and every clash becomes a BCF topic, with a viewpoint, that the team can comment on and track. [Chapter 40](40-bcf.md) does that.
+A clash list says *where*; it doesn't say *who* or *what next*. Choose a **.bcf** file instead of **.json** as the export path, and every clash becomes a BCF topic, with a viewpoint, that the team can comment on and track. [Chapter 40](../40-bcf.md) does that.
 
 ## The clash panels in full
 
@@ -127,4 +131,4 @@ No model changes in this chapter. The clash setup is in [`project/clash/kmu-clas
 
 ## Next
 
-[Chapter 40](40-bcf.md) turns the clashes into BCF issues and tracks them with the consultant.
+[39.1 Smart clash grouping](1-smart-clash-grouping.md) groups nearby clashes into issues. Then [Chapter 40](../40-bcf.md) turns the clashes into BCF issues and tracks them with the consultant.

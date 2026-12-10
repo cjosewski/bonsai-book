@@ -184,7 +184,7 @@ Described in [Chapter 38: Merging and patching › The Debug panel in full](../p
 
 *Quality and Coordination › Clash Detection › Clash Sets* · starts closed
 
-Described in [Chapter 39: Clash detection › Clash sets](../part-7-coordination/39-clash-detection.md#clash-sets); [Chapter 39: Clash detection › Clash Sets](../part-7-coordination/39-clash-detection.md#clash-sets); [Chapter 39: Clash detection › Set up the clash sets](../part-7-coordination/39-clash-detection.md#set-up-the-clash-sets).
+Described in [Chapter 39: Clash detection › Clash sets](../part-7-coordination/39-clash-detection/index.md#clash-sets); [Chapter 39: Clash detection › Clash Sets](../part-7-coordination/39-clash-detection/index.md#clash-sets); [Chapter 39: Clash detection › Set up the clash sets](../part-7-coordination/39-clash-detection/index.md#set-up-the-clash-sets).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |
@@ -219,7 +219,7 @@ Described in [Chapter 39: Clash detection › Clash sets](../part-7-coordination
 
 *Quality and Coordination › Clash Detection › Clash Manager* · starts closed
 
-Described in [Chapter 39: Clash detection › Clash Manager](../part-7-coordination/39-clash-detection.md#clash-manager); [Chapter 39: Clash detection › Grouping](../part-7-coordination/39-clash-detection.md#grouping).
+Described in [Chapter 39: Clash detection › Clash Manager](../part-7-coordination/39-clash-detection/index.md#clash-manager); [Chapter 39: Clash detection › Grouping](../part-7-coordination/39-clash-detection/index.md#grouping).
 
 Draws its content from other panels or from data only; it has no buttons of its own.
 

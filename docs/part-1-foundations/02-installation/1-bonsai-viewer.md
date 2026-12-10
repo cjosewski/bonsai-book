@@ -33,7 +33,7 @@ Coordination is mostly looking. A coordinator opens everyone's latest models, ch
 Use Studio to change a model and the Viewer to review the set. [Chapter 37](../../part-7-coordination/37-federation.md) links models inside Studio, which you still need when you're modelling against someone else's work. The Viewer is where you look at the whole project.
 
 !!! note "What 0.9.0post1 does, and what's coming"
-    The Viewer's own website lists saved views, search and filtering, colour coding by property, bulk editing in a spreadsheet, IDS auditing, clash detection and BCF issues. In 0.9.0post1 the panels for these exist but only say *Coming soon*: **Layers**, **Views**, **Search**, **Sheets**, **Audit**, **Clash** and **Issues**. What works today is everything in this chapter: projects, federation, cloud connectors, navigation, selection, visibility, sections, measuring and the property panels. Until the rest arrives, run IDS checks ([Chapter 25](../../part-4-data/25-ids-validation.md)), clash detection ([Chapter 39](../../part-7-coordination/39-clash-detection.md)) and BCF ([Chapter 40](../../part-7-coordination/40-bcf.md)) in Studio. This chapter is updated as each panel ships.
+    The Viewer's own website lists saved views, search and filtering, colour coding by property, bulk editing in a spreadsheet, IDS auditing, clash detection and BCF issues. In 0.9.0post1 the panels for these exist but only say *Coming soon*: **Layers**, **Views**, **Search**, **Sheets**, **Audit**, **Clash** and **Issues**. What works today is everything in this chapter: projects, federation, cloud connectors, navigation, selection, visibility, sections, measuring and the property panels. Until the rest arrives, run IDS checks ([Chapter 25](../../part-4-data/25-ids-validation.md)), clash detection ([Chapter 39](../../part-7-coordination/39-clash-detection/index.md)) and BCF ([Chapter 40](../../part-7-coordination/40-bcf.md)) in Studio. This chapter is updated as each panel ships.
 
 ## Install it
 
@@ -341,7 +341,7 @@ The Viewer is the coordinator's daily tool; Studio is where problems get fixed. 
 
 - [Chapter 6](../06-first-project.md) uses it to check that your first IFC file reads correctly outside Bonsai.
 - [Chapter 37](../../part-7-coordination/37-federation.md) federates the reference building with the consultant's services model, and opens the same set in the Viewer to review it.
-- [Chapters 39](../../part-7-coordination/39-clash-detection.md) and [40](../../part-7-coordination/40-bcf.md) run the clash check and the BCF round trip in Studio, until the Viewer's own Clash and Issues panels arrive.
+- [Chapters 39](../../part-7-coordination/39-clash-detection/index.md) and [40](../../part-7-coordination/40-bcf.md) run the clash check and the BCF round trip in Studio, until the Viewer's own Clash and Issues panels arrive.
 
 A useful habit from the start: keep a Viewer project file for each job, in the job folder, holding every discipline's current model. Opening it should be the first thing you do in a coordination meeting.
 

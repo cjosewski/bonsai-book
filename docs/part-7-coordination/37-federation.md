@@ -54,7 +54,7 @@ The ducts appear in the Viewport, in place: SA-01 under the Level 2 slab, SA-02 
 
 ![Screenshot 37-01 · The linked ducts with the architectural structure, walls and slabs hidden](images/37-01-linked-services.png){ width="560" }
 
-The SA-02 branch runs straight through the beam on grid line B. That's the clash you'll find properly in [Chapter 39](39-clash-detection.md).
+The SA-02 branch runs straight through the beam on grid line B. That's the clash you'll find properly in [Chapter 39](39-clash-detection/index.md).
 
 ### What linking stores
 
@@ -97,14 +97,14 @@ Studio is the right place to link a model you're designing against. For looking 
 3. Both models land in the same place without any adjustment, because both carry the same map conversion. Open **Model Settings** (the gear on the Models panel) and, on the **Model** tab, select each model in turn: both show the same **Easting** and **Northing**. If a consultant's model ever arrives somewhere else, this is where you see why.
 4. On the **Federation** tab, look at **Federated False Origin**. The Viewer filled it in when the first model loaded, with a point of that model in map coordinates and the rotation of grid north, so the view stays precise. Change it to the agreed origin, X `456500` and Y `5428500` (metres), so measurements and the view are relative to a round point everyone knows.
 5. In the Models panel, right-click empty space, **Add Group**, and make two groups, *Architecture* and *Services*. Drag each model into its group.
-6. Click the SA-02 branch and press ++f++ to frame it: it runs straight through the beam on grid line B, the clash [Chapter 39](39-clash-detection.md) finds.
+6. Click the SA-02 branch and press ++f++ to frame it: it runs straight through the beam on grid line B, the clash [Chapter 39](39-clash-detection/index.md) finds.
 7. Press ++l++ and click once on the top of the SA-02 main run: the laser measure shows the gap to the slab above, 80 mm, which Chapter 39's clearance check flags.
 8. Frame a view that shows both duct runs, click **Set Home**, then **Save Project** › **Save Local** as `kmu-coordination.ifcfed` in the project folder.
 
 The project file holds the two model paths, the groups, the false origin and the home view, so anyone with the same folder opens the same review. Next round, replace the models and open the project again.
 
 !!! note "Clashes and BCF in the Viewer"
-    The Viewer's **Clash** and **Issues** panels are placeholders in 0.9.0post1. Until they arrive, run the clash check ([Chapter 39](39-clash-detection.md)) and the BCF round trip ([Chapter 40](40-bcf.md)) in Studio.
+    The Viewer's **Clash** and **Issues** panels are placeholders in 0.9.0post1. Until they arrive, run the clash check ([Chapter 39](39-clash-detection/index.md)) and the BCF round trip ([Chapter 40](40-bcf.md)) in Studio.
 
 ## The Links panel in full
 

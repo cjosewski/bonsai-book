@@ -189,7 +189,7 @@ Tools for finding out why something's wrong, mostly for bug reports. Most of the
 
 ### Clash Sets
 
-Finds where elements clash: overlap, touch or come too close. A clash set compares two groups of elements, from the open model or from files on disk. [Chapter 39](../part-7-coordination/39-clash-detection.md) checks the KMU services against its structure.
+Finds where elements clash: overlap, touch or come too close. A clash set compares two groups of elements, from the open model or from files on disk. [Chapter 39](../part-7-coordination/39-clash-detection/index.md) checks the KMU services against its structure.
 
 ![Screenshot qc-11 · No clash sets](images/qc-11-clash-sets.png){ width="610" }
 
