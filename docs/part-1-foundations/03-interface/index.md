@@ -1,6 +1,10 @@
 # 3. The Bonsai interface
 
---8<-- "tested-on.md"
+<!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->
+<div class="tested-on" markdown>
+**Tested on** Bonsai 0.9.0post1 · Blender 5.2 · Windows, macOS and Linux · checked 2026-12-04.
+Using a newer release? Steps may differ; see [This edition](../../about/edition.md).
+</div>
 
 This chapter is a map of the screen. It names every part of the interface that Bonsai adds or changes, says where to find it and what it's for, and points to the chapter that uses it in depth. Later instructions like *Properties › Object Information › Property Sets* will then make sense straight away.
 
@@ -18,7 +22,7 @@ With Bonsai installed, Blender's screen has five main areas:
 | 4 | **Properties** | All the IFC data: about the project, and about whatever is selected |
 | 5 | **Status Bar** (very bottom) | Hints for the active tool, scene statistics and version numbers |
 
-![Screenshot 03-01 · The five areas of the Bonsai interface, numbered as in the table](images/03-01-the-five-areas-of-the-bonsai-interface.png)
+![Screenshot 03-01 · The five areas of the Bonsai interface, numbered as in the table](../images/03-01-the-five-areas-of-the-bonsai-interface.png)
 
 The rest of this chapter takes the areas in that order, then covers the menus Bonsai adds elsewhere, the warnings it can show, and how to change the layout.
 
@@ -35,7 +39,7 @@ If your panels ever end up in a mess, click **BIM** to get the standard arrangem
 
 Bonsai adds a block of IFC items to the top of **File**, and more items to **File › Import** and **File › Export**. The same block appears when you right-click the File menu's title.
 
-![Screenshot 03-02 · File › New IFC Project submenu](images/03-02-file-new-ifc-project-submenu.png){ width="550" }
+![Screenshot 03-02 · File › New IFC Project submenu](../images/03-02-file-new-ifc-project-submenu.png){ width="550" }
 
 ### The IFC items at the top of File
 
@@ -58,11 +62,11 @@ The **New IFC Project** submenu has five entries:
 | **New Demo Project** | An IFC4 project in millimetres, started from Bonsai's demo template, which comes with ready-made types to model with |
 | **New Project Wizard** | Starts a fresh session and opens *Project Overview › New Project Wizard*, where you choose the schema, units and template yourself |
 
-[Chapter 6](06-first-project.md) starts a project from the metric preset, and [Chapter 7](../part-2-project-setup/07-schemas-units-templates.md) explains when to use the wizard instead.
+[Chapter 6](../06-first-project.md) starts a project from the metric preset, and [Chapter 7](../../part-2-project-setup/07-schemas-units-templates.md) explains when to use the wizard instead.
 
 ### The Open IFC Project file browser
 
-When you choose **Open IFC Project**, Blender's file browser has Bonsai's options in its right-hand sidebar. Three load options come first: **Enable Advanced Mode**, **Should Start Fresh Session** and **Import Without IFC Data**. [Chapter 5](05-exploring-a-model.md#options-in-the-open-dialog) describes them. Below them are three extras:
+When you choose **Open IFC Project**, Blender's file browser has Bonsai's options in its right-hand sidebar. Three load options come first: **Enable Advanced Mode**, **Should Start Fresh Session** and **Import Without IFC Data**. [Chapter 5](../05-exploring-a-model/index.md#options-in-the-open-dialog) describes them. Below them are three extras:
 
 - **IFC Header Specifications.** Click an IFC file once and Bonsai reads its header without opening it: the schema, the file's description (which names the model view), the name it was saved under and the date it was written. It's a quick way to check a file before committing to load it.
 - **Upgrade to IFC4** or **Upgrade to IFC4X3.** If the highlighted `.ifc` file is in an older schema (IFC2X3 or IFC4), a button offers to upgrade it. It writes a *new* file next to the original, with `-IFC4` or `-IFC4X3` added to the name. The original isn't touched.
@@ -78,8 +82,8 @@ When you choose **Open IFC Project**, Blender's file browser has Bonsai's option
 | Menu | Entry | What it brings in or writes out |
 | --- | --- | --- |
 | Import | **IFC (Geometry Only) (.ifc/.ifczip/.ifcxml)** | Shapes only, as plain Blender objects, with no IFC data behind them. See the warning below |
-| Import | **Cost Schedule (.csv)** | A cost schedule from a spreadsheet. [Chapter 32](../part-6-analysis/32-cost-schedules.md) |
-| Import | **Work Schedule (.csv)** | A work schedule from a spreadsheet. [Chapter 33](../part-6-analysis/33-work-schedules-4d.md) |
+| Import | **Cost Schedule (.csv)** | A cost schedule from a spreadsheet. [Chapter 32](../../part-6-analysis/32-cost-schedules.md) |
+| Import | **Work Schedule (.csv)** | A work schedule from a spreadsheet. [Chapter 33](../../part-6-analysis/33-work-schedules-4d.md) |
 | Import | **P6 (.xml)** and **P6 (.xer)** | A schedule from Oracle Primavera P6 |
 | Import | **Powerproject (.pp)** | A schedule from Elecosoft Powerproject |
 | Import | **Microsoft Project (.xml)** | A schedule from Microsoft Project |
@@ -95,7 +99,7 @@ When you choose **Open IFC Project**, Blender's file browser has Bonsai's option
 The rest of the File menu is Blender's: **New**, **Open…**, **Save**, **Save As…**, **Append**, **Link** and so on. They work on `.blend` files, not on your IFC model.
 
 !!! warning "Use the items with IFC in their name"
-    Blender's **Save** writes a `.blend` file, not your `.ifc`. Using Blender's **New** or **Open…** in the middle of IFC work can leave Blender out of step with the IFC. For IFC work, stick to the items with **IFC** in their name. [Chapter 6](06-first-project.md#saving-ifc-vs-blend) explains why.
+    Blender's **Save** writes a `.blend` file, not your `.ifc`. Using Blender's **New** or **Open…** in the middle of IFC work can leave Blender out of step with the IFC. For IFC work, stick to the items with **IFC** in their name. [Chapter 6](../06-first-project.md#saving-ifc-vs-blend) explains why.
 
 Two Blender hotkeys are taken over so they do the IFC thing:
 
@@ -116,7 +120,7 @@ Paths in this book read from the tab inwards. *Project Overview › Spatial › 
 
 ### The tab bar
 
-![Screenshot 03-03 · The Properties tab icons, numbered left to right in table order](images/03-03-properties-tab-bar.png){ width="327" }
+![Screenshot 03-03 · The Properties tab icons, numbered left to right in table order](../images/03-03-properties-tab-bar.png){ width="327" }
 
 | # | Tab | Holds |
 | --- | --- | --- |
@@ -146,11 +150,11 @@ The sections below list every sub-tab and panel in the order Bonsai shows them. 
 | Sub-tab | Panels | What it's for |
 | --- | --- | --- |
 | **New Project Wizard** | New Project Wizard | Setting up a new project step by step. Only shown when no project is open |
-| **Project Info** | Current Project; Git (Git History) | The open file: its name, schema, model view, author, organisation and save date, and the button to load a different file. Git tracks versions of the file. [Chapter 45](../part-8-extending/45-git-and-revisions.md) |
-| **Spatial** | Spatial Decomposition; Grids | The spatial tree (site, building, storeys, spaces) and the elements in each, and the project's grids. Chapters [8](../part-2-project-setup/08-spatial-structure.md) and [9](../part-2-project-setup/09-grids-and-levels.md) |
-| **Grouping and Filtering** | Search; Filter Selection; Colour By Property; Select Similar; Groups (Group Property Sets, Group Quantity Sets) | Finding and selecting elements by their data, colouring the model by a property, and keeping named groups. [Chapter 24](../part-4-data/24-bulk-editing.md) |
+| **Project Info** | Current Project; Git (Git History) | The open file: its name, schema, model view, author, organisation and save date, and the button to load a different file. Git tracks versions of the file. [Chapter 45](../../part-8-extending/45-git-and-revisions.md) |
+| **Spatial** | Spatial Decomposition; Grids | The spatial tree (site, building, storeys, spaces) and the elements in each, and the project's grids. Chapters [8](../../part-2-project-setup/08-spatial-structure/index.md) and [9](../../part-2-project-setup/09-grids-and-levels.md) |
+| **Grouping and Filtering** | Search; Filter Selection; Colour By Property; Select Similar; Groups (Group Property Sets, Group Quantity Sets) | Finding and selecting elements by their data, colouring the model by a property, and keeping named groups. [Chapter 24](../../part-4-data/24-bulk-editing.md) |
 | **Project Setup** | Project Library; Links; buildingSMART Data Dictionary; Explorer; Classifications; Libraries; Constraints; Documents; Property Set Templates | Things the project draws on: type libraries, linked models, classification systems, external libraries and documents, and custom property set definitions |
-| **Geometry** | Units; Georeferencing (Blender Coordinates, World Coordinate System, True North, Georeferencing Calculator); Geometric Representation Contexts; Space Boundaries | Units, where the model sits on Earth, and the contexts that geometry is stored in. Chapters [7](../part-2-project-setup/07-schemas-units-templates.md) and [10](../part-2-project-setup/10-georeferencing.md) |
+| **Geometry** | Units; Georeferencing (Blender Coordinates, World Coordinate System, True North, Georeferencing Calculator); Geometric Representation Contexts; Space Boundaries | Units, where the model sits on Earth, and the contexts that geometry is stored in. Chapters [7](../../part-2-project-setup/07-schemas-units-templates.md) and [10](../../part-2-project-setup/10-georeferencing.md) |
 | **Stakeholders** | People; Organisations; Owner History; Actors; Applications | Who made the model and who is responsible for what |
 
 ### Object Information
@@ -159,7 +163,7 @@ These panels describe the **active object**: the one you clicked last, shown wit
 
 | Sub-tab | Panels | What it's for |
 | --- | --- | --- |
-| **Object** | Class; Text; Object Attributes; Type (Type Attributes); Spatial Container; Aggregates (Linked Aggregates); Nest; Property Sets; Quantity Sets; Classification References; Product Assignments | The element's IFC class, its attributes, its type, the storey or space it's in, the parts it's made of or belongs to, and its data. [Chapter 5](05-exploring-a-model.md) tours these |
+| **Object** | Class; Text; Object Attributes; Type (Type Attributes); Spatial Container; Aggregates (Linked Aggregates); Nest; Property Sets; Quantity Sets; Classification References; Product Assignments | The element's IFC class, its attributes, its type, the storey or space it's in, the parts it's made of or belongs to, and its data. [Chapter 5](../05-exploring-a-model/index.md) tours these |
 | **Misc** | Bulk Property Editor (Bulk Rename Properties, Bulk Add / Edit Custom Properties, Bulk Remove Psets); Groups; Structural Member; Structural Connection; Structural Boundary Conditions; Connected Structural Members; Actor; Library References; Constraints; Documents | Editing data across many selected elements, and the element's links to groups, structural analysis, actors, libraries, constraints and documents |
 
 ### Geometry and Materials
@@ -170,7 +174,7 @@ These panels describe the **active object**: the one you clicked last, shown wit
 | **Representations** | Representations; Representation Items; Representation Utilities | The shapes stored for the element (body, axis, footprint and so on) and the pieces each is built from |
 | **Geometric Relationships** | Vendor Workarounds; Space Boundary; Presentation Layers; Voids; Booleans; Connections; Space Boundaries | Openings, Boolean cuts, how elements join, the layers they're drawn on, and space boundaries |
 | **Parametric Geometry** | Array; Stair; Wall; Sverchok; Window; Door; Railing; Roof; External Parametric Geometry | The settings that Bonsai's parametric elements are built from. Each panel shows only for its kind of element |
-| **Object Materials** | Object Material (Material Set Item Property Sets) | The material, layer set, profile set or constituent set assigned to the element. [Chapter 21](../part-4-data/21-materials-layers-profiles.md) |
+| **Object Materials** | Object Material (Material Set Item Property Sets) | The material, layer set, profile set or constituent set assigned to the element. [Chapter 21](../../part-4-data/21-materials-layers-profiles.md) |
 | **Materials** | Materials (Material Property Sets, Material Classifications) | Every material in the project |
 | **Styles** | Styles | Surface styles: colours and textures, and how they show in the Viewport |
 | **Profiles** | Profiles (Profile Property Sets) | Every cross-section profile in the project, for beams, columns and the like |
@@ -179,17 +183,17 @@ These panels describe the **active object**: the one you clicked last, shown wit
 
 | Sub-tab | Panels | What it's for |
 | --- | --- | --- |
-| **Sheets** | Sheets | Drawing sheets with title blocks. [Chapter 29](../part-5-documentation/29-sheets-and-titleblocks.md) |
-| **Drawings** | Drawings; Active Drawing (Element Filters, Drawing Underlay) | Plans, sections and elevations, and the settings of the one you're working on. [Chapter 26](../part-5-documentation/26-drawings-and-views.md) |
-| **Schedules** | Schedules | Tables such as door schedules, placed on sheets. [Chapter 30](../part-5-documentation/30-schedules.md) |
+| **Sheets** | Sheets | Drawing sheets with title blocks. [Chapter 29](../../part-5-documentation/29-sheets-and-titleblocks.md) |
+| **Drawings** | Drawings; Active Drawing (Element Filters, Drawing Underlay) | Plans, sections and elevations, and the settings of the one you're working on. [Chapter 26](../../part-5-documentation/26-drawings-and-views.md) |
+| **Schedules** | Schedules | Tables such as door schedules, placed on sheets. [Chapter 30](../../part-5-documentation/30-schedules.md) |
 | **References** | References | External documents placed on sheets |
 
 ### Services and Systems
 
 | Sub-tab | Panels | What it's for |
 | --- | --- | --- |
-| **Services** | Systems; Ports; Port; Flow Controls | Distribution systems such as ducts and pipes, and the ports that connect their parts. [Chapter 35](../part-6-analysis/35-services-and-systems.md) |
-| **Zones** | Zones (Zone Property Sets, Zone Classifications); Active Object Zones | Groups of spaces, such as fire compartments or apartments. [Chapter 18](../part-3-building-elements/18-spaces-and-zones.md) |
+| **Services** | Systems; Ports; Port; Flow Controls | Distribution systems such as ducts and pipes, and the ports that connect their parts. [Chapter 35](../../part-6-analysis/35-services-and-systems.md) |
+| **Zones** | Zones (Zone Property Sets, Zone Classifications); Active Object Zones | Groups of spaces, such as fire compartments or apartments. [Chapter 18](../../part-3-building-elements/18-spaces-and-zones.md) |
 | **Solar Analysis** | Solar Access / Shadow | Sun position and shadow studies |
 | **Lighting** | Radiance Exporter | Exporting the model for lighting simulation in Radiance |
 
@@ -197,31 +201,31 @@ These panels describe the **active object**: the one you clicked last, shown wit
 
 | Sub-tab | Panels | What it's for |
 | --- | --- | --- |
-| **Structural** | Structural Analysis Models; Show Loads; Structural Load Cases; Structural Loads; Boundary Conditions | Analytical models, load cases and combinations, and supports. [Chapter 34](../part-6-analysis/34-structural-analysis.md) |
+| **Structural** | Structural Analysis Models; Show Loads; Structural Load Cases; Structural Loads; Boundary Conditions | Analytical models, load cases and combinations, and supports. [Chapter 34](../../part-6-analysis/34-structural-analysis.md) |
 
 ### Costing and Scheduling
 
 | Sub-tab | Panels | What it's for |
 | --- | --- | --- |
 | **Status** | Status | Marking elements as new, existing, to be demolished and so on, and showing or hiding them by status |
-| **Quantity Take-off** | Quantity Take-off; Manual Quantification; Simple Quantity Calculator; Parametric Cost Relationships | Calculating lengths, areas and volumes. [Chapter 31](../part-6-analysis/31-quantity-takeoff.md) |
+| **Quantity Take-off** | Quantity Take-off; Manual Quantification; Simple Quantity Calculator; Parametric Cost Relationships | Calculating lengths, areas and volumes. [Chapter 31](../../part-6-analysis/31-quantity-takeoff.md) |
 | **Resources** | Resources (Resource Quantity Sets, Resource Property Sets) | Labour, equipment and materials used to build |
-| **Cost** | Cost Schedules (Cost Item Quantities, Cost Item Types, Cost Item Rates, Cost Item Classifications); 5D Tools | Cost plans and estimates. [Chapter 32](../part-6-analysis/32-cost-schedules.md) |
-| **Construction Scheduling** | Work Plans; Work Schedules (Task ICOM, Task Quantity Sets, Work Schedule Property Sets, Animation Tools); Work Calendars; Animation Color Scheme; 4D Tools | Construction programmes and 4D animation. [Chapter 33](../part-6-analysis/33-work-schedules-4d.md) |
+| **Cost** | Cost Schedules (Cost Item Quantities, Cost Item Types, Cost Item Rates, Cost Item Classifications); 5D Tools | Cost plans and estimates. [Chapter 32](../../part-6-analysis/32-cost-schedules.md) |
+| **Construction Scheduling** | Work Plans; Work Schedules (Task ICOM, Task Quantity Sets, Work Schedule Property Sets, Animation Tools); Work Calendars; Animation Color Scheme; 4D Tools | Construction programmes and 4D animation. [Chapter 33](../../part-6-analysis/33-work-schedules-4d.md) |
 
 ### Facility Management
 
 | Sub-tab | Panels | What it's for |
 | --- | --- | --- |
-| **Handover** | Facility Management | Producing handover data, such as COBie, for the building's operators. [Chapter 36](../part-6-analysis/36-facility-management.md) |
+| **Handover** | Facility Management | Producing handover data, such as COBie, for the building's operators. [Chapter 36](../../part-6-analysis/36-facility-management.md) |
 | **Operations** | Brickschema Project (Project Info, Namespaces, Create Entity, Viewport, Brickschema References) | Linking the model to Brickschema data about building systems and sensors |
 
 ### Quality and Coordination
 
 | Sub-tab | Panels | What it's for |
 | --- | --- | --- |
-| **Quality Control** | Purge Data; IFC Tester; Diff; Patch; Debug | Removing unused data, checking the model against requirements (IDS), comparing two versions, running patch recipes, and low-level inspection. Chapters [25](../part-4-data/25-ids-validation.md) and [38](../part-7-coordination/38-merging-and-patching.md) |
-| **Clash Detection** | Clash Sets; Clash Manager (Smart Clash Manager) | Finding where elements collide. [Chapter 37](../part-7-coordination/37-federation.md) |
+| **Quality Control** | Purge Data; IFC Tester; Diff; Patch; Debug | Removing unused data, checking the model against requirements (IDS), comparing two versions, running patch recipes, and low-level inspection. Chapters [25](../../part-4-data/25-ids-validation.md) and [38](../../part-7-coordination/38-merging-and-patching.md) |
+| **Clash Detection** | Clash Sets; Clash Manager (Smart Clash Manager) | Finding where elements collide. [Chapter 37](../../part-7-coordination/37-federation.md) |
 | **Collaboration** | BCF Project (BCF Metadata, BCF Comments); Spreadsheet Import/Export; CityJSON; Web UI | Issues exchanged as BCF, data round-tripped through spreadsheets, city models, and Bonsai's browser interface |
 | **Sandbox** | Temporary Section Cutaways; Section Cutaways With Cappings; Miscellaneous; Quick Favorites Manager; cove.tool; Augin; Clip Box | Experimental and occasional tools: quick section cuts, clip boxes, and links to outside services |
 
@@ -235,7 +239,7 @@ Use the Outliner to:
 - toggle visibility with the eye icon,
 - expand and collapse parts of the tree. ++alt++-click a triangle to expand or collapse all its children at once.
 
-![Screenshot 03-04 · The Outliner after opening FZK-Haus](images/03-04-outliner-after-opening-an-ifc.png){ width="584" }
+![Screenshot 03-04 · The Outliner after opening FZK-Haus](../images/03-04-outliner-after-opening-an-ifc.png){ width="584" }
 
 Right-click an object in the Outliner and Bonsai adds two items to the bottom of the menu:
 
@@ -244,7 +248,7 @@ Right-click an object in the Outliner and Bonsai adds two items to the bottom of
 | **IFC Delete** | Deletes the selected objects and removes their elements from the IFC properly. ++x++ and ++delete++ over the Outliner use it too |
 | **IFC Paste BIM Objects** | Pastes objects copied with ++ctrl+c++. Pasted objects lose their IFC data (property sets, materials and so on), so to copy an element *with* its data, use **IFC Duplicate Objects** in the Viewport instead |
 
-The Outliner shows Blender's view of the model. For the authoritative IFC hierarchy, with search and isolate tools, use *Project Overview › Spatial › Spatial Decomposition* (see [Chapter 5](05-exploring-a-model.md)).
+The Outliner shows Blender's view of the model. For the authoritative IFC hierarchy, with search and isolate tools, use *Project Overview › Spatial › Spatial Decomposition* (see [Chapter 5](../05-exploring-a-model/index.md)).
 
 ## The 3D Viewport
 
@@ -252,7 +256,7 @@ The Outliner shows Blender's view of the model. For the authoritative IFC hierar
 
 Along the Viewport's left edge is a vertical **toolbar** (++t++ shows or hides it). With Bonsai installed, it holds BIM tools below Blender's own. Hover over any tool for a moment to see its name and description.
 
-![Screenshot 03-05 · Bonsai's tools in the Viewport toolbar](images/03-05-bonsai-tools-in-the-viewport-toolbar.png){ width="464" }
+![Screenshot 03-05 · Bonsai's tools in the Viewport toolbar](../images/03-05-bonsai-tools-in-the-viewport-toolbar.png){ width="464" }
 
 From the top, the toolbar holds:
 
@@ -287,7 +291,7 @@ The header also has **Generate UV Map**, which adds texture coordinates to the s
 
 **Multi Object.** Create and edit an element of any IFC class, including classes that don't have a tool of their own.
 
-**Annotation, Spatial and Structural.** Drawing annotation such as dimensions and text ([Chapter 27](../part-5-documentation/27-annotation.md)); spaces and other spatial elements ([Chapter 18](../part-3-building-elements/18-spaces-and-zones.md)); and structural analysis elements ([Chapter 34](../part-6-analysis/34-structural-analysis.md)).
+**Annotation, Spatial and Structural.** Drawing annotation such as dimensions and text ([Chapter 27](../../part-5-documentation/27-annotation.md)); spaces and other spatial elements ([Chapter 18](../../part-3-building-elements/18-spaces-and-zones.md)); and structural analysis elements ([Chapter 34](../../part-6-analysis/34-structural-analysis.md)).
 
 **Blender's tools again.** At the bottom are Blender's **Annotate** and **Measure** tools and the **Add** primitives. At UI scales above 1.0 the toolbar can be taller than the Viewport: scroll it with the mouse wheel to reach the bottom.
 
@@ -307,7 +311,7 @@ The strip across the top of the Viewport also holds Blender's view controls, and
 | **IFC Item Mode** | Split the element's shape into the pieces (representation items) it's built from, so you can view and change them one by one. Offered for most elements |
 | **IFC Edit Mode** | Edit the shape directly. Offered instead of Item Mode for elements whose shape can be edited as a whole: profile-based elements such as extruded slabs, parametric roofs and railings, and space boundaries. In Item Mode, it's offered for the item you've selected |
 
-While you're in IFC Edit Mode, a **Discard Changes** button sits beside it. It leaves Edit Mode without keeping your edits. ++tab++ steps from one mode to the next, and ++esc++ steps back out without saving ([Chapter 4](04-blender-for-cad-users.md#where-bonsai-changes-blenders-keys)).
+While you're in IFC Edit Mode, a **Discard Changes** button sits beside it. It leaves Edit Mode without keeping your edits. ++tab++ steps from one mode to the next, and ++esc++ steps back out without saving ([Chapter 4](../04-blender-for-cad-users.md#where-bonsai-changes-blenders-keys)).
 
 **Bonsai Decorators.** Click the **Overlays** drop-down (the two overlapping circles) and Bonsai adds a *Bonsai Decorators* section at the bottom. These are extra drawing aids, shown only in Object Mode:
 
@@ -337,7 +341,7 @@ While you're in IFC Edit Mode, a **Discard Changes** button sits beside it. It l
     **Setup:** FZK-Haus open, a wall selected, Overlays drop-down open; a second capture with the Snapping drop-down open.  
     **Frame:** The IFC mode drop-down in the header, and the Bonsai sections at the bottom of both drop-downs.
 
-At the top right of the Viewport are the **navigation gizmo**, the viewport shading buttons (wireframe, solid, material preview, rendered) and the **X-Ray** toggle. [Chapter 4](04-blender-for-cad-users.md) covers navigation.
+At the top right of the Viewport are the **navigation gizmo**, the viewport shading buttons (wireframe, solid, material preview, rendered) and the **X-Ray** toggle. [Chapter 4](../04-blender-for-cad-users.md) covers navigation.
 
 ### The sidebar
 
@@ -349,7 +353,7 @@ Press ++n++ over the Viewport to open the **sidebar** on its right. Bonsai adds 
 | **Generate Spaces From Walls** | Makes spaces from the selected walls. The active object must be a wall |
 | **Toggle Space Visibility** | Switches spaces between wireframe and textured display |
 
-[Chapter 18](../part-3-building-elements/18-spaces-and-zones.md) uses them.
+[Chapter 18](../../part-3-building-elements/18-spaces-and-zones.md) uses them.
 
 ### Bonsai's additions to Blender's menus
 
@@ -368,7 +372,7 @@ Several Blender menus get IFC-aware versions of their commands. Use these instea
 | **Add › Image** | **IFC Reference Image** | Places an image, such as a scanned plan, in the IFC project |
 | Viewport right-click menu, on a section or elevation symbol | **Go to Drawing** | Opens the drawing that the symbol stands for |
 
-The [hotkeys appendix](../appendices/hotkeys.md) lists every hotkey Bonsai changes, and [Chapter 4](04-blender-for-cad-users.md) explains why it matters.
+The [hotkeys appendix](../../appendices/hotkeys.md) lists every hotkey Bonsai changes, and [Chapter 4](../04-blender-for-cad-users.md) explains why it matters.
 
 ## The Status Bar
 
@@ -378,7 +382,7 @@ The Status Bar along the bottom shows:
 - **On the right:** Blender's version and, if enabled, **Scene Statistics** (right-click the bar to turn it on). Statistics such as *Objects 4/120* tell you how many objects are selected out of how many visible, which is a quick way to count doors or toilets.
 - **Bonsai v…**: Bonsai's version. Click it to open **System Info**, which shows the version and system details that bug reports need and copies them to the clipboard.
 
-![Screenshot 03-06 · Scene Statistics showing 5 of 96 objects selected](images/03-06-status-bar-with-scene-statistics.png){ width="1140" }
+![Screenshot 03-06 · Scene Statistics showing 5 of 96 objects selected](../images/03-06-status-bar-with-scene-statistics.png){ width="1140" }
 
 ## Right-clicking a field
 
@@ -404,7 +408,7 @@ Bonsai shows a red box at the top of the Properties panel, under the tab bar, wh
 
 | Warning | What it means | What to do |
 | --- | --- | --- |
-| **Bonsai experienced an error :(** | A Bonsai command failed. | **Copy Error Message To Clipboard** for a bug report, **How Can I Fix This?** for the troubleshooting guide, and on Windows **View the console for full logs**. The **X** closes the box. [Chapter 2](02-installation/index.md) covers reporting bugs |
+| **Bonsai experienced an error :(** | A Bonsai command failed. | **Copy Error Message To Clipboard** for a bug report, **How Can I Fix This?** for the troubleshooting guide, and on Windows **View the console for full logs**. The **X** closes the box. [Chapter 2](../02-installation/index.md) covers reporting bugs |
 | **Bonsai requires Blender to restart** | Bonsai was reinstalled or updated while Blender was running. | Save your work, then click **Restart Blender** |
 | **Your model may be outdated** | You opened a saved `.blend` file with an IFC project in it. The `.blend` keeps its own copy of the model, which may not match the `.ifc` on disk. | The **?** explains. Reload the `.ifc` if in doubt. **X** dismisses it |
 | **Geometry changes will be lost** | You entered or left Edit Mode with Blender's own controls rather than Bonsai's IFC mode, so Blender and the IFC disagree. | Switch modes with ++tab++ or the IFC mode drop-down |
@@ -416,7 +420,7 @@ Bonsai shows a red box at the top of the Properties panel, under the tab bar, wh
 
 Bonsai has far more panels than most projects need. You can hide the ones you don't use, and bookmark the ones you use most so they gather on the **Bookmark** tab.
 
-The controls are in Bonsai's preferences: **Edit › Preferences › Add-ons › Bonsai** ([Chapter 2](02-installation/index.md#extras) lists the rest). Bonsai 0.9.0post1 only shows them after you've ticked **Save non ifc data to metadata blend File** in the *Extras* section:
+The controls are in Bonsai's preferences: **Edit › Preferences › Add-ons › Bonsai** ([Chapter 2](../02-installation/index.md#extras) lists the rest). Bonsai 0.9.0post1 only shows them after you've ticked **Save non ifc data to metadata blend File** in the *Extras* section:
 
 - The left list has one row per tab, with an eye icon to hide or show the whole tab.
 - The right list has one row per panel in the selected tab, with an eye icon to hide or show it, and a star to bookmark it.
@@ -441,6 +445,6 @@ The Topbar and Status Bar can't be customised. If a layout works well for you, k
 !!! warning
     Blender's hotkeys are **context-sensitive**. A key does different things depending on which area the mouse pointer is over. ++numpad-7++ over the 3D Viewport switches to top view. Over a text field it types 7. Over the Outliner it does something else entirely. Before pressing a hotkey, check where your pointer is. Unless this book says otherwise, hotkeys assume the pointer is over the 3D Viewport.
 
-Bonsai replaces several of Blender's standard hotkeys with IFC-aware versions, so that duplicating or deleting an element also updates the IFC data properly. The full list is in the [hotkeys appendix](../appendices/hotkeys.md), and [Chapter 4](04-blender-for-cad-users.md) explains why it matters.
+Bonsai replaces several of Blender's standard hotkeys with IFC-aware versions, so that duplicating or deleting an element also updates the IFC data properly. The full list is in the [hotkeys appendix](../../appendices/hotkeys.md), and [Chapter 4](../04-blender-for-cad-users.md) explains why it matters.
 
-Next: [Blender essentials for CAD users](04-blender-for-cad-users.md).
+Next: [Blender essentials for CAD users](../04-blender-for-cad-users.md).

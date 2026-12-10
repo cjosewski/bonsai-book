@@ -113,7 +113,7 @@ Some things are too deep in Blender to remove, so Bonsai Safe warns about them i
 
 | Warning | What it means | What to do |
 | --- | --- | --- |
-| **Native Edit Mode on IFC: changes may be lost. Use Tab.** | You went into Edit Mode with Blender's mode drop-down rather than Bonsai's IFC mode | Leave Edit Mode, and use ++tab++ or the IFC mode drop-down instead ([Chapter 3](../part-1-foundations/03-interface.md)) |
+| **Native Edit Mode on IFC: changes may be lost. Use Tab.** | You went into Edit Mode with Blender's mode drop-down rather than Bonsai's IFC mode | Leave Edit Mode, and use ++tab++ or the IFC mode drop-down instead ([Chapter 3](../part-1-foundations/03-interface/index.md)) |
 | ***N* IFC object(s) with modifiers** | Some IFC elements have Blender modifiers, which aren't saved to IFC | Click the warning to select them, then remove the modifiers |
 
 ## Changing it

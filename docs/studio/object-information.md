@@ -159,7 +159,7 @@ If no types of a suitable class exist, the row says *No Types Found*. Make one f
 
 ### Spatial Container
 
-Which storey or space the element is in. Every physical element should be in exactly one container; see [Chapter 8](../part-2-project-setup/08-spatial-structure.md). The panel appears for physical elements, annotations and grids, not for storeys and spaces themselves, which *are* containers.
+Which storey or space the element is in. Every physical element should be in exactly one container; see [Chapter 8](../part-2-project-setup/08-spatial-structure/index.md). The panel appears for physical elements, annotations and grids, not for storeys and spaces themselves, which *are* containers.
 
 ![Screenshot oi-12 · A wall's spatial container](images/oi-12-spatial-container.png){ width="610" }
 

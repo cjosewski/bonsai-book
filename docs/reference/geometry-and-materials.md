@@ -15,7 +15,7 @@ The *Geometry and Materials* tab of the Properties editor, in Bonsai's own order
 
 *Geometry and Materials › Placement › Placement* · no header
 
-Described in [Chapter 4: Blender essentials for CAD users › Moving things precisely](../part-1-foundations/04-blender-for-cad-users.md#moving-things-precisely); [Chapter 5: Exploring an IFC model › Placement and Derived Coordinates](../part-1-foundations/05-exploring-a-model.md#placement-and-derived-coordinates); [Chapter 14: Columns and beams › Place the columns](../part-3-building-elements/14-columns-and-beams.md#place-the-columns).
+Described in [Chapter 4: Blender essentials for CAD users › Moving things precisely](../part-1-foundations/04-blender-for-cad-users.md#moving-things-precisely); [Chapter 14: Columns and beams › Place the columns](../part-3-building-elements/14-columns-and-beams.md#place-the-columns); [Chapter 15: Openings, doors and windows › Move a door or window](../part-3-building-elements/15-openings-doors-windows.md#move-a-door-or-window).
 
 | Setting | Tooltip | Choices |
 | --- | --- | --- |
@@ -52,7 +52,7 @@ Described in [Chapter 4: Blender essentials for CAD users › Measuring](../part
 
 *Geometry and Materials › Representations › Representations* · no header
 
-Described in [Chapter 19: Custom and freeform elements › Representations](../part-3-building-elements/19-custom-elements.md#representations); [Chapter 1: BIM and IFC: what Bonsai works with › Where each of these lives in Bonsai](../part-1-foundations/01-bim-and-ifc.md#where-each-of-these-lives-in-bonsai); [Chapter 19: Custom and freeform elements › Add the shop counter](../part-3-building-elements/19-custom-elements.md#add-the-shop-counter).
+Described in [Chapter 1: BIM and IFC: what Bonsai works with › Where each of these lives in Bonsai](../part-1-foundations/01-bim-and-ifc.md#where-each-of-these-lives-in-bonsai).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |
@@ -76,8 +76,6 @@ Described in [Chapter 19: Custom and freeform elements › Representations](../p
 ### Representation Items
 
 *Geometry and Materials › Representations › Representation Items*
-
-Described in [Chapter 19: Custom and freeform elements › Representation Items](../part-3-building-elements/19-custom-elements.md#representation-items).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |
@@ -114,8 +112,6 @@ Described in [Chapter 19: Custom and freeform elements › Representation Items]
 ### Representation Utilities
 
 *Geometry and Materials › Representations › Representation Utilities* · starts closed
-
-Described in [Chapter 19: Custom and freeform elements › Representation Utilities](../part-3-building-elements/19-custom-elements.md#representation-utilities).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |
@@ -350,7 +346,7 @@ Described in [Chapter 16: Stairs, ramps and railings › The Stair panel in full
 
 *Geometry and Materials › Parametric Geometry › Window* · starts closed
 
-Described in [Chapter 15: Openings, doors and windows › The Window panel in full](../part-3-building-elements/15-openings-doors-windows.md#the-window-panel-in-full); [Chapter 3: The Bonsai interface › The tab bar](../part-1-foundations/03-interface.md#the-tab-bar); [Chapter 15: Openings, doors and windows › Make the window types](../part-3-building-elements/15-openings-doors-windows.md#make-the-window-types).
+Described in [Chapter 15: Openings, doors and windows › The Window panel in full](../part-3-building-elements/15-openings-doors-windows.md#the-window-panel-in-full); [Chapter 15: Openings, doors and windows › Make the window types](../part-3-building-elements/15-openings-doors-windows.md#make-the-window-types); [Chapter 46: Visualisation in Cycles › Glass and frames for the windows](../part-8-extending/46-visualization-in-cycles.md#glass-and-frames-for-the-windows).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |
@@ -545,7 +541,7 @@ Described in [Chapter 22: Property sets and templates › The Property Sets pane
 
 *Geometry and Materials › Materials › Materials* · no header
 
-Described in [Chapter 5: Exploring an IFC model › Material](../part-1-foundations/05-exploring-a-model.md#material); [Chapter 12: Walls › Add the materials](../part-3-building-elements/12-walls.md#add-the-materials); [Chapter 13: Slabs and roofs › Make the slab type](../part-3-building-elements/13-slabs-and-roofs.md#make-the-slab-type).
+Described in [Chapter 12: Walls › Add the materials](../part-3-building-elements/12-walls.md#add-the-materials); [Chapter 13: Slabs and roofs › Make the slab type](../part-3-building-elements/13-slabs-and-roofs.md#make-the-slab-type); [Chapter 17: Coverings and finishes › Make the covering types](../part-3-building-elements/17-coverings-and-finishes.md#make-the-covering-types).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |

@@ -17,7 +17,7 @@ Bonsai 0.9.0post1 adds no panel of its own to the Viewport's sidebar (++n++): it
 | **Save IFC Project As…** | Saves it under a new name |
 | **Revert IFC Project** | Reloads the file as last saved, throwing away unsaved changes |
 
-Blender's own **New**, **Open** and **Save** below them deal with `.blend` files, which hold none of the IFC data unless you save the IFC file too ([Chapter 3](../part-1-foundations/03-interface.md)).
+Blender's own **New**, **Open** and **Save** below them deal with `.blend` files, which hold none of the IFC data unless you save the IFC file too ([Chapter 3](../part-1-foundations/03-interface/index.md)).
 
 ![Screenshot vp-02 · Open Recent IFC Project](images/vp-02-open-recent.png){ width="309" }
 
@@ -41,7 +41,7 @@ Blender's own **New**, **Open** and **Save** below them deal with `.blend` files
 
 | Item | What it does |
 | --- | --- |
-| **IFC Element** | Opens Bonsai's **Add Element** dialog: any IFC element, type, spatial element and more, with its representation ([Chapter 19](../part-3-building-elements/19-custom-elements.md)) |
+| **IFC Element** | Opens Bonsai's **Add Element** dialog: any IFC element, type, spatial element and more, with its representation ([Chapter 19](../part-3-building-elements/19-custom-elements/index.md)) |
 
 ![Screenshot vp-05 · Add › Image](images/vp-05-add-image.png){ width="257" }
 
@@ -83,7 +83,7 @@ On the right of the header, next to the shading buttons, is a drop-down for how 
 | Mode | What it does |
 | --- | --- |
 | **IFC Object Mode** | The normal mode: select elements and move them by their placements |
-| **IFC Item Mode** | Shows the element's representation items as separate objects, to select, move, add or remove one at a time ([Chapter 19](../part-3-building-elements/19-custom-elements.md)). Offered for any IFC element |
+| **IFC Item Mode** | Shows the element's representation items as separate objects, to select, move, add or remove one at a time ([Chapter 19](../part-3-building-elements/19-custom-elements/index.md)). Offered for any IFC element |
 | **IFC Edit Mode** | Edits the mesh of a representation item, a profile or axis being edited, a grid axis, a space boundary, a roof or a railing. Appears in place of Item Mode for those |
 
 In Edit Mode a **Discard Changes** button appears to the left of the drop-down, to go back to Object Mode without keeping the edit.

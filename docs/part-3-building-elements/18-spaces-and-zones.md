@@ -63,7 +63,7 @@ This chapter generates spaces with the Multi Object Tool, but the toolbar also h
 | **Boundaries** | ++alt+b++ | Shows or hides the boundaries of the selected spaces |
 | **Toggle Boundaries Decorations** | ++alt+v++ | Draws or hides the markings that show which side each boundary faces |
 
-The sidebar's **Bonsai** tab has the first three as buttons as well ([Chapter 3](../part-1-foundations/03-interface.md#the-sidebar)).
+The sidebar's **Bonsai** tab has the first three as buttons as well ([Chapter 3](../part-1-foundations/03-interface/index.md#the-sidebar)).
 
 ## Name and number the spaces
 
@@ -133,4 +133,4 @@ Under **Zones**, **Zone Property Sets** and **Zone Classifications** give the hi
 
 ## Next
 
-[Chapter 19](19-custom-elements.md) covers elements that don't have a dedicated tool.
+[Chapter 19](19-custom-elements/index.md) covers elements that don't have a dedicated tool.

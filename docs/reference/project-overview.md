@@ -15,7 +15,7 @@ The *Project Overview* tab of the Properties editor, in Bonsai's own order: each
 
 *Project Overview › New Project Wizard › New Project Wizard* · no header
 
-Described in [Chapter 3: The Bonsai interface › The IFC items at the top of File](../part-1-foundations/03-interface.md#the-ifc-items-at-the-top-of-file); [Chapter 6: Your first native IFC project › Create the project](../part-1-foundations/06-first-project.md#create-the-project); [Chapter 7: Schemas, units and templates › Create the project with the wizard](../part-2-project-setup/07-schemas-units-templates.md#create-the-project-with-the-wizard).
+Described in [Chapter 6: Your first native IFC project › Create the project](../part-1-foundations/06-first-project.md#create-the-project); [Chapter 7: Schemas, units and templates › Create the project with the wizard](../part-2-project-setup/07-schemas-units-templates.md#create-the-project-with-the-wizard).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |
@@ -44,8 +44,6 @@ Described in [Chapter 3: The Bonsai interface › The IFC items at the top of Fi
 ### Current Project
 
 *Project Overview › Project Info › Current Project* · no header
-
-Described in [Chapter 5: Exploring an IFC model › Check the schema first](../part-1-foundations/05-exploring-a-model.md#check-the-schema-first).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |
@@ -94,7 +92,7 @@ Described in [Chapter 5: Exploring an IFC model › Check the schema first](../p
 
 *Project Overview › Project Info › Git* · starts closed
 
-Described in [Chapter 45: Git and revision tracking › Git](../part-8-extending/45-git-and-revisions.md#git); [Chapter 5: Exploring an IFC model › Check the schema first](../part-1-foundations/05-exploring-a-model.md#check-the-schema-first); [Chapter 45: Git and revision tracking › Start a repository](../part-8-extending/45-git-and-revisions.md#start-a-repository).
+Described in [Chapter 45: Git and revision tracking › Git](../part-8-extending/45-git-and-revisions.md#git); [Chapter 45: Git and revision tracking › Start a repository](../part-8-extending/45-git-and-revisions.md#start-a-repository).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |
@@ -155,7 +153,7 @@ Described in [Chapter 45: Git and revision tracking › Git History](../part-8-e
 
 *Project Overview › Spatial › Spatial Decomposition*
 
-Described in [Chapter 1: BIM and IFC: what Bonsai works with › Where each of these lives in Bonsai](../part-1-foundations/01-bim-and-ifc.md#where-each-of-these-lives-in-bonsai); [Chapter 3: The Bonsai interface › The Outliner](../part-1-foundations/03-interface.md#the-outliner); [Chapter 5: Exploring an IFC model › The spatial structure](../part-1-foundations/05-exploring-a-model.md#the-spatial-structure).
+Described in [Chapter 1: BIM and IFC: what Bonsai works with › Where each of these lives in Bonsai](../part-1-foundations/01-bim-and-ifc.md#where-each-of-these-lives-in-bonsai); [Chapter 6: Your first native IFC project › Create the project](../part-1-foundations/06-first-project.md#create-the-project); [Chapter 9: Grids and levels › Add the grid](../part-2-project-setup/09-grids-and-levels.md#add-the-grid).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |
@@ -188,7 +186,7 @@ Described in [Chapter 1: BIM and IFC: what Bonsai works with › Where each of t
 
 *Project Overview › Spatial › Grids*
 
-Described in [Chapter 3: The Bonsai interface › The Properties panel](../part-1-foundations/03-interface.md#the-properties-panel); [Chapter 9: Grids and levels › Add the grid](../part-2-project-setup/09-grids-and-levels.md#add-the-grid).
+Described in [Chapter 9: Grids and levels › Add the grid](../part-2-project-setup/09-grids-and-levels.md#add-the-grid).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |
@@ -547,7 +545,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 
 *Project Overview › Project Setup › Property Set Templates* · starts closed
 
-Described in [Chapter 22: Property sets and templates › The Property Set Templates panel in full](../part-4-data/22-property-sets.md#the-property-set-templates-panel-in-full); [Chapter 5: Exploring an IFC model › Properties](../part-1-foundations/05-exploring-a-model.md#properties); [Chapter 22: Property sets and templates › Turn the custom set into a template](../part-4-data/22-property-sets.md#turn-the-custom-set-into-a-template).
+Described in [Chapter 22: Property sets and templates › The Property Set Templates panel in full](../part-4-data/22-property-sets.md#the-property-set-templates-panel-in-full); [Chapter 22: Property sets and templates › Turn the custom set into a template](../part-4-data/22-property-sets.md#turn-the-custom-set-into-a-template).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |

@@ -14,7 +14,7 @@ An `IfcGrid` is made of axes (`IfcGridAxis`). Each axis is a line with a tag, su
 Like any other element, the grid is contained in a storey. Bonsai puts it in the default container, which for the reference building is the Ground Floor.
 
 !!! note "Levels"
-    Many CAD tools have a separate "level" object for horizontal datums. In IFC, the storeys you set up in [Chapter 8](08-spatial-structure.md) *are* the levels. There's nothing more to add for the reference building.
+    Many CAD tools have a separate "level" object for horizontal datums. In IFC, the storeys you set up in [Chapter 8](08-spatial-structure/index.md) *are* the levels. There's nothing more to add for the reference building.
 
 ## Add the grid
 

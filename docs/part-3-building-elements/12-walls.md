@@ -228,7 +228,7 @@ Select a wall and the Wall Tool's settings change to **Wall Edit Tools**. The sa
 | **Interior** | ++shift+v++ |
 | **Mirror** | ++shift+m++, when **Merge** doesn't apply |
 
-**Aggregation.** **Assign** (++ctrl+p++) makes the active element the whole that the other selected elements are part of. **Unassign** (++alt+p++) takes them out again. [Chapter 8](../part-2-project-setup/08-spatial-structure.md#fixing-a-spatial-tree-youve-received) describes the same thing in the Aggregates panel.
+**Aggregation.** **Assign** (++ctrl+p++) makes the active element the whole that the other selected elements are part of. **Unassign** (++alt+p++) takes them out again. [Chapter 8](../part-2-project-setup/08-spatial-structure/index.md#fixing-a-spatial-tree-youve-received) describes the same thing in the Aggregates panel.
 
 **Quantity Take-off.** **Perform Quantity Take-off** (++shift+q++) calculates the selected walls' quantities ([Chapter 31](../part-6-analysis/31-quantity-takeoff.md)).
 
@@ -248,7 +248,7 @@ Part 3 uses more of these as the model grows. Interior walls follow the same pro
 : You drew clockwise, so the layers built outward. Undo with ++ctrl+z++ and draw counter-clockwise, or press ++f++ while drawing to flip the side.
 
 **A layer thickness reads 0.009999999776 in the file.**
-: The layer editor stores single precision, as the storey elevation did in [Chapter 8](../part-2-project-setup/08-spatial-structure.md#common-problems). You can ignore the difference.
+: The layer editor stores single precision, as the storey elevation did in [Chapter 8](../part-2-project-setup/08-spatial-structure/index.md#common-problems). You can ignore the difference.
 
 ## Checkpoint
 

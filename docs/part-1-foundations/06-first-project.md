@@ -81,7 +81,7 @@ The fields in the panel, from the top:
 | **Contexts** | Which kind of shape the object's geometry becomes: usually *Model/Body/MODEL_VIEW*, the 3D shape |
 | **Assign IFC Class** | Makes the object an IFC element |
 
-Once a class is assigned, the panel changes to show it, with the buttons described in [Chapter 5](05-exploring-a-model.md#class-and-predefined-type).
+Once a class is assigned, the panel changes to show it, with the buttons described in [Chapter 5](05-exploring-a-model/index.md#class-and-predefined-type).
 
 The cube is now an `IfcColumn`: the Object panel shows `IfcColumn[COLUMN]`, and the object is renamed `IfcColumn/Cube` in the Outliner. Look at the **Spatial Container** panel: Bonsai has already placed it in *My Storey*, because every IFC element needs a location.
 

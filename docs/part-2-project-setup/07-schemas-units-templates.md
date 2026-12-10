@@ -44,7 +44,7 @@ Changing units after modelling has started is possible, and covered at the end o
 
 ![Screenshot 07-01 · The New Project Wizard set up for the reference building](images/07-01-new-project-wizard.png){ width="612" }
 
-Bonsai creates the same starting structure you saw in Chapter 6: a project, a site, a building and one storey, called *My Project*, *My Site*, *My Building* and *My Storey*. You'll rename them in [Chapter 8](08-spatial-structure.md).
+Bonsai creates the same starting structure you saw in Chapter 6: a project, a site, a building and one storey, called *My Project*, *My Site*, *My Building* and *My Storey*. You'll rename them in [Chapter 8](08-spatial-structure/index.md).
 
 ### Blank project or template?
 
@@ -215,4 +215,4 @@ The status bar reports *Migrate patch executed successfully*. The system console
 
 ## Next
 
-[Chapter 8](08-spatial-structure.md) builds the spatial structure: the site, the building and four storeys.
+[Chapter 8](08-spatial-structure/index.md) builds the spatial structure: the site, the building and four storeys.

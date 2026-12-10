@@ -7,7 +7,7 @@ None of this is glamorous, and all of it is hard to fix later. A storey at the w
 ## Chapters
 
 - [7. Schemas, units and templates](07-schemas-units-templates.md)
-- [8. The spatial structure](08-spatial-structure.md)
+- [8. The spatial structure](08-spatial-structure/index.md)
 - [9. Grids and levels](09-grids-and-levels.md)
 - [10. Georeferencing](10-georeferencing.md)
 - [11. Libraries and reusable types](11-libraries.md)
@@ -42,5 +42,5 @@ Each chapter in this part ends by saving a checkpoint. If you want to skip a cha
 ## What you need
 
 - Bonsai installed and working ([Chapter 2](../part-1-foundations/02-installation/index.md)).
-- Comfort with the Properties editor and the Project Overview tab ([Chapter 3](../part-1-foundations/03-interface.md)).
+- Comfort with the Properties editor and the Project Overview tab ([Chapter 3](../part-1-foundations/03-interface/index.md)).
 - About two hours for the whole part.

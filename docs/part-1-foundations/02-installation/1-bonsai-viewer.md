@@ -247,7 +247,7 @@ Select an element and the **Properties** panel describes it: its IFC class at th
 | **Properties** | Its property sets, each with its properties. The filter button on the header opens a box: type in it to show only matching sets or properties |
 | **Quantities** | Its quantity sets, with the same filter |
 
-This is the same data you read in Studio's *Object Information* tab ([Chapter 5](../05-exploring-a-model.md)), in a quicker form. A model added with **Add Geometry** has no IFC data behind it, so the panel shows only its class, `GlobalId` and `Name`.
+This is the same data you read in Studio's *Object Information* tab ([Chapter 5](../05-exploring-a-model/index.md)), in a quicker form. A model added with **Add Geometry** has no IFC data behind it, so the panel shows only its class, `GlobalId` and `Name`.
 
 ## Cut and measure
 
@@ -305,7 +305,7 @@ The Viewer keeps as much of the visible model in graphics memory as fits and str
 | **Interface** | Navigation › **Preset** | Blender | The mouse buttons for orbit, pan and select (see [Navigate](#navigate)) |
 | | Theme › **Preset** | Dark | **Dark**, **Light** or **Custom**. Custom lets you set each interface colour by hex value or with **Pick** |
 | **Keybindings** | | | Not available yet; for now the keys are fixed |
-| **Graphics** | General › **Geometry Library** | `hybrid-cgal-simple-opencascade` | The geometry engine used to read IFC files, as in Studio ([Chapter 5](../05-exploring-a-model.md)) |
+| **Graphics** | General › **Geometry Library** | `hybrid-cgal-simple-opencascade` | The geometry engine used to read IFC files, as in Studio ([Chapter 5](../05-exploring-a-model/index.md)) |
 | | General › **Show Performance Stats** | Off | The statistics line in the status bar |
 | | General › **Backface Culling** | On | Skips the back faces of surfaces. Much faster on solid elements; turn it off if you see holes in open geometry such as a single-sided roof |
 | | Loading › **Void Limit** | 30 | The most openings cut into one element before the Viewer stops cutting and shows it uncut. Keeps a wall with hundreds of openings from stalling the load |

@@ -103,7 +103,7 @@ The rest of the settings are grouped into collapsible sections.
 | Setting | Default | What it does |
 | --- | --- | --- |
 | **Hide Empty Properties** | On | When you view a property set, leaves out properties that have no value. Turn it off to see every property the set could have |
-| **Setup Workspace Layout for BIM** | On | Adds the **BIM** workspace described in [Chapter 3](../03-interface.md#workspaces). Leave it on |
+| **Setup Workspace Layout for BIM** | On | Adds the **BIM** workspace described in [Chapter 3](../03-interface/index.md#workspaces). Leave it on |
 | **Activate BIM Workspace on Startup** | On | Switches to the BIM workspace when you open a project. Leave it on |
 | **Always Show Toolbar In 3D Viewport** | On | Shows Bonsai's tools in the toolbar even when no IFC is open. Off, they only load once a model is open |
 | **Enable Snapping on Startup** | On | Turns snapping on in each new session. Leave it on |
@@ -198,7 +198,7 @@ Defaults for drawings and sheets. Folder paths here are relative to the folder y
 | --- | --- | --- |
 | **Container hide/show/isolate** | Off | Adds buttons to hide, show and isolate a storey or space in *Spatial Decomposition* |
 | **NEW Filter mode: Enable chained filters with set operations** | Off | Lets you combine searches by adding, subtracting or intersecting their results. The **?** links to the forum thread that explains it |
-| **Save non ifc data to metadata blend File** | Off | Saves your window layout and session settings in a `.blend` file beside the `.ifc`, and loads it again when you open the project. While it's on, **Metadata File Suffix** sets the file's ending (`.ifc.metadata.blend` by default), and the panel visibility lists from [Chapter 3](../03-interface.md#choosing-which-panels-you-see) appear |
+| **Save non ifc data to metadata blend File** | Off | Saves your window layout and session settings in a `.blend` file beside the `.ifc`, and loads it again when you open the project. While it's on, **Metadata File Suffix** sets the file's ending (`.ifc.metadata.blend` by default), and the panel visibility lists from [Chapter 3](../03-interface/index.md#choosing-which-panels-you-see) appear |
 | **Decorator Font Scale** | 1.0 | The size of text Bonsai draws in the Viewport, such as dimensions |
 
 ## Updating
@@ -238,4 +238,4 @@ Bonsai is still alpha-quality software, and sometimes an operation fails. When i
 
 Reporting bugs is how Bonsai gets better. The developers are responsive, and a clear report with a sample file usually gets fixed quickly.
 
-Next: [Bonsai Viewer](1-bonsai-viewer.md), Bonsai's second application, or straight on to [The Bonsai interface](../03-interface.md).
+Next: [Bonsai Viewer](1-bonsai-viewer.md), Bonsai's second application, or straight on to [The Bonsai interface](../03-interface/index.md).

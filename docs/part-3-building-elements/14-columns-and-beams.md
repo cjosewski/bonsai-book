@@ -126,7 +126,7 @@ Both columns become 300 × 300 mm, because they share the type.
 
 Bonsai draws beams with the same polyline tool as walls. Snapping can catch the walls and slabs of the storeys above, which would put the beam at the wrong height, so hide them first.
 
-1. In *Spatial Decomposition*, highlight **Ground Floor**, then hold ++alt++ and click **Isolate**, the first button in the row of tools above the element list. Only the ground floor is shown ([Chapter 5](../part-1-foundations/05-exploring-a-model.md#the-element-list-and-its-tools)).
+1. In *Spatial Decomposition*, highlight **Ground Floor**, then hold ++alt++ and click **Isolate**, the first button in the row of tools above the element list. Only the ground floor is shown ([Chapter 5](../part-1-foundations/05-exploring-a-model/index.md#the-element-list-and-its-tools)).
 2. Click the **Beam Tool**, select **BE-300x500**, and set **Axis** to `top centre`.
 3. Hover over the Viewport and press ++shift+a++.
 4. Click on grid intersection B/01.

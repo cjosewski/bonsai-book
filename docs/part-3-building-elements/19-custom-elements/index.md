@@ -1,6 +1,10 @@
 # 19. Custom and freeform elements
 
---8<-- "tested-on.md"
+<!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->
+<div class="tested-on" markdown>
+**Tested on** Bonsai 0.9.0post1 · Blender 5.2 · Windows, macOS and Linux · checked 2026-12-04.
+Using a newer release? Steps may differ; see [This edition](../../about/edition.md).
+</div>
 
 Bonsai has tools for walls, slabs, doors and the other elements of Part 3, but buildings contain plenty of things no tool knows about: a shop counter, a reception desk, a sculpture, a piece of plant. For those, you model the shape with ordinary Blender tools and tell IFC what it is. In this chapter you'll add the shop counter, and look at when to use a proxy and when not to.
 
@@ -8,7 +12,7 @@ Bonsai has tools for walls, slabs, doors and the other elements of Part 3, but b
 
 ### Class first, shape second
 
-As [Chapter 6](../part-1-foundations/06-first-project.md#make-an-ifc-element) showed, any Blender object becomes part of the IFC model once you assign it a class. The class is what matters downstream: other software sorts, filters, schedules and checks elements by class, not by shape. A counter modelled as a cube but classed as `IfcFurniture` is more useful than a beautifully detailed counter classed as nothing in particular.
+As [Chapter 6](../../part-1-foundations/06-first-project.md#make-an-ifc-element) showed, any Blender object becomes part of the IFC model once you assign it a class. The class is what matters downstream: other software sorts, filters, schedules and checks elements by class, not by shape. A counter modelled as a cube but classed as `IfcFurniture` is more useful than a beautifully detailed counter classed as nothing in particular.
 
 ### Predefined types and user-defined types
 
@@ -39,14 +43,14 @@ If you're starting here, open [`18-spaces.ifc`](https://github.com/cjosewski/bon
 
 The Outliner shows **IfcFurniture/Shop counter**, contained in the Ground Floor, with a tessellated body.
 
-![Screenshot 19-01 · The shop counter on the ground floor, with the south wall hidden](images/19-01-shop-counter.png){ width="785" }
+![Screenshot 19-01 · The shop counter on the ground floor, with the south wall hidden](../images/19-01-shop-counter.png){ width="785" }
 
 !!! warning "Apply the scale before you assign the class"
     Bonsai writes the mesh as it is in the object's own coordinates. Scale left on the object isn't part of the IFC shape, so other software would see a 1 m cube. Apply it first with ++ctrl+a++ › **Scale**. If you forgot, apply it now and then update the representation in *Geometry and Materials › Representations* with the refresh icon on the **Body** row.
 
 ## Furniture from a library
 
-For standard items, don't model at all. Bonsai's *IFC4 Furniture Library* has beds, wardrobes, kitchen appliances, sanitaryware and more, as types with geometry. Load it in the Project Library ([Chapter 11](../part-2-project-setup/11-libraries.md)), append what you need, and place it with the **Furniture Tool**, or the **Sanitary Terminal Tool** for WCs and basins.
+For standard items, don't model at all. Bonsai's *IFC4 Furniture Library* has beds, wardrobes, kitchen appliances, sanitaryware and more, as types with geometry. Load it in the Project Library ([Chapter 11](../../part-2-project-setup/11-libraries.md)), append what you need, and place it with the **Furniture Tool**, or the **Sanitary Terminal Tool** for WCs and basins.
 
 ## The Multi Object Tool
 
@@ -57,7 +61,7 @@ The **Multi Object Tool** (the green cube in the toolbar) places occurrences of 
 | **Type Class** | Which class of type to work with, such as `IfcFurnitureType` or `IfcSpaceType`. The type list below follows it |
 | Type picture, name and Type Manager | The active type, as for the other tools |
 | **Add** (++shift+a++) | Places an occurrence of the active type |
-| **RL Mode** | How the new element's height is set: **Bottom** puts its lowest point at the storey's level, **Container** puts its origin there, and **Cursor** puts its origin at the 3D cursor's height ([Chapter 14](14-columns-and-beams.md#the-column-and-beam-tools-settings)) |
+| **RL Mode** | How the new element's height is set: **Bottom** puts its lowest point at the storey's level, **Container** puts its origin there, and **Cursor** puts its origin at the 3D cursor's height ([Chapter 14](../14-columns-and-beams.md#the-column-and-beam-tools-settings)) |
 
 With an element selected, it shows the same Edit Tools as the other tools, for whatever kind of element is selected.
 
@@ -78,7 +82,7 @@ A drop-down and **+** at the top add a new shape in another context, such as a 2
 
 ### Representation Items
 
-A shape can be made of several pieces, called items: an extrusion here, a tessellation there. This panel says how many there are. The load icon lists them, each with an arrow to select it in IFC Item Mode ([Chapter 3](../part-1-foundations/03-interface.md#the-viewport-header)) and an **X** to remove it. For the item you select, it shows:
+A shape can be made of several pieces, called items: an extrusion here, a tessellation there. This panel says how many there are. The load icon lists them, each with an arrow to select it in IFC Item Mode ([Chapter 3](../../part-1-foundations/03-interface/index.md#the-viewport-header)) and an **X** to remove it. For the item you select, it shows:
 
 - its **surface style** (colour or texture), with a magnifier to find it in *Styles*, a pencil to change it and an **X** to remove it,
 - its **presentation layer**, with the same buttons,
@@ -127,4 +131,4 @@ That completes the building's elements for this edition: walls, slabs, columns a
 
 ## Next
 
-[Part 4 · Data](../part-4-data/index.md) starts with [Chapter 20](../part-4-data/20-types-and-occurrences.md): types and occurrences.
+[Part 4 · Data](../../part-4-data/index.md) starts with [Chapter 20](../../part-4-data/20-types-and-occurrences.md): types and occurrences.

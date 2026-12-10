@@ -89,7 +89,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 
 *Object Information › Object › Object Attributes*
 
-Described in [Chapter 1: BIM and IFC: what Bonsai works with › Where each of these lives in Bonsai](../part-1-foundations/01-bim-and-ifc.md#where-each-of-these-lives-in-bonsai); [Chapter 5: Exploring an IFC model › Attributes](../part-1-foundations/05-exploring-a-model.md#attributes); [Chapter 6: Your first native IFC project › Make an IFC element](../part-1-foundations/06-first-project.md#make-an-ifc-element).
+Described in [Chapter 1: BIM and IFC: what Bonsai works with › Where each of these lives in Bonsai](../part-1-foundations/01-bim-and-ifc.md#where-each-of-these-lives-in-bonsai); [Chapter 6: Your first native IFC project › Make an IFC element](../part-1-foundations/06-first-project.md#make-an-ifc-element); [Chapter 7: Schemas, units and templates › Name the project](../part-2-project-setup/07-schemas-units-templates.md#name-the-project).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |
@@ -105,7 +105,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 
 *Object Information › Object › Type*
 
-Described in [Chapter 5: Exploring an IFC model › Type](../part-1-foundations/05-exploring-a-model.md#type); [Chapter 24: Editing data in bulk › Search](../part-4-data/24-bulk-editing.md#search); [Chapter 1: BIM and IFC: what Bonsai works with › Where each of these lives in Bonsai](../part-1-foundations/01-bim-and-ifc.md#where-each-of-these-lives-in-bonsai).
+Described in [Chapter 24: Editing data in bulk › Search](../part-4-data/24-bulk-editing.md#search); [Chapter 1: BIM and IFC: what Bonsai works with › Where each of these lives in Bonsai](../part-1-foundations/01-bim-and-ifc.md#where-each-of-these-lives-in-bonsai).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |
@@ -150,7 +150,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 
 *Object Information › Object › Spatial Container*
 
-Described in [Chapter 1: BIM and IFC: what Bonsai works with › Where each of these lives in Bonsai](../part-1-foundations/01-bim-and-ifc.md#where-each-of-these-lives-in-bonsai); [Chapter 5: Exploring an IFC model › Location](../part-1-foundations/05-exploring-a-model.md#location); [Chapter 6: Your first native IFC project › Make an IFC element](../part-1-foundations/06-first-project.md#make-an-ifc-element).
+Described in [Chapter 1: BIM and IFC: what Bonsai works with › Where each of these lives in Bonsai](../part-1-foundations/01-bim-and-ifc.md#where-each-of-these-lives-in-bonsai); [Chapter 6: Your first native IFC project › Make an IFC element](../part-1-foundations/06-first-project.md#make-an-ifc-element).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |
@@ -174,7 +174,7 @@ Described in [Chapter 1: BIM and IFC: what Bonsai works with › Where each of t
 
 *Object Information › Object › Aggregates* · starts closed
 
-Described in [Chapter 8: The spatial structure › Fixing a spatial tree you've received](../part-2-project-setup/08-spatial-structure.md#fixing-a-spatial-tree-youve-received); [Chapter 16: Stairs, ramps and railings › Ramps](../part-3-building-elements/16-stairs-and-railings.md#ramps).
+Described in [Chapter 16: Stairs, ramps and railings › Ramps](../part-3-building-elements/16-stairs-and-railings.md#ramps).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |
@@ -235,7 +235,7 @@ Described in [Chapter 8: The spatial structure › Fixing a spatial tree you've 
 
 *Object Information › Object › Property Sets*
 
-Described in [Chapter 22: Property sets and templates › The Property Sets panel in full](../part-4-data/22-property-sets.md#the-property-sets-panel-in-full); [Chapter 1: BIM and IFC: what Bonsai works with › Where each of these lives in Bonsai](../part-1-foundations/01-bim-and-ifc.md#where-each-of-these-lives-in-bonsai); [Chapter 3: The Bonsai interface](../part-1-foundations/03-interface.md).
+Described in [Chapter 22: Property sets and templates › The Property Sets panel in full](../part-4-data/22-property-sets.md#the-property-sets-panel-in-full); [Chapter 1: BIM and IFC: what Bonsai works with › Where each of these lives in Bonsai](../part-1-foundations/01-bim-and-ifc.md#where-each-of-these-lives-in-bonsai); [Chapter 27: Annotation › Dimension the plan](../part-5-documentation/27-annotation.md#dimension-the-plan).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |

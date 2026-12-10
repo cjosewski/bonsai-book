@@ -47,4 +47,4 @@ Until it's out, use the desktop **Viewer** for anyone who can install a program,
 - The [OSArch community forum](https://community.osarch.org), where releases and early builds are announced and discussed.
 - [This edition](../../about/edition.md) and the [Changelog](../../about/changelog.md): when Bonsai Web is released, this chapter becomes a full one, like the Viewer's.
 
-Next: [The Bonsai interface](../03-interface.md).
+Next: [The Bonsai interface](../03-interface/index.md).

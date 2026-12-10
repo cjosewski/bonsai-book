@@ -15,7 +15,7 @@ The *Facility Management* tab of the Properties editor, in Bonsai's own order: e
 
 *Facility Management › Handover › Facility Management*
 
-Described in [Chapter 3: The Bonsai interface › Facility Management](../part-1-foundations/03-interface.md#facility-management); [Chapter 36: Facility management › The Facility Management panel in full](../part-6-analysis/36-facility-management.md#the-facility-management-panel-in-full); [Chapter 36: Facility management › Export COBie](../part-6-analysis/36-facility-management.md#export-cobie).
+Described in [Chapter 36: Facility management › The Facility Management panel in full](../part-6-analysis/36-facility-management.md#the-facility-management-panel-in-full); [Chapter 36: Facility management › Export COBie](../part-6-analysis/36-facility-management.md#export-cobie).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |
@@ -45,7 +45,7 @@ Draws its content from other panels or from data only; it has no buttons of its 
 
 *Facility Management › Operations › Brickschema Project › Project Info*
 
-Described in [Chapter 5: Exploring an IFC model › Advanced load settings](../part-1-foundations/05-exploring-a-model.md#advanced-load-settings); [Chapter 7: Schemas, units and templates › Fill in the file header](../part-2-project-setup/07-schemas-units-templates.md#fill-in-the-file-header); [Chapter 45: Git and revision tracking › Start a repository](../part-8-extending/45-git-and-revisions.md#start-a-repository).
+Described in [Chapter 7: Schemas, units and templates › Fill in the file header](../part-2-project-setup/07-schemas-units-templates.md#fill-in-the-file-header); [Chapter 45: Git and revision tracking › Start a repository](../part-8-extending/45-git-and-revisions.md#start-a-repository).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |

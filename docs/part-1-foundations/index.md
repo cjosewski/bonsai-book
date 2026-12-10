@@ -8,9 +8,9 @@ Don't skip the first chapter, even if you already use Revit or Archicad. Almost 
 
 1. [BIM and IFC: what Bonsai works with](01-bim-and-ifc.md)
 2. [Installing and maintaining Bonsai](02-installation/index.md), with [2.1 Bonsai Viewer](02-installation/1-bonsai-viewer.md) and [2.2 Bonsai Web](02-installation/2-bonsai-web.md)
-3. [The Bonsai interface](03-interface.md)
+3. [The Bonsai interface](03-interface/index.md)
 4. [Blender essentials for CAD users](04-blender-for-cad-users.md)
-5. [Exploring an IFC model](05-exploring-a-model.md)
+5. [Exploring an IFC model](05-exploring-a-model/index.md)
 6. [Your first native IFC project](06-first-project.md)
 
 ## What you need

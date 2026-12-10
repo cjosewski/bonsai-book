@@ -1,6 +1,10 @@
 # 5. Exploring an IFC model
 
---8<-- "tested-on.md"
+<!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->
+<div class="tested-on" markdown>
+**Tested on** Bonsai 0.9.0post1 · Blender 5.2 · Windows, macOS and Linux · checked 2026-12-04.
+Using a newer release? Steps may differ; see [This edition](../../about/edition.md).
+</div>
 
 Before you build a model, learn to read one. This is also the skill you'll use most if you coordinate or check other people's work. In this chapter you'll open a real IFC model, find out what schema it uses, move around its spatial structure, and look up any element's class, attributes, properties, quantities, location, type and material.
 
@@ -10,7 +14,7 @@ Along the way, every button in the panels you visit is described, including the 
 
 We'll use **AC20-FZK-Haus**, a small two-storey house published by the Karlsruhe Institute of Technology and widely used as an IFC test file. Its names and properties are in German, which is good practice, because real projects often arrive in languages you don't read.
 
-[Download AC20-FZK-Haus.ifc](../downloads/AC20-FZK-Haus.ifc){ .md-button .md-button--primary download="AC20-FZK-Haus.ifc" }
+[Download AC20-FZK-Haus.ifc](../../downloads/AC20-FZK-Haus.ifc){ .md-button .md-button--primary download="AC20-FZK-Haus.ifc" }
 
 The button downloads the file (about 2.5 MB) straight from this book. Save it somewhere you'll find it again, such as a `Bonsai samples` folder in your Documents. The model is published by KIT on the IFC Wiki, where you can also [get the original](https://www.ifcwiki.org/images/e/e3/AC20-FZK-Haus.ifc).
 
@@ -24,11 +28,11 @@ For more sample files, see the [OSArch AEC Open Data directory](https://wiki.osa
 
 The house appears in the 3D Viewport. If it's off-screen, hover over the Viewport and press ++home++.
 
-![Screenshot 05-01 · AC20-FZK-Haus just opened in Bonsai](images/05-01-fzk-haus-opened.png)
+![Screenshot 05-01 · AC20-FZK-Haus just opened in Bonsai](../images/05-01-fzk-haus-opened.png)
 
 ### Options in the Open dialog
 
-The file browser's right-hand sidebar has three options above the file details from [Chapter 3](03-interface.md#the-open-ifc-project-file-browser). You won't need them for FZK-Haus, but they matter for large or awkward files:
+The file browser's right-hand sidebar has three options above the file details from [Chapter 3](../03-interface/index.md#the-open-ifc-project-file-browser). You won't need them for FZK-Haus, but they matter for large or awkward files:
 
 | Option | Default | What it does |
 | --- | --- | --- |
@@ -51,19 +55,19 @@ With **Enable Advanced Mode** on, the file isn't loaded yet. Instead, *Project O
 | **Load Indexed Maps** | Off | Loads texture coordinates and vertex colours stored in the file. Slow |
 | **Geometry Library** | Hybrid CGAL-OCC | The geometry engine. **OpenCASCADE** is the most stable and accurate, **CGAL** the fastest, **CGAL Simple** skips Boolean cuts, and the default tries CGAL first and falls back to OpenCASCADE |
 | **Deflection Tolerance** and **Angular Tolerance** | 0.05 and 0.5 | How finely curved surfaces are divided into flat faces. Smaller is smoother and slower |
-| **Void Limit** | 30 | Elements with more openings than this are loaded without them, and listed in the *Opening Cuts Skipped* warning from [Chapter 3](03-interface.md#warnings-at-the-top-of-properties) |
+| **Void Limit** | 30 | Elements with more openings than this are loaded without them, and listed in the *Opening Cuts Skipped* warning from [Chapter 3](../03-interface/index.md#warnings-at-the-top-of-properties) |
 | **Style Limit** | 300 | If the file has more surface styles than this, they're merged |
 | **Distance Limit** | 1000 m | Coordinates further than this from the origin count as "far away" when Bonsai decides whether a false origin is needed |
-| **False Origin Mode** | Automatic | How Bonsai deals with models far from the origin. **Automatic** detects large coordinates and shifts the model near the origin for display. **Manual** lets you type the **False Origin** and **Angle to Grid North** yourself. **Disabled** shows the model at its real coordinates. [Chapter 10](../part-2-project-setup/10-georeferencing.md) explains why this matters |
+| **False Origin Mode** | Automatic | How Bonsai deals with models far from the origin. **Automatic** detects large coordinates and shifts the model near the origin for display. **Manual** lets you type the **False Origin** and **Angle to Grid North** yourself. **Disabled** shows the model at its real coordinates. [Chapter 10](../../part-2-project-setup/10-georeferencing.md) explains why this matters |
 | **Element limit** | Load Everything | **Load Subset of Elements** loads only a range of elements, set by an offset and a count. Useful for opening part of a very large file to look at it |
 
-Files with more than 30,000 elements show a **Large Model** warning here. [Chapter 42](../part-7-coordination/42-large-models.md) covers working with them.
+Files with more than 30,000 elements show a **Large Model** warning here. [Chapter 42](../../part-7-coordination/42-large-models.md) covers working with them.
 
 ## Check the schema first
 
 Open *Properties › Project Overview › Project Info*. The **Current Project** panel describes the open file.
 
-![Screenshot 05-02 · Project Info showing the IFC4 schema](images/05-02-project-info.png){ width="607" }
+![Screenshot 05-02 · Project Info showing the IFC4 schema](../images/05-02-project-info.png){ width="607" }
 
 From the top:
 
@@ -78,17 +82,17 @@ From the top:
 
 Always check the schema first. It decides what the model *can* contain. An IFC2X3 model lacks many IFC4 features, such as proper georeferencing, so if something seems to be missing, the schema may be why. Note which schema FZK-Haus uses. You'll need it for the exercise at the end of this chapter.
 
-Under the current project is the **Git** panel, for keeping versions of the file. [Chapter 45](../part-8-extending/45-git-and-revisions.md) covers it.
+Under the current project is the **Git** panel, for keeping versions of the file. [Chapter 45](../../part-8-extending/45-git-and-revisions.md) covers it.
 
 ## The spatial structure
 
 Open *Project Overview › Spatial › Spatial Decomposition*. It has three parts: a list of **containers** (the spatial tree), a row of tools, and a list of the **elements** in the highlighted container.
 
-![Screenshot 05-03 · Spatial Decomposition with the ground floor active. The Isolate button is outlined](images/05-03-spatial-decomposition-with-a-storey-active.png){ width="612" }
+![Screenshot 05-03 · Spatial Decomposition with the ground floor active. The Isolate button is outlined](../images/05-03-spatial-decomposition-with-a-storey-active.png){ width="612" }
 
 ### The container list
 
-The upper list is the spatial tree, the hierarchy of places from [Chapter 1](01-bim-and-ifc.md#the-spatial-structure): project, site, building, storeys and spaces. Click a row to make it the **active container**. Each row shows:
+The upper list is the spatial tree, the hierarchy of places from [Chapter 1](../01-bim-and-ifc.md#the-spatial-structure): project, site, building, storeys and spaces. Click a row to make it the **active container**. Each row shows:
 
 - a triangle to expand or collapse it (++alt++-click to expand or collapse everything below it),
 - an icon for its class (a globe for a site, a house for a building and so on),
@@ -112,7 +116,7 @@ The panel's header has two buttons of its own: an **eye**, which shows or hides 
 | Object icon (**Select Container**) | Selects the container itself in the Viewport. ++shift++-click adds it to the selection, ++alt++-click removes it |
 | **X** (**Delete Container**) | Deletes the active container. You can't delete the project |
 
-If **Container hide/show/isolate** is turned on in Bonsai's preferences ([Chapter 2](02-installation/index.md#extras)), three more buttons appear here to isolate, show or hide whole containers.
+If **Container hide/show/isolate** is turned on in Bonsai's preferences ([Chapter 2](../02-installation/index.md#extras)), three more buttons appear here to isolate, show or hide whole containers.
 
 ### The element list and its tools
 
@@ -144,7 +148,7 @@ Try this:
 4. Hold ++alt++ and click **Isolate** again. Now everything on the ground floor is shown, and everything else, including the attic storey and the roof, is hidden. You can see into the rooms from above, as in Screenshot 05-12.
 5. Press ++alt+h++ over the Viewport to bring everything back.
 
-![Screenshot 05-12 · The ground floor isolated: the attic and roof are hidden](images/05-12-ground-floor-isolated.png){ width="760" }
+![Screenshot 05-12 · The ground floor isolated: the attic and roof are hidden](../images/05-12-ground-floor-isolated.png){ width="760" }
 6. Use the magnifying glass under the element list to filter it by name.
 
 !!! tip
@@ -158,7 +162,7 @@ Click any wall in the Viewport. Its name shows at the top left of the Viewport, 
 
 The first panel has no header. It shows the element's **class**, for example `IfcWallStandardCase`, followed in square brackets by the **predefined type** if one is set. Click a roof and you'll see `IfcSlab[ROOF]`: a slab classified as a roof. A small chain icon before the class means the predefined type comes from the element's type rather than the element itself.
 
-![Screenshot 05-04 · The roof's Object panel showing IfcSlab[ROOF]](images/05-04-class-and-predefined-type-of-the-roof.png){ width="607" }
+![Screenshot 05-04 · The roof's Object panel showing IfcSlab[ROOF]](../images/05-04-class-and-predefined-type-of-the-roof.png){ width="607" }
 
 The buttons on the right:
 
@@ -174,7 +178,7 @@ Ask yourself whether the class is right. In a well-made model, a chair is `IfcFu
 
 The **Object Attributes** panel lists the fixed IFC fields: `GlobalId`, `Name`, `Description`, `Tag` and so on, plus a few that depend on the class, such as `OverallHeight` and `OverallWidth` for a window. Only attributes that have a value are listed. Check that `Name` holds something a person would use. A window's name should match the window mark on the drawings. If every window is called "Window", the data isn't much use.
 
-![Screenshot 05-05 · A window's Object Attributes](images/05-05-attributes.png){ width="607" }
+![Screenshot 05-05 · A window's Object Attributes](../images/05-05-attributes.png){ width="607" }
 
 Each value is also a button: click it to **select every element with the same value**. Click the `Name` of a window and every window with that name is selected. ++shift++-click removes matching elements from the selection instead, and for numbers, ++ctrl++-click shows the sum of that value across the selected elements.
 
@@ -198,7 +202,7 @@ The **Type** panel, just below Object Attributes, shows the element's constructi
 | **Enable Editing Type** (pencil) | Assigns a different type. Pick a class and a type, then the tick |
 | **Unassign Type** (X) | Removes the type from the selected elements. Their own data and shape stay |
 
-If the element has no type, the panel says *No Relating Type*, with just the pencil to assign one. When the selected object is itself a type, the panel shows how many occurrences it has, with buttons to select them all, duplicate the type, and rename every occurrence by the [occurrence naming rule](02-installation/index.md#model).
+If the element has no type, the panel says *No Relating Type*, with just the pencil to assign one. When the selected object is itself a type, the panel shows how many occurrences it has, with buttons to select them all, duplicate the type, and rename every occurrence by the [occurrence naming rule](../02-installation/index.md#model).
 
 Types are kept in a collection called **`IfcTypeProduct`** in the Outliner, which is hidden in the Viewport by default. To look at a type on its own:
 
@@ -206,15 +210,15 @@ Types are kept in a collection called **`IfcTypeProduct`** in the Outliner, whic
 2. Click a type in the Outliner.
 3. Press ++numpad-slash++ for local view. Press it again to go back.
 
-![Screenshot 05-09 · The entrance-door type in local view, with the IfcTypeProduct collection in the Outliner](images/05-09-a-type-in-local-view.png)
+![Screenshot 05-09 · The entrance-door type in local view, with the IfcTypeProduct collection in the Outliner](../images/05-09-a-type-in-local-view.png)
 
-Types whose occurrences vary in size, like most wall and slab types, usually have no geometry of their own (see [Chapter 1](01-bim-and-ifc.md#types-and-occurrences)), so there may be nothing to see.
+Types whose occurrences vary in size, like most wall and slab types, usually have no geometry of their own (see [Chapter 1](../01-bim-and-ifc.md#types-and-occurrences)), so there may be nothing to see.
 
 ### Location
 
 The **Spatial Container** panel, just below **Type** in the same *Object* sub-tab, shows which storey (or space) the element belongs to. It's only there for physical elements, annotations and grids: select a storey or a space and the panel disappears, because those *are* containers. Their place in the tree is in *Project Overview › Spatial › Spatial Decomposition*.
 
-![Screenshot 05-08 · The wall's spatial container](images/05-08-spatial-container.png){ width="607" }
+![Screenshot 05-08 · The wall's spatial container](../images/05-08-spatial-container.png){ width="607" }
 
 | Button | What it does |
 | --- | --- |
@@ -232,7 +236,7 @@ Scroll down to **Property Sets**. Under *Occurrence Properties*, each set is a b
 - Sets starting `Pset_` are **standard** sets defined by IFC. Look for `Pset_WallCommon` on a wall. The standard defines properties such as `IsExternal` and `LoadBearing` for it, but a model only contains what its author filled in. On this wall in FZK-Haus, `Pset_WallCommon` holds just `ThermalTransmittance`.
 - Any other name means a **custom** set defined by whoever made the model. FZK-Haus was exported from Archicad, so you'll also see sets like `ArchiCADProperties`.
 
-![Screenshot 05-06 · Property sets of an external wall, with Pset_WallCommon expanded](images/05-06-property-sets-of-an-external-wall.png){ width="607" }
+![Screenshot 05-06 · Property sets of an external wall, with Pset_WallCommon expanded](../images/05-06-property-sets-of-an-external-wall.png){ width="607" }
 
 The panel can have up to three groups:
 
@@ -251,16 +255,16 @@ Each set's box has these controls:
 
 As with attributes, each value is a button that **selects every element with the same value**, with ++shift++-click to deselect and ++ctrl++-click to sum numbers.
 
-Above the sets, a drop-down and **+** add a new property set. The drop-down offers the standard sets that apply to this class, any templates in the project, and **bSDD** entries for adding properties from the buildingSMART Data Dictionary ([Chapter 23](../part-4-data/23-classification-and-bsdd.md)). The magnifying glass in the panel header filters the shown properties by name or value.
+Above the sets, a drop-down and **+** add a new property set. The drop-down offers the standard sets that apply to this class, any templates in the project, and **bSDD** entries for adding properties from the buildingSMART Data Dictionary ([Chapter 23](../../part-4-data/23-classification-and-bsdd.md)). The magnifying glass in the panel header filters the shown properties by name or value.
 
 !!! note "Some properties are hidden"
-    By default, properties with no value aren't shown. To see them, turn off **Hide Empty Properties** in Bonsai's preferences ([Chapter 2](02-installation/index.md#interface)).
+    By default, properties with no value aren't shown. To see them, turn off **Hide Empty Properties** in Bonsai's preferences ([Chapter 2](../02-installation/index.md#interface)).
 
 ### Quantities
 
 Below Property Sets is **Quantity Sets**, which works the same way for measurements. In current IFC4 models the standard sets start with `Qto_`, such as `Qto_WallBaseQuantities`. Older exports, including this one, use the earlier name `BaseQuantities`, so recognise both. Whether a model has quantities, and whether they're current, depends on the software and person who made it.
 
-![Screenshot 05-07 · Quantity sets, with BaseQuantities expanded](images/05-07-quantity-sets.png){ width="607" }
+![Screenshot 05-07 · Quantity sets, with BaseQuantities expanded](../images/05-07-quantity-sets.png){ width="607" }
 
 At the bottom of the panel are the tools for recalculating them:
 
@@ -270,9 +274,9 @@ At the bottom of the panel are the tools for recalculating them:
 | Round button (**Fallback To Other Calculators**) | If the chosen calculator can't work out a quantity, try the others |
 | **Perform Quantity Take-off** | Calculates quantities for the selected elements, or for every element if none is selected |
 
-[Chapter 31](../part-6-analysis/31-quantity-takeoff.md) covers quantity take-off properly.
+[Chapter 31](../../part-6-analysis/31-quantity-takeoff.md) covers quantity take-off properly.
 
-The rest of the *Object* sub-tab holds **Aggregates** and **Nest** (assemblies and their parts), **Classification References** ([Chapter 23](../part-4-data/23-classification-and-bsdd.md)) and **Product Assignments**.
+The rest of the *Object* sub-tab holds **Aggregates** and **Nest** (assemblies and their parts), **Classification References** ([Chapter 23](../../part-4-data/23-classification-and-bsdd.md)) and **Product Assignments**.
 
 ### Material
 
@@ -291,7 +295,7 @@ The buttons beside the first row are a magnifier that finds the material set in 
 
 Further down, the **Materials** panel lists every material in the project. It starts collapsed as a summary, such as *6 Materials*, with a drop-down to choose which kind to list (**IfcMaterial**, **IfcMaterialConstituentSet**, **IfcMaterialLayerSet**, **IfcMaterialProfileSet** or **IfcMaterialList**). Click the load icon beside it to show the list. Each row shows the material and the number of elements that use it.
 
-![Screenshot 05-10 · Materials list with one material selected](images/05-10-materials-list.png){ width="607" }
+![Screenshot 05-10 · Materials list with one material selected](../images/05-10-materials-list.png){ width="607" }
 
 Click a material, and a row of tools appears above the list:
 
@@ -315,7 +319,7 @@ Under the list, each style assigned to the highlighted material is shown with it
 - **Counting:** right-click the Status Bar and enable **Scene Statistics**. Select by class or type, and the Status Bar shows *Objects selected/total*.
 - **Summing:** ++ctrl++-click a numeric value in *Property Sets* or *Quantity Sets* to see its total across the selected elements.
 - **Overall size:** see *Placement* below.
-- **Point to point:** use the **Measure** tool with snapping on ([Chapter 4](04-blender-for-cad-users.md#measuring)), or the Explore tool's measure (++shift+m++, [Chapter 3](03-interface.md#the-toolbar)).
+- **Point to point:** use the **Measure** tool with snapping on ([Chapter 4](../04-blender-for-cad-users.md#measuring)), or the Explore tool's measure (++shift+m++, [Chapter 3](../03-interface/index.md#the-toolbar)).
 
 ### Placement and Derived Coordinates
 
@@ -333,7 +337,7 @@ Under the list, each style assigned to the highlighted material is shown with it
 | **Min Decomposed Z** and **Max Decomposed Z** | The same for everything inside it, for containers and assemblies |
 | **Storey Height** | For a storey, the distance up to the next storey. *N/A* for the top one |
 
-![Screenshot 05-11 · Derived Coordinates showing the wall's XYZ dimensions](images/05-11-derived-coordinates.png){ width="607" }
+![Screenshot 05-11 · Derived Coordinates showing the wall's XYZ dimensions](../images/05-11-derived-coordinates.png){ width="607" }
 
 ## Exercise: audit the house
 
@@ -363,4 +367,4 @@ Answer these questions using only the techniques in this chapter. Answers are at
 
 You can now open any IFC model and, for any element, answer *what is it, where is it, what type is it, what is it made of, and what data does it carry*. That's the core of model checking, and everything in Part 4 and in the coordination chapters builds on it.
 
-Next: [Your first native IFC project](06-first-project.md).
+Next: [Your first native IFC project](../06-first-project.md).

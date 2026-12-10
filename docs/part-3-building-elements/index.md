@@ -18,7 +18,7 @@ Each chapter starts from the previous chapter's checkpoint and ends with its own
 - [16. Stairs and railings](16-stairs-and-railings.md)
 - [17. Coverings and finishes](17-coverings-and-finishes.md)
 - [18. Spaces and zones](18-spaces-and-zones.md)
-- [19. Custom and freeform elements](19-custom-elements.md)
+- [19. Custom and freeform elements](19-custom-elements/index.md)
 
 ## Checkpoints
 

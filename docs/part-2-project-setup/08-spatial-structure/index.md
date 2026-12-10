@@ -1,6 +1,10 @@
 # 8. The spatial structure
 
---8<-- "tested-on.md"
+<!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->
+<div class="tested-on" markdown>
+**Tested on** Bonsai 0.9.0post1 · Blender 5.2 · Windows, macOS and Linux · checked 2026-12-04.
+Using a newer release? Steps may differ; see [This edition](../../about/edition.md).
+</div>
 
 Every element in an IFC model lives somewhere: on a storey, in a building, on a site. In this chapter you'll turn the default *My Site / My Building / My Storey* into the reference building's real structure: one site, one building and four storeys at the right elevations.
 
@@ -8,7 +12,7 @@ Every element in an IFC model lives somewhere: on a storey, in a building, on a 
 
 ### Site, building, storey, space
 
-[Chapter 1](../part-1-foundations/01-bim-and-ifc.md#the-spatial-structure) introduced the spatial tree. For a building it usually has four levels:
+[Chapter 1](../../part-1-foundations/01-bim-and-ifc.md#the-spatial-structure) introduced the spatial tree. For a building it usually has four levels:
 
 | Class | What it is | How many |
 | --- | --- | --- |
@@ -40,7 +44,7 @@ Names and long names in the list are editable in place: double-click one, type, 
 
 Renaming in the list writes straight to the IFC. The Outliner updates to match, so the building becomes **IfcBuilding/Building A**.
 
-To give the building a long name, select it in the Outliner and edit **LongName** in *Object Information › Object Attributes*, as you did for the project in [Chapter 7](07-schemas-units-templates.md#name-the-project). The reference building uses `Karlsruhe mixed-use building`, the same as the project.
+To give the building a long name, select it in the Outliner and edit **LongName** in *Object Information › Object Attributes*, as you did for the project in [Chapter 7](../07-schemas-units-templates.md#name-the-project). The reference building uses `Karlsruhe mixed-use building`, the same as the project.
 
 ## Add three storeys
 
@@ -66,7 +70,7 @@ Double-click each storey's elevation in the right-hand column and type the heigh
 
 You can type units, such as `4m` or `4000mm`. Bonsai converts them to the project's length unit.
 
-![Screenshot 08-01 · Spatial Decomposition with the reference building's four storeys](images/08-01-spatial-decomposition.png){ width="612" }
+![Screenshot 08-01 · Spatial Decomposition with the reference building's four storeys](../images/08-01-spatial-decomposition.png){ width="612" }
 
 ### Fill in the Elevation attribute
 
@@ -77,7 +81,7 @@ Repeat this for each storey:
 3. Click the circle beside **Elevation** so the field takes a value, then type the same height as in the list.
 4. Click **Save Attributes**.
 
-![Screenshot 08-02 · Setting the Elevation attribute of Level 1](images/08-02-storey-elevation-attribute.png){ width="612" }
+![Screenshot 08-02 · Setting the Elevation attribute of Level 1](../images/08-02-storey-elevation-attribute.png){ width="612" }
 
 !!! tip "Storey heights"
     The floor-to-floor heights follow from the elevations: 4.0 m for the shop floor, 3.2 m for each office floor. Write your storeys down as elevations, not heights. Elevations are what IFC stores and what other software reads.
@@ -88,7 +92,7 @@ The line above the class drop-down reads **Default: Ground Floor**. New elements
 
 To change it, highlight a storey in the list and click **Set Default**. Get into the habit of checking this line before you model: elements on the wrong storey are one of the most common errors in IFC models.
 
-Two buttons sit at the right of the **Set Default** row, and both act on the highlighted container: the object icon (**Select Container**) selects the storey itself in the Viewport, and the **X** (**Delete Container**) deletes it. [Chapter 5](../part-1-foundations/05-exploring-a-model.md#the-spatial-structure) describes every other control in this panel. If you turn on **Container hide/show/isolate** in Bonsai's preferences ([Chapter 2](../part-1-foundations/02-installation/index.md#extras)), three more buttons appear on this row to isolate, show or hide the whole storey.
+Two buttons sit at the right of the **Set Default** row, and both act on the highlighted container: the object icon (**Select Container**) selects the storey itself in the Viewport, and the **X** (**Delete Container**) deletes it. [Chapter 5](../../part-1-foundations/05-exploring-a-model/index.md#the-spatial-structure) describes every other control in this panel. If you turn on **Container hide/show/isolate** in Bonsai's preferences ([Chapter 2](../../part-1-foundations/02-installation/index.md#extras)), three more buttons appear on this row to isolate, show or hide the whole storey.
 
 ## Several buildings on one site
 
@@ -98,7 +102,7 @@ To add a building, highlight **Site** in the Spatial Decomposition list, choose 
 
 Outdoor areas that belong to the project, such as a yard, a car park or a garden, are spatial elements too. Under a site, the drop-down also offers `IfcExternalSpatialElement` for them. Paving, fences and planting can then be contained in the yard instead of in a storey, or directly in the site if you don't need the subdivision.
 
-![Screenshot 08-03 · A second building and a yard added under the site, for illustration](images/08-03-a-second-building-and-a-yard.png){ width="612" }
+![Screenshot 08-03 · A second building and a yard added under the site, for illustration](../images/08-03-a-second-building-and-a-yard.png){ width="612" }
 
 The screenshot shows a *Bike Shed* building and a *Yard* added to a copy of the reference model. Don't add them to yours. Chapter 42, in the Intermediate volume, sets up the Rheinhafen Quarter with two buildings and a bridge between them, and works through what that changes.
 
@@ -124,7 +128,7 @@ The **Aggregates** panel, from the top:
 
 | Control | What it does |
 | --- | --- |
-| **Aggregate Decorator** (eye) | Draws lines in the Viewport from each part to its whole. The same switch as *Aggregate* in Bonsai Decorators ([Chapter 3](../part-1-foundations/03-interface.md#the-viewport-header)) |
+| **Aggregate Decorator** (eye) | Draws lines in the Viewport from each part to its whole. The same switch as *Aggregate* in Bonsai Decorators ([Chapter 3](../../part-1-foundations/03-interface/index.md#the-viewport-header)) |
 | The whole's name, with an up arrow | What this element is part of, such as *IfcBuilding/Building A*. It reads *No Whole Relationship Found* if it isn't part of anything |
 | Object icon | Selects the whole |
 | Arrow | Selects the whole and all its parts |
@@ -136,7 +140,7 @@ The **Aggregates** panel, from the top:
 The panel works the same way for spatial elements and for assemblies such as a stair with its flights and railings (Part 3).
 
 !!! tip "Fix it once, at the source"
-    If a consultant's model keeps arriving with the same mistakes, fixing it in every issue is wasted work. Tell them, and use an IDS ([Chapter 25](../part-4-data/25-ids-validation.md)) to check each new issue for it.
+    If a consultant's model keeps arriving with the same mistakes, fixing it in every issue is wasted work. Tell them, and use an IDS ([Chapter 25](../../part-4-data/25-ids-validation.md)) to check each new issue for it.
 
 ## Common problems
 
@@ -161,4 +165,4 @@ The panel works the same way for spatial elements and for assemblies such as a s
 
 ## Next
 
-[Chapter 9](09-grids-and-levels.md) adds the structural grid.
+[Chapter 9](../09-grids-and-levels.md) adds the structural grid.

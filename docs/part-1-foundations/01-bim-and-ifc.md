@@ -125,7 +125,7 @@ Bonsai creates walls, slabs, columns and beams as parametric solids. You'll see 
 
 ### Where each of these lives in Bonsai
 
-You'll meet every one of these ideas in Bonsai's Properties panel. [Chapter 3](03-interface.md) explains the panel, and [Chapter 5](05-exploring-a-model.md) uses each of these places on a real model.
+You'll meet every one of these ideas in Bonsai's Properties panel. [Chapter 3](03-interface/index.md) explains the panel, and [Chapter 5](05-exploring-a-model/index.md) uses each of these places on a real model.
 
 | Idea | Where Bonsai shows it |
 | --- | --- |

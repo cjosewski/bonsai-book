@@ -4,7 +4,7 @@
 
 Blender was built for animation and visual effects, and its controls feel strange if you come from AutoCAD, Revit or Archicad. This chapter teaches the small part of Blender you need for BIM work: navigating, selecting, hiding, moving things precisely, snapping and measuring. It also covers the parts of Blender you should avoid in a Bonsai model.
 
-Have any IFC model open while you read (the sample model from [Chapter 5](05-exploring-a-model.md) works well) and try each control as you go.
+Have any IFC model open while you read (the sample model from [Chapter 5](05-exploring-a-model/index.md) works well) and try each control as you go.
 
 ## The Viewport header
 
@@ -25,7 +25,7 @@ The strip across the top of the 3D Viewport is the **header**. From left to righ
 | **X-Ray** | See through surfaces | See [Seeing inside](#seeing-inside-hide-isolate-x-ray) |
 | **Shading** (four spheres) | Wireframe, Solid, Material Preview and Rendered | Solid is best for modelling. Material Preview shows textures |
 
-[Chapter 3](03-interface.md#the-viewport-header) describes what Bonsai adds to the header.
+[Chapter 3](03-interface/index.md#the-viewport-header) describes what Bonsai adds to the header.
 
 ## Navigating the view
 
@@ -83,7 +83,7 @@ Hiding only affects what you see. It doesn't change the IFC.
 
 The last object you click is the **active** object, drawn in a lighter outline. The Properties panel shows data for the active object. When this book says "select the wall", it means make it the active object.
 
-Clicking in the Viewport selects whole elements. In [Chapter 5](05-exploring-a-model.md) you'll use Bonsai's **Select** buttons, which pick every element of a class, type, container or material at once. That's usually faster than clicking.
+Clicking in the Viewport selects whole elements. In [Chapter 5](05-exploring-a-model/index.md) you'll use Bonsai's **Select** buttons, which pick every element of a class, type, container or material at once. That's usually faster than clicking.
 
 ## Moving things precisely
 
@@ -140,7 +140,7 @@ Some Blender operations, such as duplicating, deleting and joining, would leave 
 | ++x++ | **IFC Delete**, after asking |
 | ++delete++ | **IFC Delete** without asking |
 | ++shift+x++ and ++shift+delete++ | **IFC Delete** from every scene, not just this one |
-| ++tab++ | Steps through Bonsai's interaction modes: from IFC Object Mode to IFC Item Mode to IFC Edit Mode ([Chapter 3](03-interface.md#the-viewport-header)) |
+| ++tab++ | Steps through Bonsai's interaction modes: from IFC Object Mode to IFC Item Mode to IFC Edit Mode ([Chapter 3](03-interface/index.md#the-viewport-header)) |
 | ++space++ | **IFC Direct Profile Edit**: goes straight into editing an element's profile or axis, or back out again |
 | ++esc++ | Steps back out: leaves Item or Edit Mode without saving, hides openings you were editing, and cancels a parametric edit in progress |
 
@@ -150,7 +150,7 @@ Anywhere:
 
 | Key | In Bonsai |
 | --- | --- |
-| ++ctrl+n++ | The **New Project** menu ([Chapter 3](03-interface.md#blenders-own-file-items)) |
+| ++ctrl+n++ | The **New Project** menu ([Chapter 3](03-interface/index.md#blenders-own-file-items)) |
 | ++ctrl+s++ | **Save IFC Project** |
 | ++ctrl+tab++ | Over the Properties panel, switches between the last two tabs |
 
@@ -172,4 +172,4 @@ Your model is stored as IFC, and IFC has no place for some Blender features. Use
 
 Plain Blender objects that aren't IFC elements, such as a reference mesh or a camera for a render, are fine in your scene. They just won't be saved in the IFC.
 
-Next: [Exploring an IFC model](05-exploring-a-model.md).
+Next: [Exploring an IFC model](05-exploring-a-model/index.md).

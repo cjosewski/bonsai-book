@@ -159,7 +159,7 @@ Bonsai has no ramp generator like the stair's. A ramp flight is a layered elemen
 
 Don't use the **Angle** field in the tool's settings (**A** in the tool header) for this. It sets the flight's *X angle*, which slants its edges through the thickness instead of tilting it, so the top stays level. A request to add a real slope option, entered as rise over run, is open upstream ([IfcOpenShell #10040](https://github.com/IfcOpenShell/IfcOpenShell/issues/10040)).
 
-A ramp with landings is built like a stair with landings: several flights and `LANDING` slabs, aggregated into an `IfcRamp` with the **Aggregates** panel ([Chapter 8](../part-2-project-setup/08-spatial-structure.md#fixing-a-spatial-tree-youve-received) shows the panel).
+A ramp with landings is built like a stair with landings: several flights and `LANDING` slabs, aggregated into an `IfcRamp` with the **Aggregates** panel ([Chapter 8](../part-2-project-setup/08-spatial-structure/index.md#fixing-a-spatial-tree-youve-received) shows the panel).
 
 ## Common problems
 
