@@ -66,7 +66,7 @@ The Duct Tool has more for editing a run: **Extend** (++shift+e++) to the 3D cur
 
 ![Screenshot 35-02 · The SA-01 system, and the ports of the east run](images/35-02-systems-ports.png){ width="610" }
 
-The list also shows the two tenancy zones from [Chapter 18](../part-3-building-elements/18-spaces-and-zones.md): an `IfcZone` is a kind of system too. The select icon on a system's row selects everything in it, which is a quick check that nothing was left out.
+The list also shows the two tenancy zones from [Chapter 18](../part-3-building-elements/18-spaces-and-zones/index.md): an `IfcZone` is a kind of system too. The select icon on a system's row selects everything in it, which is a quick check that nothing was left out.
 
 ## Ports and flow direction
 

@@ -222,7 +222,7 @@ For a set without a template, a name box, a value box and **+** (**Add Proposed 
 | **Material Set Item Property Sets** | Under *Object Materials* | One layer, profile or constituent while it's being edited. Otherwise it reads **No Material Set Item Edited.** |
 | **Profile Property Sets** | Under *Profiles* | A profile |
 | **Group Property Sets** and **Group Quantity Sets** | Under *Groups* | A group |
-| **Zone Property Sets** | Under *Zones* | A zone ([Chapter 18](../part-3-building-elements/18-spaces-and-zones.md)) |
+| **Zone Property Sets** | Under *Zones* | A zone ([Chapter 18](../part-3-building-elements/18-spaces-and-zones/index.md)) |
 | **Resource Property Sets** and **Resource Quantity Sets** | Under *Resources* | A construction resource |
 | **Work Schedule Property Sets** and **Task Quantity Sets** | Under *Work Schedules* | A schedule or a task |
 
@@ -236,7 +236,7 @@ The two material panels don't appear in IFC2X3 projects. The quantity panels in 
 
 ## Quantity sets
 
-`Qto_` sets work the same way, but you'll rarely type into them. They hold measured quantities, such as a wall's length, side area and volume, and [Chapter 18](../part-3-building-elements/18-spaces-and-zones.md) showed how **Perform Quantity Take-off** fills them from the geometry. Re-run it after geometry changes, because quantities don't update themselves.
+`Qto_` sets work the same way, but you'll rarely type into them. They hold measured quantities, such as a wall's length, side area and volume, and [Chapter 18](../part-3-building-elements/18-spaces-and-zones/index.md) showed how **Perform Quantity Take-off** fills them from the geometry. Re-run it after geometry changes, because quantities don't update themselves.
 
 The *Quantity Sets* panel sits just below *Property Sets*. It has the same search box, add row and set boxes, with sets listed under **Occurrence Quantities**, **Type Quantities** and **Inherited Type Quantities**. At its foot are three controls:
 

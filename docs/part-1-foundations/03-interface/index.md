@@ -193,7 +193,7 @@ These panels describe the **active object**: the one you clicked last, shown wit
 | Sub-tab | Panels | What it's for |
 | --- | --- | --- |
 | **Services** | Systems; Ports; Port; Flow Controls | Distribution systems such as ducts and pipes, and the ports that connect their parts. [Chapter 35](../../part-6-analysis/35-services-and-systems.md) |
-| **Zones** | Zones (Zone Property Sets, Zone Classifications); Active Object Zones | Groups of spaces, such as fire compartments or apartments. [Chapter 18](../../part-3-building-elements/18-spaces-and-zones.md) |
+| **Zones** | Zones (Zone Property Sets, Zone Classifications); Active Object Zones | Groups of spaces, such as fire compartments or apartments. [Chapter 18](../../part-3-building-elements/18-spaces-and-zones/index.md) |
 | **Solar Analysis** | Solar Access / Shadow | Sun position and shadow studies |
 | **Lighting** | Radiance Exporter | Exporting the model for lighting simulation in Radiance |
 
@@ -291,7 +291,7 @@ The header also has **Generate UV Map**, which adds texture coordinates to the s
 
 **Multi Object.** Create and edit an element of any IFC class, including classes that don't have a tool of their own.
 
-**Annotation, Spatial and Structural.** Drawing annotation such as dimensions and text ([Chapter 27](../../part-5-documentation/27-annotation.md)); spaces and other spatial elements ([Chapter 18](../../part-3-building-elements/18-spaces-and-zones.md)); and structural analysis elements ([Chapter 34](../../part-6-analysis/34-structural-analysis.md)).
+**Annotation, Spatial and Structural.** Drawing annotation such as dimensions and text ([Chapter 27](../../part-5-documentation/27-annotation.md)); spaces and other spatial elements ([Chapter 18](../../part-3-building-elements/18-spaces-and-zones/index.md)); and structural analysis elements ([Chapter 34](../../part-6-analysis/34-structural-analysis.md)).
 
 **Blender's tools again.** At the bottom are Blender's **Annotate** and **Measure** tools and the **Add** primitives. At UI scales above 1.0 the toolbar can be taller than the Viewport: scroll it with the mouse wheel to reach the bottom.
 
@@ -353,7 +353,7 @@ Press ++n++ over the Viewport to open the **sidebar** on its right. Bonsai adds 
 | **Generate Spaces From Walls** | Makes spaces from the selected walls. The active object must be a wall |
 | **Toggle Space Visibility** | Switches spaces between wireframe and textured display |
 
-[Chapter 18](../../part-3-building-elements/18-spaces-and-zones.md) uses them.
+[Chapter 18](../../part-3-building-elements/18-spaces-and-zones/index.md) uses them.
 
 ### Bonsai's additions to Blender's menus
 

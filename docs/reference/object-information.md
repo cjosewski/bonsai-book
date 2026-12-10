@@ -279,7 +279,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 
 *Object Information › Object › Quantity Sets*
 
-Described in [Chapter 22: Property sets and templates › Quantity sets](../part-4-data/22-property-sets.md#quantity-sets); [Chapter 18: Spaces and zones › Measure the spaces](../part-3-building-elements/18-spaces-and-zones.md#measure-the-spaces); [Chapter 31: Quantity take-off › Run the take-off](../part-6-analysis/31-quantity-takeoff.md#run-the-take-off).
+Described in [Chapter 22: Property sets and templates › Quantity sets](../part-4-data/22-property-sets.md#quantity-sets); [Chapter 18: Spaces and zones › Measure the spaces](../part-3-building-elements/18-spaces-and-zones/index.md#measure-the-spaces); [Chapter 31: Quantity take-off › Run the take-off](../part-6-analysis/31-quantity-takeoff.md#run-the-take-off).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |

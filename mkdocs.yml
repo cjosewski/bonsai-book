@@ -111,7 +111,8 @@ nav:
       - part-3-building-elements/15-openings-doors-windows.md
       - part-3-building-elements/16-stairs-and-railings.md
       - part-3-building-elements/17-coverings-and-finishes.md
-      - part-3-building-elements/18-spaces-and-zones.md
+      - part-3-building-elements/18-spaces-and-zones/index.md
+      - part-3-building-elements/18-spaces-and-zones/1-space-boundaries.md
       - part-3-building-elements/19-custom-elements/index.md
       - part-3-building-elements/19-custom-elements/1-arrays.md
       - part-3-building-elements/19-custom-elements/2-booleans-and-representation-items.md

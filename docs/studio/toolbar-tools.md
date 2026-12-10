@@ -232,7 +232,7 @@ For looking around a model without changing it, especially linked models ([Chapt
 
 ## Spatial Tool
 
-Adds and edits spaces ([Chapter 18](../part-3-building-elements/18-spaces-and-zones.md)).
+Adds and edits spaces ([Chapter 18](../part-3-building-elements/18-spaces-and-zones/index.md)).
 
 ![Screenshot tt-14 · A space selected](images/tt-14-spatial-tool.png){ width="610" }
 

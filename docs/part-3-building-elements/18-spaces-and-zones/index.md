@@ -1,6 +1,10 @@
 # 18. Spaces and zones
 
---8<-- "tested-on.md"
+<!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->
+<div class="tested-on" markdown>
+**Tested on** Bonsai 0.9.0post1 · Blender 5.2 · Windows, macOS and Linux · checked 2026-12-04.
+Using a newer release? Steps may differ; see [This edition](../../about/edition.md).
+</div>
 
 Walls and slabs describe what's built. Spaces describe what it's *for*: the rooms, with their names, numbers, areas and volumes. Room schedules, area plans, energy models and facility management all start from spaces. In this chapter you'll generate a space on each floor, name and number them, measure them, and group them into tenancy zones.
 
@@ -31,14 +35,14 @@ Bonsai's space tool needs a space type to work with.
 
 If you're starting here, open [`17-coverings.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/17-coverings.ifc).
 
-Bonsai can find a room's outline from the walls around it, the same way it found the floor finish in [Chapter 17](17-coverings-and-finishes.md). It cuts through the walls at **RL** above the default container and takes the closed area around the 3D cursor.
+Bonsai can find a room's outline from the walls around it, the same way it found the floor finish in [Chapter 17](../17-coverings-and-finishes.md). It cuts through the walls at **RL** above the default container and takes the closed area around the 3D cursor.
 
 1. Click the **Multi Object Tool** in the toolbar (the green cube). In the sidebar's **Tool** tab, set **Type Class** to `IfcSpaceType` and the type to **SP01**.
 2. Set the default container to **Ground Floor**.
 3. Place the 3D cursor inside the ground floor: ++shift+++right-click on the floor in a top view, or type **Location** in the sidebar's **View** tab (for example x 9, y 3).
 4. With nothing selected, press ++shift+g++ (**Generate**).
 
-![Screenshot 18-01 · The Multi Object Tool set to IfcSpaceType, with Generate](images/18-01-generate-space.png){ width="365" }
+![Screenshot 18-01 · The Multi Object Tool set to IfcSpaceType, with Generate](../images/18-01-generate-space.png){ width="365" }
 
 Bonsai adds a space aggregated under the Ground Floor, following the inside faces of the walls: 17.32 m × 11.32 m. Repeat for Level 1 and Level 2, setting the default container and moving the cursor into that storey each time.
 
@@ -59,11 +63,11 @@ This chapter generates spaces with the Multi Object Tool, but the toolbar also h
 | **Toggle Space Visibility** | ++shift+t++ | Switches spaces between wireframe and textured display |
 | **Toggle Hide Spaces** | ++shift+h++ | Hides or shows all spaces |
 | **Regen** | ++shift+g++ | With a space selected: reshapes it to the walls around it, after they've moved |
-| **Add Boundary**, with a class drop-down | ++shift+b++ | Adds a space boundary, of the class chosen in the drop-down, between the selected space and element. Part 6 covers space boundaries |
+| **Add Boundary**, with a class drop-down | ++shift+b++ | Adds a space boundary, of the class chosen in the drop-down, between the selected space and element, or all of the selected space's boundaries. [18.1](1-space-boundaries.md) covers space boundaries |
 | **Boundaries** | ++alt+b++ | Shows or hides the boundaries of the selected spaces |
-| **Toggle Boundaries Decorations** | ++alt+v++ | Draws or hides the markings that show which side each boundary faces |
+| **Toggle Boundaries Decorations** | ++alt+v++ | Draws or hides an outline over each loaded boundary |
 
-The sidebar's **Bonsai** tab has the first three as buttons as well ([Chapter 3](../part-1-foundations/03-interface/index.md#the-sidebar)).
+The sidebar's **Bonsai** tab has the first three as buttons as well ([Chapter 3](../../part-1-foundations/03-interface/index.md#the-sidebar)).
 
 ## Name and number the spaces
 
@@ -97,7 +101,7 @@ The building has two tenancies: the shop on the ground floor and the offices abo
 4. Select space 0.01, highlight **Shop tenancy**, and click the **assign** icon (filled diamond).
 5. Select spaces 1.01 and 2.01, highlight **Office tenancy**, and click **assign**.
 
-![Screenshot 18-02 · The Zones panel with the two tenancies](images/18-02-zones-panel.png){ width="612" }
+![Screenshot 18-02 · The Zones panel with the two tenancies](../images/18-02-zones-panel.png){ width="612" }
 
 ### The Zones panel in full
 
@@ -133,4 +137,4 @@ Under **Zones**, **Zone Property Sets** and **Zone Classifications** give the hi
 
 ## Next
 
-[Chapter 19](19-custom-elements/index.md) covers elements that don't have a dedicated tool.
+[18.1 Space boundaries](1-space-boundaries.md) records where each space meets its walls, windows and floor, for energy analysis. Then [Chapter 19](../19-custom-elements/index.md) covers elements that don't have a dedicated tool.

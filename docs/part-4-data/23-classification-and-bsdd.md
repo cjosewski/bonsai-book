@@ -88,7 +88,7 @@ The three spaces have their own table, **SL** (Spaces / Locations). Classify the
 | 0.01 Shop | `SL_20_50` | Commercial spaces |
 | 1.01, 2.01 Office | `SL_20_15_59` | Offices |
 
-Spaces are hidden, so turn them on first, as in [Chapter 18](../part-3-building-elements/18-spaces-and-zones.md).
+Spaces are hidden, so turn them on first, as in [Chapter 18](../part-3-building-elements/18-spaces-and-zones/index.md).
 
 !!! note "Choosing a level"
     Classify as precisely as you honestly can, but no more. `EF_20_10_30` *Framed structures* says more than `EF_20` *Structural elements*. For the shop, though, none of Uniclass's detailed retail codes fits a small shop unit, so the reference project stops at `SL_20_50`.

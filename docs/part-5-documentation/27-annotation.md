@@ -49,7 +49,7 @@ Activate the ground floor plan, and pick the **Annotation Tool** in the Viewport
 
 ## Label the room
 
-1. Spaces are hidden, so turn them on: *Spatial Decomposition*'s **eye** icon, as in [Chapter 18](../part-3-building-elements/18-spaces-and-zones.md).
+1. Spaces are hidden, so turn them on: *Spatial Decomposition*'s **eye** icon, as in [Chapter 18](../part-3-building-elements/18-spaces-and-zones/index.md).
 2. Select space **0.01**.
 3. In the Annotation tool, choose **Text** and click **Bulk Tag**. A text annotation appears at the space's centre, assigned to it, reading `TEXT`.
 4. With the text selected, open *Object Information › Text* and click the **pencil** to edit it.
@@ -68,7 +68,7 @@ Activate the ground floor plan, and pick the **Annotation Tool** in the Viewport
 **CurrentValue** under each literal shows what it will print, so you can check a placeholder before you create the drawing. Move the label where you want it with ++g++; the reference project uses X 9, Y 3.4. Hide the spaces again when you're done.
 
 !!! note "Where the area comes from"
-    `NetFloorArea` comes from the space's quantity set, calculated in [Chapter 18](../part-3-building-elements/18-spaces-and-zones.md) with **Perform Quantity Take-off**. If you change the space, recalculate it, or the label will show the old area.
+    `NetFloorArea` comes from the space's quantity set, calculated in [Chapter 18](../part-3-building-elements/18-spaces-and-zones/index.md) with **Perform Quantity Take-off**. If you change the space, recalculate it, or the label will show the old area.
 
 ## Tag the doors and windows
 

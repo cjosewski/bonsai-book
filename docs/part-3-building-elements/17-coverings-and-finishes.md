@@ -132,4 +132,4 @@ Set the default container back to **Ground Floor**.
 
 ## Next
 
-[Chapter 18](18-spaces-and-zones.md) divides the floors into spaces.
+[Chapter 18](18-spaces-and-zones/index.md) divides the floors into spaces.

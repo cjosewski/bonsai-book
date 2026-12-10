@@ -99,7 +99,7 @@ Described in [Chapter 35: Services and systems (MEP) › Flow Controls](../part-
 
 *Services and Systems › Zones › Zones* · no header
 
-Described in [Chapter 18: Spaces and zones › The Zones panel in full](../part-3-building-elements/18-spaces-and-zones.md#the-zones-panel-in-full); [Chapter 18: Spaces and zones › Group the spaces into zones](../part-3-building-elements/18-spaces-and-zones.md#group-the-spaces-into-zones).
+Described in [Chapter 18: Spaces and zones › The Zones panel in full](../part-3-building-elements/18-spaces-and-zones/index.md#the-zones-panel-in-full); [Chapter 18: Spaces and zones › Group the spaces into zones](../part-3-building-elements/18-spaces-and-zones/index.md#group-the-spaces-into-zones).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |
