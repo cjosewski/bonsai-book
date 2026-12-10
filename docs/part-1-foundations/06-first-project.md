@@ -132,10 +132,7 @@ The point of IFC is that anyone can read it. Check your file:
 2. Load `first-project.ifc`.
 3. Find the cube. It should be `C-01`, an `IfcColumn`, in *My Storey*, inside *My Building* and *My Site*. In Bonsai Viewer, the **Spatial** panel shows *My Site › My Building › My Storey*; click the cube and the **Properties** panel shows `IfcColumn` at the top, `C-01` under **Attributes** and *My Storey* as its **Container** under **Relationships**. The IfcOpenShell viewer lists the cube under *My Storey* with a column icon; FZKViewer's property list names its class, `IfcColumn`.
 
-!!! screenshot "Screenshot 06-05 · The column in another viewer"
-    **File:** `images/06-05-the-column-in-another-viewer.png`  
-    **Setup:** first-project.ifc loaded in Bonsai Viewer 0.9.0post1, cube selected.  
-    **Frame:** The Viewer window with the Spatial panel showing My Site › My Building › My Storey, the cube selected, and the Properties panel showing IfcColumn, C-01 and its container.
+![Screenshot 06-05 · first-project.ifc in Bonsai Viewer: the Spatial panel shows My Site › My Building › My Storey, and Properties shows IfcColumn C-01 contained in My Storey](images/06-05-the-column-in-another-viewer.png)
 
 If it shows up correctly, your data has survived the trip into another program unchanged. That's what native IFC means.
 

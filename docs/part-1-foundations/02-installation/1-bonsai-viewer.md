@@ -61,10 +61,7 @@ The Viewer draws with your graphics card (through WebGPU's native library, `wgpu
 
 ## The window
 
-!!! screenshot "Screenshot 2.1-01 · Bonsai Viewer with the reference building open"
-    **File:** `../images/02-1-01-bonsai-viewer-window.png`  
-    **Setup:** A Viewer project holding the KMU checkpoint `37-federated.ifc` and `disciplines/kmu-mep.ifc`, Home tab showing, one wall selected.  
-    **Frame:** The whole window: ribbon, Models and Spatial panels on the left, Properties on the right, status bar.
+![Screenshot 2.1-01 · Bonsai Viewer with the reference building and the MEP model loaded and one wall selected: ribbon, Models and Spatial panels, Properties and status bar](../images/02-1-01-bonsai-viewer-window.png)
 
 The window has four parts:
 
@@ -103,10 +100,7 @@ A Viewer **project** is a list of models and how to show them. It's saved as an 
 2. Click **Add Model**.
 3. In the *Add Model* dialog, click **Add IFC File** and choose one or more `.ifc` files.
 
-!!! screenshot "Screenshot 2.1-02 · The Add Model dialog"
-    **File:** `../images/02-1-02-add-model-dialog.png`  
-    **Setup:** Home › Add Model with nothing open.  
-    **Frame:** The dialog with its LOCAL, CLOUD and TOOLS groups.
+![Screenshot 2.1-02 · The Add Model dialog with its LOCAL, CLOUD and TOOLS groups](../images/02-1-02-add-model-dialog.png){ width="520" }
 
 The models load one after another, with progress in the status bar. The first time a file opens, the Viewer processes its geometry and writes `name.ifcview` beside `name.ifc`. The next time, the cache is read instead and the model appears in a fraction of the time. The folder has to be writable for that; on a read-only network share the Viewer still opens the model, just slowly every time.
 
