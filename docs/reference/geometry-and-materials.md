@@ -346,7 +346,7 @@ Described in [Chapter 16: Stairs, ramps and railings › The Stair panel in full
 
 *Geometry and Materials › Parametric Geometry › Window* · starts closed
 
-Described in [Chapter 15: Openings, doors and windows › The Window panel in full](../part-3-building-elements/15-openings-doors-windows.md#the-window-panel-in-full); [Chapter 15: Openings, doors and windows › Make the window types](../part-3-building-elements/15-openings-doors-windows.md#make-the-window-types); [Chapter 46: Visualisation in Cycles › Glass and frames for the windows](../part-8-extending/46-visualization-in-cycles.md#glass-and-frames-for-the-windows).
+Described in [Chapter 15: Openings, doors and windows › The Window panel in full](../part-3-building-elements/15-openings-doors-windows.md#the-window-panel-in-full); [Chapter 15: Openings, doors and windows › Make the window types](../part-3-building-elements/15-openings-doors-windows.md#make-the-window-types); [Chapter 46: Visualisation in Cycles › Glass and frames for the windows](../part-8-extending/46-visualization-in-cycles/index.md#glass-and-frames-for-the-windows).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |
@@ -621,7 +621,7 @@ Draws its content from other panels or from data only; it has no buttons of its 
 
 *Geometry and Materials › Styles › Styles* · no header
 
-Described in [Chapter 21: Materials, layers and profiles › The Styles panel in full](../part-4-data/21-materials-layers-profiles.md#the-styles-panel-in-full); [Chapter 21: Materials, layers and profiles › Add surface styles](../part-4-data/21-materials-layers-profiles.md#add-surface-styles); [Chapter 46: Visualisation in Cycles › Render styles](../part-8-extending/46-visualization-in-cycles.md#render-styles).
+Described in [Chapter 21: Materials, layers and profiles › The Styles panel in full](../part-4-data/21-materials-layers-profiles.md#the-styles-panel-in-full); [Chapter 21: Materials, layers and profiles › Add surface styles](../part-4-data/21-materials-layers-profiles.md#add-surface-styles); [Chapter 46: Visualisation in Cycles › Render styles](../part-8-extending/46-visualization-in-cycles/index.md#render-styles).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |

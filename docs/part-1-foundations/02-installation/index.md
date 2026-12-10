@@ -78,7 +78,7 @@ These settings make day-to-day work safer. Find them in **Edit › Preferences**
 !!! warning "Auto Save doesn't protect your IFC"
     Blender's **Save & Load › Auto Save** writes `.blend` files to a temporary folder. Your model lives in the `.ifc` file, and the `.blend` doesn't contain your IFC data (see [Chapter 6](../06-first-project.md#saving-ifc-vs-blend)). Leave Auto Save on if you like, but don't rely on it. Save your IFC often with ++ctrl+s++, turn on Bonsai's own [IFC autosave timer](#other), and once you work with others, keep it in Git ([Chapter 45](../../part-8-extending/45-git-and-revisions.md)).
 
-GPU settings, such as enabling OptiX or CUDA under **System › Cycles Render Devices**, only affect rendering. They make no difference to modelling or IFC data, so they're covered in [Visualisation in Cycles](../../part-8-extending/46-visualization-in-cycles.md), not here.
+GPU settings, such as enabling OptiX or CUDA under **System › Cycles Render Devices**, only affect rendering. They make no difference to modelling or IFC data, so they're covered in [Visualisation in Cycles](../../part-8-extending/46-visualization-in-cycles/index.md), not here.
 
 ## Bonsai's own preferences
 

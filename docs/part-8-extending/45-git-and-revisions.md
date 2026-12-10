@@ -176,4 +176,4 @@ No changes to the reference model. Try the steps on a copy in a folder of its ow
 
 ## Next
 
-[Chapter 46](46-visualization-in-cycles.md) turns the model into presentation renders without losing any of its IFC data.
+[Chapter 46](46-visualization-in-cycles/index.md) turns the model into presentation renders without losing any of its IFC data.

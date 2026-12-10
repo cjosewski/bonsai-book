@@ -192,7 +192,7 @@ These panels describe the **active object**: the one you clicked last, shown wit
 
 | Sub-tab | Panels | What it's for |
 | --- | --- | --- |
-| **Services** | Systems; Ports; Port; Flow Controls | Distribution systems such as ducts and pipes, and the ports that connect their parts. [Chapter 35](../../part-6-analysis/35-services-and-systems.md) |
+| **Services** | Systems; Ports; Port; Flow Controls | Distribution systems such as ducts and pipes, and the ports that connect their parts. [Chapter 35](../../part-6-analysis/35-services-and-systems/index.md) |
 | **Zones** | Zones (Zone Property Sets, Zone Classifications); Active Object Zones | Groups of spaces, such as fire compartments or apartments. [Chapter 18](../../part-3-building-elements/18-spaces-and-zones/index.md) |
 | **Solar Analysis** | Solar Access / Shadow | Sun position and shadow studies |
 | **Lighting** | Radiance Exporter | Exporting the model for lighting simulation in Radiance |

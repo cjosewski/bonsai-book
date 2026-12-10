@@ -1,10 +1,14 @@
 # 35. Services and systems (MEP)
 
---8<-- "tested-on.md"
+<!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->
+<div class="tested-on" markdown>
+**Tested on** Bonsai 0.9.0post1 · Blender 5.2 · Windows, macOS and Linux · checked 2026-12-04.
+Using a newer release? Steps may differ; see [This edition](../../about/edition.md).
+</div>
 
 Mechanical, electrical and plumbing services are modelled in IFC much like the building: as typed elements in storeys. What's different is that they **connect**. A duct knows which bend it runs into, the bend knows the next duct, and together they belong to a **system** that carries something, here supply air. In this chapter you'll draw a supply air duct on Level 1, join it with a bend, put it in a system, and set its flow direction.
 
-Services design is usually done by consultants in their own software, and arrives in your model as a reference ([Chapter 37](../part-7-coordination/37-federation.md)). Modelling a run yourself is still the best way to learn what their files contain, and it's how you'd sketch a coordination zone or a riser early in design.
+Services design is usually done by consultants in their own software, and arrives in your model as a reference ([Chapter 37](../../part-7-coordination/37-federation.md)). Modelling a run yourself is still the best way to learn what their files contain, and it's how you'd sketch a coordination zone or a riser early in design.
 
 ## Concepts
 
@@ -23,7 +27,7 @@ Two connected ports say *these two elements are joined here*. A port's **flow di
 2. In the toolbar, choose the **Duct Tool**.
 3. With no duct type in the project yet, the tool header shows **Quick Create IfcDuctSegmentType**. Click it.
 
-Bonsai creates a rectangular duct type with a 400 × 200 mm profile. As with other types ([Chapter 20](../part-4-data/20-types-and-occurrences.md)), rename it `DU-400x200`, and name its profile `Duct 400x200`. Pipe and cable carrier types are made the same way with the **Pipe Tool** and **Cable Carrier Tool**; a pipe's default profile is round.
+Bonsai creates a rectangular duct type with a 400 × 200 mm profile. As with other types ([Chapter 20](../../part-4-data/20-types-and-occurrences.md)), rename it `DU-400x200`, and name its profile `Duct 400x200`. Pipe and cable carrier types are made the same way with the **Pipe Tool** and **Cable Carrier Tool**; a pipe's default profile is round.
 
 ## Draw the run
 
@@ -35,7 +39,7 @@ The duct runs east along the north of the office floor, 3 m from the north wall,
 | Corner | 15.00 | 9.00 |
 | End | 15.00 | 3.00 |
 
-1. Hover over the Viewport and press ++shift+a++. The polyline tool starts, as it did for walls in [Chapter 12](../part-3-building-elements/12-walls/index.md).
+1. Hover over the Viewport and press ++shift+a++. The polyline tool starts, as it did for walls in [Chapter 12](../../part-3-building-elements/12-walls/index.md).
 2. Type the first point by coordinates: press ++tab++ twice to reach **X**, type `2`, press ++tab++, type `9`, and press ++enter++.
 3. Type `13`, press ++tab++, type `0`, and press ++enter++: 13 m east.
 4. Type `6`, press ++tab++, type `90`, and press ++enter++: a right turn, 6 m south.
@@ -47,7 +51,7 @@ Bonsai creates two duct segments at Level 1's floor level, mitred at the corner,
 
 Real ducts don't mitre. Select both segments and press ++shift+y++ (**Add Fitting**). Bonsai shortens the segments, inserts a 90° bend, and connects the bend's ports to both of them. It also creates a fitting type, *Bend*, that later bends reuse.
 
-![Screenshot 35-01 · The supply air run on Level 1: two segments and a bend, selected](images/35-01-duct-run.png){ width="560" }
+![Screenshot 35-01 · The supply air run on Level 1: two segments and a bend, selected](../images/35-01-duct-run.png){ width="560" }
 
 | Element | Length |
 | --- | --- |
@@ -64,9 +68,9 @@ The Duct Tool has more for editing a run: **Extend** (++shift+e++) to the 3D cur
 3. Click the new system's pencil. Set **Name** to `SA-01 Supply air` and **PredefinedType** to `VENTILATION`, and confirm.
 4. Select the two segments and the bend, and click the filled diamond (**Assign System**) on the system's row.
 
-![Screenshot 35-02 · The SA-01 system, and the ports of the east run](images/35-02-systems-ports.png){ width="610" }
+![Screenshot 35-02 · The SA-01 system, and the ports of the east run](../images/35-02-systems-ports.png){ width="610" }
 
-The list also shows the two tenancy zones from [Chapter 18](../part-3-building-elements/18-spaces-and-zones/index.md): an `IfcZone` is a kind of system too. The select icon on a system's row selects everything in it, which is a quick check that nothing was left out.
+The list also shows the two tenancy zones from [Chapter 18](../../part-3-building-elements/18-spaces-and-zones/index.md): an `IfcZone` is a kind of system too. The select icon on a system's row selects everything in it, which is a quick check that nothing was left out.
 
 ## Ports and flow direction
 
@@ -158,4 +162,4 @@ Each listed element has an **X** to unassign it and an arrow to select it.
 
 ## Next
 
-[Chapter 36](36-facility-management.md) hands the building over to its operators: asset data, COBie, and maintenance.
+[35.1 Solar access](1-solar-access.md) places the sun for a date and time and shows the building's shadows. Then [Chapter 36](../36-facility-management.md) hands the building over to its operators: asset data, COBie, and maintenance.

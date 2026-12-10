@@ -186,7 +186,7 @@ Using a newer release? Steps may differ; see [This edition](../../about/edition.
 
 The spatial structure says where an element is, and a type says what it is. A **group** says what else it belongs with, for any reason you like: the elements of a work package, the things to check with a consultant, everything a fire strategy depends on. An element can be in any number of groups, and a group can hold elements from anywhere in the building.
 
-IFC uses groups for several special purposes too. A zone ([Chapter 18](../../part-3-building-elements/18-spaces-and-zones/index.md#group-the-spaces-into-zones)) is a group of spaces, a distribution system ([Chapter 35](../../part-6-analysis/35-services-and-systems.md)) a group of the elements in one circuit, and a structural load group a group of loads. Those have panels of their own. This sub-chapter is about plain groups, `IfcGroup`, which carry no meaning except the one you give them.
+IFC uses groups for several special purposes too. A zone ([Chapter 18](../../part-3-building-elements/18-spaces-and-zones/index.md#group-the-spaces-into-zones)) is a group of spaces, a distribution system ([Chapter 35](../../part-6-analysis/35-services-and-systems/index.md)) a group of the elements in one circuit, and a structural load group a group of loads. Those have panels of their own. This sub-chapter is about plain groups, `IfcGroup`, which carry no meaning except the one you give them.
 
 Open [`22-property-sets.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/22-property-sets.ifc). The exercise adds groups that later chapters don't expect, so don't save over the checkpoint.
 

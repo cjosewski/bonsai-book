@@ -164,4 +164,4 @@ These panels are in *Object Information › Misc*:
 
 ## Next
 
-[Chapter 35](35-services-and-systems.md) turns from structure to services: ducts, pipes, and the systems they belong to.
+[Chapter 35](35-services-and-systems/index.md) turns from structure to services: ducts, pipes, and the systems they belong to.

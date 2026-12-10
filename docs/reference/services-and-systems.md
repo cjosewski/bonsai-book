@@ -15,7 +15,7 @@ The *Services and Systems* tab of the Properties editor, in Bonsai's own order: 
 
 *Services and Systems › Services › Systems* · starts closed
 
-Described in [Chapter 35: Services and systems (MEP) › Systems](../part-6-analysis/35-services-and-systems.md#systems); [Chapter 35: Services and systems (MEP) › Put the run in a system](../part-6-analysis/35-services-and-systems.md#put-the-run-in-a-system); [Chapter 37: Federating models › Remove the architect's duct](../part-7-coordination/37-federation.md#remove-the-architects-duct).
+Described in [Chapter 35: Services and systems (MEP) › Systems](../part-6-analysis/35-services-and-systems/index.md#systems); [Chapter 35: Services and systems (MEP) › Put the run in a system](../part-6-analysis/35-services-and-systems/index.md#put-the-run-in-a-system); [Chapter 37: Federating models › Remove the architect's duct](../part-7-coordination/37-federation.md#remove-the-architects-duct).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |
@@ -45,7 +45,7 @@ While editing, the panel also lists the IFC attributes of what you're editing, e
 
 *Services and Systems › Services › Ports* · starts closed
 
-Described in [Chapter 35: Services and systems (MEP) › Ports](../part-6-analysis/35-services-and-systems.md#ports); [Chapter 35: Services and systems (MEP) › Ports and flow direction](../part-6-analysis/35-services-and-systems.md#ports-and-flow-direction).
+Described in [Chapter 35: Services and systems (MEP) › Ports](../part-6-analysis/35-services-and-systems/index.md#ports); [Chapter 35: Services and systems (MEP) › Ports and flow direction](../part-6-analysis/35-services-and-systems/index.md#ports-and-flow-direction).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |
@@ -65,7 +65,7 @@ Described in [Chapter 35: Services and systems (MEP) › Ports](../part-6-analys
 
 *Services and Systems › Services › Port* · starts closed
 
-Described in [Chapter 35: Services and systems (MEP) › Port](../part-6-analysis/35-services-and-systems.md#port); [Chapter 35: Services and systems (MEP) › Ports and flow direction](../part-6-analysis/35-services-and-systems.md#ports-and-flow-direction).
+Described in [Chapter 35: Services and systems (MEP) › Port](../part-6-analysis/35-services-and-systems/index.md#port); [Chapter 35: Services and systems (MEP) › Ports and flow direction](../part-6-analysis/35-services-and-systems/index.md#ports-and-flow-direction).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |
@@ -83,7 +83,7 @@ Described in [Chapter 35: Services and systems (MEP) › Port](../part-6-analysi
 
 *Services and Systems › Services › Flow Controls* · starts closed
 
-Described in [Chapter 35: Services and systems (MEP) › Flow Controls](../part-6-analysis/35-services-and-systems.md#flow-controls).
+Described in [Chapter 35: Services and systems (MEP) › Flow Controls](../part-6-analysis/35-services-and-systems/index.md#flow-controls).
 
 | Button | Tooltip | Operator |
 | --- | --- | --- |

@@ -239,7 +239,7 @@ Nesting is the other whole-and-part relationship: components attached to a host 
 | 5 | Components | *No Components*, *1 Component* or *N Components*, with a down arrow |
 | 6 | **Select Components** (arrow) | Selects them. Only shown when there are some |
 
-Ports on services elements are nested too, but they aren't counted or listed here: work with them in *Services and Systems › Ports* ([Chapter 35](../part-6-analysis/35-services-and-systems.md)).
+Ports on services elements are nested too, but they aren't counted or listed here: work with them in *Services and Systems › Ports* ([Chapter 35](../part-6-analysis/35-services-and-systems/index.md)).
 
 **Editing.** Click the pencil, then pick the **Nest Host** and click the tick. Picking an object that isn't an IFC element shows *Please select a valid Ifc Element*.
 

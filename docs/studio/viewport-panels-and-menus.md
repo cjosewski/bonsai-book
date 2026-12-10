@@ -113,7 +113,7 @@ At the bottom of the **Overlays** pop-over (the arrow beside the overlay button)
 | **Wall Axis** | Draws the axis line of the selected walls, with their ends |
 | **Slab Direction** | Draws an arrow at the active slab or roof showing which way its local Y axis runs |
 | **Element Paths** | From the selected element, follows its connections, wall to wall or duct to fitting, and draws them |
-| **System Decorations** | Draws the flow direction and connections of distribution systems ([Chapter 35](../part-6-analysis/35-services-and-systems.md)) |
+| **System Decorations** | Draws the flow direction and connections of distribution systems ([Chapter 35](../part-6-analysis/35-services-and-systems/index.md)) |
 | **Bounding Box Dimensions** | Labels the width, depth and height of the selected elements |
 | **Cut Decorator**, **Fill Cut Decorator** | While a drawing is active, draws, and fills, where its cut plane passes through elements |
 | **Enable Clipping**, **Show Caps** | The [clip box](quality-and-coordination.md#clip-box) switches, greyed out until there's a clip box |

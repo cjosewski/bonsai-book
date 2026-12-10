@@ -90,7 +90,7 @@ Screenshots are the most fragile part of a software book: a renamed button or a 
 - **Closed panels.** Many Bonsai panels start closed, and there's no Python call to open one. `clone_panel()` copies a panel's class without the *closed by default* option, registers the copy in its place for the shot, and puts the original back.
 - **Narrow panels.** Some panels cut their text off at the normal Properties width. `wide()` turns the 3D Viewport into a second, wide Properties editor for the shot.
 - **Animation.** Blender slides panels open over a fraction of a second, so a shot taken immediately catches them overlapping. `shot_later()` waits for the animation to finish.
-- **Viewport-dependent behaviour.** Some of Bonsai's reactions happen after the current script returns, such as switching to External styles when the shading changes ([Chapter 46](46-visualization-in-cycles.md#external-styles)). The capture code checks the state before shooting, never assumes it.
+- **Viewport-dependent behaviour.** Some of Bonsai's reactions happen after the current script returns, such as switching to External styles when the shading changes ([Chapter 46](46-visualization-in-cycles/index.md#external-styles)). The capture code checks the state before shooting, never assumes it.
 
 ### From capture to page
 

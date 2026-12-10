@@ -1,16 +1,20 @@
 # 46. Visualisation in Cycles
 
---8<-- "tested-on.md"
+<!-- The tested-on snippet, with its link one folder deeper: this chapter is a folder (CONTRIBUTING.md). -->
+<div class="tested-on" markdown>
+**Tested on** Bonsai 0.9.0post1 · Blender 5.2 · Windows, macOS and Linux · checked 2026-12-04.
+Using a newer release? Steps may differ; see [This edition](../../about/edition.md).
+</div>
 
 Bonsai runs inside Blender, and Blender renders. This chapter turns the reference model into a daylight render with Cycles, Blender's path-tracing renderer, while the IFC model stays the single source of truth: the render materials are recorded in the IFC styles, and the lights and camera stay out of it.
 
-![Render 46-01 · The reference building in Cycles: 128 samples, 1600 × 1000, 13 seconds on the test machine](images/46-01-render.jpg)
+![Render 46-01 · The reference building in Cycles: 128 samples, 1600 × 1000, 13 seconds on the test machine](../images/46-01-render.jpg)
 
 ## Concepts
 
 ### Three levels of style
 
-An IFC surface style ([Chapter 21](../part-4-data/21-materials-layers-profiles.md#add-surface-styles)) can hold several descriptions of the same surface. Bonsai uses the richest one the Viewport's shading mode can show:
+An IFC surface style ([Chapter 21](../../part-4-data/21-materials-layers-profiles.md#add-surface-styles)) can hold several descriptions of the same surface. Bonsai uses the richest one the Viewport's shading mode can show:
 
 | Style element | What it records | Used in |
 | --- | --- | --- |
@@ -26,14 +30,14 @@ Materials and styles belong to the building, so they're IFC data. Lights, camera
 
 ## Glass and frames for the windows
 
-The parametric windows from [Chapter 15](../part-3-building-elements/15-openings-doors-windows.md) have no materials yet, so they render as plain grey. If you're starting here, open [`43-scripted.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/43-scripted.ifc).
+The parametric windows from [Chapter 15](../../part-3-building-elements/15-openings-doors-windows.md) have no materials yet, so they render as plain grey. If you're starting here, open [`43-scripted.ifc`](https://github.com/cjosewski/bonsai-book/raw/main/project/43-scripted.ifc).
 
-1. Create two materials with styles, as in [Chapter 21](../part-4-data/21-materials-layers-profiles.md): **Glass** (category *glass*, colour 0.55, 0.70, 0.75; edit its **Shade** to transparency 0.8) and **Aluminium** (category *aluminium*, colour 0.35, 0.36, 0.38).
+1. Create two materials with styles, as in [Chapter 21](../../part-4-data/21-materials-layers-profiles.md): **Glass** (category *glass*, colour 0.55, 0.70, 0.75; edit its **Shade** to transparency 0.8) and **Aluminium** (category *aluminium*, colour 0.35, 0.36, 0.38).
 2. Select window **W01-01**. In *Geometry and Materials › Parametric Geometry › Window*, click the **edit** icon (the pencil).
 3. Set **Lining Material** and **Framing Material** to *Aluminium* and **Glazing Material** to *Glass*, and click **Finish Editing**.
 4. Repeat for **W02-01**.
 
-Every W01 and W02 window now shows aluminium frames and glass panes, because occurrences of a type share its geometry. But Bonsai records the new material set on the occurrence you edited, not the type: the other windows look right but have no material in the IFC data. Listed as [E-22](../appendices/upstream-errata.md). Move the material set to the type in the Python Console:
+Every W01 and W02 window now shows aluminium frames and glass panes, because occurrences of a type share its geometry. But Bonsai records the new material set on the occurrence you edited, not the type: the other windows look right but have no material in the IFC data. Listed as [E-22](../../appendices/upstream-errata.md). Move the material set to the type in the Python Console:
 
 ```python
 import bonsai.tool as tool
@@ -50,7 +54,7 @@ for name in ("W01-01", "W02-01"):
 
 ## Render styles
 
-A Shade colour is enough for Solid shading. For a render, give a style a **Render** element too. Every button of the *Styles* panel is described in [Chapter 21](../part-4-data/21-materials-layers-profiles.md#the-styles-panel-in-full).
+A Shade colour is enough for Solid shading. For a render, give a style a **Render** element too. Every button of the *Styles* panel is described in [Chapter 21](../../part-4-data/21-materials-layers-profiles.md#the-styles-panel-in-full).
 
 1. *Geometry and Materials › Styles*, load the surface styles, and select **Glass**.
 2. Under *Surface Style Element*, click **Render**.
@@ -75,7 +79,7 @@ For each pair (Render → KMU Render, Concrete → KMU Concrete, Glass → KMU G
 3. Choose `kmu-materials.blend`. In the file browser's side panel, set **Data Block Type** to *materials* and **Data Block** to the material, keep **Use Relative Path** ticked, and click **Browse External Style**.
 4. Click **Save External Style**.
 
-![Screenshot 46-02 · The Render style with its External element: a material in a .blend library, stored as a relative path](images/46-02-external-style.png){ width="480" }
+![Screenshot 46-02 · The Render style with its External element: a material in a .blend library, stored as a relative path](../images/46-02-external-style.png){ width="480" }
 
 The status box above the buttons shows which element is in use. In Material Preview or Rendered shading it reads *Pretty — External → Render+Texture → Render → Shade*: Bonsai uses the first of those the style has. The brush icon below the status box goes the other way, suggesting a Shade colour from the external material.
 
@@ -85,14 +89,14 @@ The IFC records only the path and the name:
 #9140=IFCEXTERNALLYDEFINEDSURFACESTYLE('render/kmu-materials.blend','materials/KMU Render','KMU Render');
 ```
 
-So the `.blend` library travels with the project. Keep it in the same folder structure, and in Git ([Chapter 45](45-git-and-revisions.md)). When Bonsai opens the IFC, it loads the external materials again.
+So the `.blend` library travels with the project. Keep it in the same folder structure, and in Git ([Chapter 45](../45-git-and-revisions.md)). When Bonsai opens the IFC, it loads the external materials again.
 
 !!! warning "External materials need Material Preview or Rendered"
     Bonsai switches the materials to their External versions when you change the Viewport to **Material Preview** or **Rendered**, and back to the flat colours in **Solid**. A render started from Solid shading (++f12++) uses the flat colours. Switch to Material Preview before you render. If the materials still look flat, switch to Solid and back.
 
 ## Set up the render scene
 
-The scene needs a sky, a sun, a ground plane and a camera. [`render_scene.py`](https://github.com/cjosewski/bonsai-book/blob/main/project/render/render_scene.py) creates them all; run it from the Text Editor as in [Chapter 43](43-ifcopenshell-python.md#changing-a-model-inside-bonsai). What it does, and why:
+The scene needs a sky, a sun, a ground plane and a camera. [`render_scene.py`](https://github.com/cjosewski/bonsai-book/blob/main/project/render/render_scene.py) creates them all; run it from the Text Editor as in [Chapter 43](../43-ifcopenshell-python.md#changing-a-model-inside-bonsai). What it does, and why:
 
 | Setting | Value | Why |
 | --- | --- | --- |
@@ -106,7 +110,7 @@ The scene needs a sky, a sun, a ground plane and a camera. [`render_scene.py`](h
 
 ### Hide what shouldn't render
 
-Bonsai hides spaces, element types and the structural analysis model in the Viewport, but they still render. Spaces fill the rooms with solid boxes, so the windows render as white panes; the types sit at the origin and appear outside the building. Listed as [E-23](../appendices/upstream-errata.md).
+Bonsai hides spaces, element types and the structural analysis model in the Viewport, but they still render. Spaces fill the rooms with solid boxes, so the windows render as white panes; the types sit at the origin and appear outside the building. Listed as [E-23](../../appendices/upstream-errata.md).
 
 In the Outliner, click the filter icon, tick the camera icon under *Restriction Toggles*, and click the camera icon of the *IfcSpace*, *IfcTypeProduct* and *IfcStructuralItem* collections. The script does the same with `collection.hide_render = True`.
 
@@ -144,4 +148,4 @@ The IFC file is the model; the render scene is presentation. Two ways to keep th
 
 ## Next
 
-[Chapter 47](47-automating-the-book.md) shows how this book itself is built: the checkpoints, screenshots and renders are made by scripts like the ones in this part.
+[46.1 Radiance](1-radiance.md) renders the model with physically measured light and materials. Then [Chapter 47](../47-automating-the-book.md) shows how this book itself is built: the checkpoints, screenshots and renders are made by scripts like the ones in this part.

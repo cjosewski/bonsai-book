@@ -73,7 +73,7 @@ A surface style is made of up to six parts, each added and edited with its own b
 | **Render** | Colour, transparency and how light reflects, for rendering |
 | **Texture** | Image textures |
 | **Lighting** and **Refract** | Lighting and refraction values for specialist software |
-| **External** | A link to a material in a `.blend` file, for rendering in Blender ([Chapter 46](../part-8-extending/46-visualization-in-cycles.md)) |
+| **External** | A link to a material in a `.blend` file, for rendering in Blender ([Chapter 46](../part-8-extending/46-visualization-in-cycles/index.md)) |
 
 The drop-down with a refresh button at the top chooses which part the Viewport shows (**Shading** or **External**) and updates the selected elements, or every style with ++shift++-click. When a style has both, two more buttons appear: one makes a **Shade** from the external material's colour, and one switches all styles between *Flat* (the IFC colour) and *Pretty* (the external material).
 

@@ -120,7 +120,7 @@ Roofs, ramps and coverings are similar. Slabs and roofs also get **Add From Clos
 | 4 | **Add Obstruction** | Adds, removes or toggles an obstruction on the segment |
 | 5 | **Connect MEP Elements** | Connects two elements by their nearest ports, and adjusts them to meet |
 
-Pipes, cable carriers and cables work the same way ([Chapter 35](../part-6-analysis/35-services-and-systems.md)).
+Pipes, cable carriers and cables work the same way ([Chapter 35](../part-6-analysis/35-services-and-systems/index.md)).
 
 **Item mode.** With an element open in item mode, to edit the individual shapes it's made of, the tool shows the representation's context and type, an **Add Item** menu, and the active item's profile and attributes with **Update Item Attributes**.
 

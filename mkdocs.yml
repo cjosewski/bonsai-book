@@ -140,7 +140,8 @@ nav:
       - part-6-analysis/33-work-schedules-4d/index.md
       - part-6-analysis/33-work-schedules-4d/1-resources-and-crews.md
       - part-6-analysis/34-structural-analysis.md
-      - part-6-analysis/35-services-and-systems.md
+      - part-6-analysis/35-services-and-systems/index.md
+      - part-6-analysis/35-services-and-systems/1-solar-access.md
       - part-6-analysis/36-facility-management.md
   - "7 · Coordination":
       - part-7-coordination/index.md
@@ -156,7 +157,8 @@ nav:
       - part-8-extending/43-ifcopenshell-python.md
       - part-8-extending/44-ifcpatch-recipes.md
       - part-8-extending/45-git-and-revisions.md
-      - part-8-extending/46-visualization-in-cycles.md
+      - part-8-extending/46-visualization-in-cycles/index.md
+      - part-8-extending/46-visualization-in-cycles/1-radiance.md
       - part-8-extending/47-automating-the-book.md
   - Studio in full:
       - studio/index.md

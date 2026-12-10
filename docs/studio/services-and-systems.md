@@ -18,7 +18,7 @@ The tab has four groups of panels:
 - **Solar Analysis**: the sun's position, sun paths and shadows.
 - **Lighting**: the Radiance exporter. Starts closed.
 
-[Chapter 35](../part-6-analysis/35-services-and-systems.md) draws the supply-air run shown on this page and puts it in a system; [Chapter 18](../part-3-building-elements/18-spaces-and-zones/index.md) makes the two tenancy zones.
+[Chapter 35](../part-6-analysis/35-services-and-systems/index.md) draws the supply-air run shown on this page and puts it in a system; [Chapter 18](../part-3-building-elements/18-spaces-and-zones/index.md) makes the two tenancy zones.
 
 ## Services
 

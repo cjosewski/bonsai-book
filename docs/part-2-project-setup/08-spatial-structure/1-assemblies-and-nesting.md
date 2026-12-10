@@ -179,7 +179,7 @@ The panel now says *2 Linked Aggregates* on each copy. Copies aren't updated as 
 
 ## Nesting
 
-Nesting attaches *components* to a *host*: the element is the host's, but not a piece of its shape. IFC uses it for ports on distribution elements, which Bonsai nests for you when you draw ducts and pipes ([Chapter 35](../../part-6-analysis/35-services-and-systems.md)), and you can use it for accessories such as a handle on a door or a sign on a wall.
+Nesting attaches *components* to a *host*: the element is the host's, but not a piece of its shape. IFC uses it for ports on distribution elements, which Bonsai nests for you when you draw ducts and pipes ([Chapter 35](../../part-6-analysis/35-services-and-systems/index.md)), and you can use it for accessories such as a handle on a door or a sign on a wall.
 
 Nesting works like aggregation, in *Object Information › Object › Nest*:
 
